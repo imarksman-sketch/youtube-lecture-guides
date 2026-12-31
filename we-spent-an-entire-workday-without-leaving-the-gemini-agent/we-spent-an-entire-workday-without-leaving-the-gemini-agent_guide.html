@@ -1,0 +1,3479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lecture Guides" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="data:," />
+  <title>We spent an entire workday without leaving the Gemini agent - Một ngày làm việc trọn vẹn không rời khỏi Gemini Agent</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-blue-bg: #eff6ff;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --yt-red: #dc2626;
+      --yt-red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --slate: #334155;
+      --slate-bg: #e2e8f0;
+      --viewer-bg: #0b0e14;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .box-notes code {
+      background: rgba(4, 120, 87, 0.1);
+      border-color: rgba(4, 120, 87, 0.22);
+      color: #064e3b;
+    }
+    .tldr-box code, .ch-summary code {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 24px 24px 20px;
+      border-bottom: 3px solid #ef4444;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.8vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .topbar .meta { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-back-lib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-back-lib:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-yt-main {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-yt-main:hover { background: #dc2626; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-print {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #fde047; }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+    .nav-tools {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 150px;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: #e2e8f0; color: #0f172a; }
+    .filter-group { display: inline-flex; gap: 6px; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .filter-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #f8fafc;
+    }
+    .filter-btn[data-filter="must"].active {
+      background: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chapter-select {
+      max-width: 215px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .chapter-select:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .empty-state.visible { display: block; }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .triage-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dc2626;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .triage-card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .tldr-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .triage-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .triage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .triage-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .triage-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .col-ch-time { white-space: nowrap; width: 125px; }
+    .mono-ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12.5px; }
+    .sub-dur { font-size: 11.5px; color: var(--text-muted); }
+    .ch-summary { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+    .col-ch-prio { white-space: nowrap; width: 115px; }
+    .prio-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .prio-must { background: #dcfce7; color: #166534; }
+    .prio-skim { background: #fef3c7; color: #92400e; }
+    .prio-opt { background: #f1f5f9; color: #475569; }
+    .col-ch-act { white-space: nowrap; width: 175px; }
+    .tbl-btn {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-right: 4px;
+    }
+    .tbl-jump { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid #bfdbfe; }
+    .tbl-jump:hover { background: #dbeafe; }
+    .tbl-yt { background: var(--yt-red-bg); color: var(--yt-red); border: 1px solid #fecaca; }
+    .tbl-yt:hover { background: #fee2e2; }
+    .tbl-muted { font-size: 11.5px; color: #94a3b8; margin-right: 6px; }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 1.08fr);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .lesson-card.is-hidden { display: none; }
+    .col-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+    .box-summary { padding: 20px 22px 18px; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-slate { background: var(--slate-bg); color: var(--slate); }
+    .dur-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .yt-pill {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yt-red);
+      background: var(--yt-red-bg);
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-pill:hover { background: #fee2e2; }
+    .sec-title { margin: 0 0 2px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+    .sec-subtitle { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 6px;
+    }
+    .notes-label { color: var(--accent-emerald); margin-top: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-blue { background: var(--accent-blue); }
+    .dot-emerald { background: var(--accent-emerald); }
+    .dot-slate { background: #475569; }
+    .summary-list {
+      margin: 0 0 14px;
+      padding: 12px 14px 12px 28px;
+      background: var(--accent-blue-bg);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+    .summary-list li + li { margin-top: 6px; }
+    .transcript-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .transcript-toggle {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+    }
+    .transcript-toggle::-webkit-details-marker { display: none; }
+    .transcript-toggle:hover { background: #f1f5f9; }
+    .toggle-left { display: inline-flex; align-items: center; gap: 7px; }
+    .toggle-hint { font-size: 12px; font-weight: 600; color: var(--accent-blue); }
+    .transcript-box[open] .toggle-hint { display: none; }
+    .transcript-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 420px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-size: 13.7px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .sub-ts {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      text-decoration: none;
+    }
+    .sub-ts:hover { background: #dbeafe; text-decoration: underline; }
+    .box-notes {
+      padding: 14px 22px 16px;
+      background: var(--accent-emerald-bg);
+      border-top: 1px solid var(--accent-emerald-border);
+    }
+    .notes-list { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: #064e3b; }
+    .notes-list li + li { margin-top: 6px; }
+    .col-media {
+      background: var(--viewer-bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+    .viewer-frame { width: 100%; display: flex; flex-direction: column; gap: 10px; position: sticky; top: calc(var(--nav-h, 56px) + 14px); }
+    .viewer-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plane-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .zoom-btn {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .frame-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+    }
+    .viewer-slide { display: none; }
+    .viewer-slide.is-active { display: block; }
+    .viewer-topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .viewer-nav-group { display: inline-flex; align-items: center; gap: 4px; }
+    .viewer-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .viewer-nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .viewer-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 3px;
+    }
+    .viewer-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      scrollbar-width: thin;
+    }
+    .viewer-thumb {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      color: #cbd5e1;
+      max-width: 118px;
+    }
+    .viewer-thumb:hover { background: rgba(255, 255, 255, 0.14); }
+    .viewer-thumb.is-active {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+    }
+    .viewer-thumb img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .viewer-thumb span {
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
+    }
+    .img-caption { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; text-align: center; }
+    .references-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .references-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .references-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-muted); }
+    .references-list li + li { margin-top: 6px; }
+    .references-list a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    .footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    /* ===== English Study Mode Styles ===== */
+    .mode-pill-group {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .sub-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-right: 1px solid #e2e8f0;
+    }
+    .sub-mode-btn:last-child { border-right: none; }
+    .sub-mode-btn.active { background: #4338ca; color: #fff; }
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .speed-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .audio-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin: 12px 0 8px;
+    }
+    .ap-play {
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+    .ap-play:hover { background: #2563eb; }
+    .ap-play.is-playing { background: #ef4444; }
+    .ap-progress-wrap {
+      flex: 1 1 120px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .ap-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #facc15;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .ap-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .ap-loop {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-loop.active {
+      background: #facc15;
+      border-color: #facc15;
+      color: #0f172a;
+    }
+    .vocab-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+    }
+    .vocab-label {
+      color: #4338ca;
+      margin-bottom: 8px;
+    }
+    .dot-indigo { background: #4338ca; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .vocab-item {
+      background: #fff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .vocab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .vocab-term { font-weight: 800; color: #1e1b4b; font-size: 13.5px; }
+    .vocab-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #64748b; }
+    .vocab-pos {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .vocab-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .vocab-play-btn {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-play-btn:hover { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .vocab-vi { color: #0f172a; font-weight: 600; }
+    .vocab-nuance { color: #475569; font-size: 12.2px; margin-top: 2px; }
+    .bilingual-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .bilingual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #eef2ff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #312e81;
+    }
+    .bilingual-body {
+      padding: 6px 10px 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line-bi {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sub-line-bi:last-child { border-bottom: none; }
+    .sub-line-bi.is-speaking {
+      background: #dbeafe;
+      box-shadow: inset 3px 0 0 #1d4ed8;
+    }
+    .sub-line-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-top: 2px;
+    }
+    .sub-play-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-play-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sub-yt-mini {
+      font-size: 11px;
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 700;
+      padding-left: 4px;
+    }
+    .sub-en {
+      font-size: 13.6px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.48;
+    }
+    .sub-vi {
+      font-size: 12.8px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    mark.vocab-hl {
+      background: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    body.submode-en .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(5px);
+      opacity: 0.45;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-en,
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(6px);
+      opacity: 0.38;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-en .sub-line-bi,
+    body.submode-blind .sub-line-bi { cursor: pointer; }
+    .sub-reveal-hint {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    /* Vocab Studio (Flashcards + Master Glossary) */
+    .vocab-studio {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .vocab-studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vocab-studio-head h2 { margin: 4px 0 0; font-size: 21px; font-weight: 800; }
+    .studio-tabs { display: flex; gap: 6px; }
+    .studio-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab.active { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .studio-panel.is-hidden { display: none; }
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .fc-progress {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .fc-card {
+      position: relative;
+      min-height: 250px;
+      border-radius: 14px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.08);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #a7f3d0;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .fc-term { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #1e1b4b; margin: 8px 0 4px; }
+    .fc-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .fc-hint { font-size: 13px; color: #64748b; max-width: 540px; margin-top: 6px; font-style: italic; }
+    .fc-vi-main { font-size: 20px; font-weight: 800; color: #064e3b; margin-bottom: 6px; }
+    .fc-nuance { font-size: 13.8px; color: #334155; margin-bottom: 8px; }
+    .fc-ex {
+      font-size: 13px;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.8);
+      border-left: 3px solid #047857;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      width: 100%;
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .fc-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fc-btn:hover { background: #f1f5f9; }
+    .fc-btn-primary { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .fc-btn-primary:hover { background: #3730a3; }
+    .fc-btn-known.active { background: #047857; border-color: #047857; color: #fff; }
+    .fc-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 72px; text-align: center; }
+    .glossary-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .glossary-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+    .glossary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .glossary-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .glossary-table tr:last-child td { border-bottom: none; }
+    .glossary-table tr.is-hidden { display: none; }
+    .vocab-play-btn.is-playing, .sub-play-btn.is-playing {
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+    }
+    .vocab-sent-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-sent-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .vocab-sent-btn.is-playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .fc-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+    }
+    .fc-audio-btn {
+      margin-left: 0 !important;
+      font-size: 12.5px !important;
+      padding: 5px 13px !important;
+      border-radius: 8px !important;
+    }
+    .floating-audio-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px 8px 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(8px);
+      max-width: min(92vw, 440px);
+    }
+    .floating-audio-bar.is-visible { display: flex; }
+    .fab-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .fab-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fab-pause { background: #3b82f6; color: #fff; }
+    .fab-pause:hover { background: #2563eb; }
+    .fab-stop { background: #ef4444; color: #fff; }
+    .fab-stop:hover { background: #dc2626; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1120px; width: 100%; text-align: center; }
+    .lightbox-inner img { max-height: 78vh; max-width: 100%; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-title { color: #f8fafc; font-size: 14px; font-weight: 700; }
+    .lb-yt {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lightbox-cap { color: #cbd5e1; font-size: 13.5px; margin-top: 10px; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .lesson-card { grid-template-columns: 1fr; }
+      .col-text { border-right: none; border-bottom: 1px solid var(--border); }
+      .viewer-frame { position: static; }
+      .filter-count { margin-left: 0; }
+    }
+    @media (max-width: 768px) {
+      .search-input, .chapter-select, .speed-select, .glossary-search { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: max(18px, env(safe-area-inset-top)) 14px 16px; }
+      .topbar-actions { width: 100%; gap: 8px; }
+      .btn-back-lib, .btn-yt-main, .btn-secondary, .btn-print { padding: 8px 11px; font-size: 13px; }
+      .nav-bar { position: static; padding: 10px 12px 8px; }
+      .container { margin: 14px auto 40px; padding: 0 10px; gap: 16px; }
+      .triage-card, .vocab-studio, .references-card { padding: 16px 14px; }
+      .box-summary { padding: 14px 14px 12px; }
+      .box-notes { padding: 12px 14px; }
+      .col-media { padding: 12px; }
+      .sec-title { font-size: 17px; }
+      .yt-pill { margin-left: 0; }
+      .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .ap-play, .ap-loop, .viewer-nav-btn, .zoom-btn { min-height: 32px; padding: 4px 9px; }
+      .floating-audio-bar { left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: none; justify-content: space-between; }
+      .fab-label { max-width: 48vw; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; font-size: 11.5px; }
+      .nav-bar, .topbar-actions, .btn-back-lib, .zoom-btn, .lightbox, .toggle-hint, .empty-state, .audio-player, .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .fc-toolbar, .fc-stage, .fc-controls, .studio-tabs, .glossary-search, .sub-reveal-hint, .floating-audio-bar, .viewer-nav-group, .viewer-thumbs { display: none !important; }
+      .studio-panel.is-hidden { display: block !important; }
+      body.submode-en .sub-vi, body.submode-blind .sub-en, body.submode-blind .sub-vi { filter: none !important; opacity: 1 !important; }
+      .bilingual-body { max-height: none; overflow: visible; }
+      .viewer-frame { position: static; }
+      .topbar { padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0; padding: 0; gap: 14px; }
+      .triage-card, .lesson-card, .references-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .lesson-card { grid-template-columns: 1.15fr 1.05fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .lesson-card.is-hidden { display: grid !important; }
+      .transcript-body { max-height: none; overflow: visible; }
+    }
+</style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="kicker">GOOGLE CLOUD TECH · THỬ THÁCH WORKFLOW THỰC TẾ (22:39)</span>
+        <h1>We spent an entire workday without leaving the Gemini agent - Một ngày làm việc trọn vẹn không rời khỏi Gemini Agent</h1>
+        <p class="meta">Google Cloud Tech · Thời lượng: 22:39 · 20 thẻ chi tiết · 13 chương Triage · Đủ 100% khung hình UI/demo &amp; ghi chú tái lập trên Antigravity</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-back-lib" href="../index.html">← Thư viện</a>
+        <a class="btn-yt-main" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM" target="_blank" rel="noopener">▶ Mở video gốc YouTube</a>
+        <button type="button" class="btn-secondary" id="btnToggleAllSubs" onclick="toggleAllTranscripts()">📖 Mở tất cả phụ đề</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Điều hướng &amp; lọc bài giảng">
+    <div class="nav-tools">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="guideSearch" class="search-input" type="search" placeholder="Tìm tiêu đề, ý chính, từ vựng, phụ đề... (nhấn /)" autocomplete="off" />
+        <button type="button" id="btnClearSearch" class="search-clear" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Lọc mức độ ưu tiên">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả (20)</button>
+        <button type="button" class="filter-btn" data-filter="must">★ Rất đáng xem (11)</button>
+      </div>
+      
+      <select id="chapterJump" class="chapter-select" aria-label="Nhảy nhanh tới chương hoặc mục"><option value="">📑 Nhảy nhanh (13 chương)...</option><option value="#triage">★ Bản đồ lọc nhanh</option><option value="#sec-01">01. Thử thách: Một ngày làm việc không rời Gemini (00:00)</option><option value="#sec-02">02. Tin nhắn buổi sáng (Luke &amp; Mollie) (01:37)</option><option value="#sec-06">03. Chỉnh sửa Google Docs ngay trong Gemini (Luke) (05:51)</option><option value="#sec-07">04. Dùng Gemini để theo dõi thông báo (Mollie) (06:15)</option><option value="#sec-08">05. Quản lý lịch họp (Luke) (07:30)</option><option value="#sec-09">06. Xây dựng workflow tự động kiểm tra Sheets (Mollie) (07:53)</option><option value="#sec-11">07. Chuẩn bị hình nền chiến thắng bằng Gemini (Luke) (09:10)</option><option value="#sec-12">08. Soạn thảo &amp; chỉnh sửa tài liệu theo mẫu cũ (Mollie) (10:09)</option><option value="#sec-14">09. Tạo skill cắt video Shorts (Mollie) (12:07)</option><option value="#sec-15">10. Nỗ lực vào Google Meet từ trong Gemini (Luke) (13:20)</option><option value="#sec-18">11. Công bố kết quả: Ai ở trong Gemini lâu hơn? (17:01)</option><option value="#sec-19">12. Tạo hình nền phạt bằng Gemini (Mollie) (20:45)</option><option value="#sec-20">13. Cuộc họp Google Meet chốt hạ (21:26)</option></select>
+      <span class="filter-count" id="filterCount">20/20 thẻ</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+        <section class="triage-card" id="triage">
+          <div class="triage-head">
+            <div>
+              <span class="triage-kicker">BẢN ĐỒ LỌC NHANH · ĐỌC TRONG 1 PHÚT</span>
+              <h2>Video này có đáng xem không? Nên nhảy thẳng tới đoạn nào?</h2>
+            </div>
+          </div>
+          <div class='tldr-box'><div class='tldr-row'><strong>Đánh giá nhanh:</strong> Video thực nghiệm rất thú vị và thực tế (<strong>22:39</strong>) từ <strong>Luke Schlangen</strong> &amp; <strong>Mollie Pettit</strong> (Google Cloud Tech): cả hai thi đua xem ai rời khỏi <strong>Gemini agent</strong> ít giây nhất trong suốt một ngày làm việc thật. Video chứng minh Gemini for business đã đủ mạnh để gom trọn <em>email, chat, lịch họp, chỉnh sửa Google Docs trực tiếp, tự động hóa kiểm tra Google Sheets theo lịch, soạn kịch bản và tạo skill tái sử dụng</em> — đồng thời chỉ thẳng <strong>giới hạn bảo mật rõ ràng</strong> (không thể nhúng Google Meet trực tiếp) và các rủi ro click nhầm link mở tab ngoài.</div><div class='tldr-row'><strong>Nên xem nếu:</strong> Người dùng <strong>Gemini for Google Workspace</strong> hoặc <strong>Antigravity</strong> muốn thấy workflow thực chiến thay vì demo lý thuyết. Rất đáng xem kỹ các thẻ <strong>03–04</strong> (xử lý Gmail/Chat &amp; kết nối MCP), <strong>06</strong> (mở Docs nhúng ngay trong Gemini), <strong>07</strong> (Focus Time kiểm tra mỗi 30 phút), <strong>09–10</strong> (workflow kiểm tra bảng kế hoạch Sheets + dry run + đồng bộ Calendar), và <strong>12–14</strong> (soạn kịch bản theo mẫu cũ &amp; skill cắt video Shorts).</div><div class='tldr-row'><strong>Có thể lướt/bỏ qua:</strong> Có thể lướt nhanh đoạn tạo ảnh nền cúp vàng của Luke (thẻ 11), màn lách luật gắn Chrome extension bị lỗi bảo mật (thẻ 16–17 — chính video khuyến cáo không nên làm theo), và cuộc gọi Q1 roadmap hài hước cuối video (thẻ 19–20).</div></div>
+          
+            <div class="triage-table-wrap">
+              <table class="triage-table">
+                <thead>
+                  <tr>
+                    <th>Mốc giờ</th>
+                    <th>Chương &amp; Nội dung chính</th>
+                    <th>Mức độ</th>
+                    <th>Đi tới</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+              <td class="col-ch-time"><span class="mono-ts">00:00 – 01:37</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Thử thách: Một ngày làm việc không rời Gemini</strong><div class="ch-summary">Luật chơi giữa Luke và Mollie: bấm đồng hồ mỗi khi rời Gemini (kể cả mở Docs/Meet), ít thời gian nhất thắng và được chọn hình nền Meet cho người thua.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-01">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=0s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:37 – 05:51</span><br><span class="sub-dur">~4 phút</span></td>
+              <td class="col-ch-title"><strong>Tin nhắn buổi sáng (Luke &amp; Mollie)</strong><div class="ch-summary">Tìm Doc kế hoạch, gửi tin Google Chat, soạn/gửi/snooze Gmail không cần mở tab, ghi chú ý tưởng xuyên suốt ngày và kết nối MCP/công cụ bên thứ ba.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-02">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=97s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">05:51 – 06:15</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Chỉnh sửa Google Docs ngay trong Gemini (Luke)</strong><div class="ch-summary">Giao diện chia đôi nhúng thẳng Google Doc vào bên cạnh khung chat Gemini kèm thẻ xin quyền Allow once khi agent chỉnh sửa tài liệu.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-06">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=351s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">06:15 – 07:30</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Dùng Gemini để theo dõi thông báo (Mollie)</strong><div class="ch-summary">Tạo chat Focus Time định kỳ 30 phút kiểm tra email/chat mới nhưng chỉ báo khi có việc khẩn để bảo vệ sự tập trung.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-07">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=375s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">07:30 – 07:53</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Quản lý lịch họp (Luke)</strong><div class="ch-summary">Hỏi danh sách họp 1:1 trong ngày, phát hiện đồng nghiệp đã từ chối và ra lệnh hủy lịch trực tiếp qua Calendar.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-08">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=450s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">07:53 – 09:10</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Xây dựng workflow tự động kiểm tra Sheets (Mollie)</strong><div class="ch-summary">Tạo bot rà soát bảng kế hoạch livestream trước 1–2 tuần kèm dry run trên dữ liệu thật, gắn tiền tố bot, và nâng cấp đồng bộ Calendar/Email/Chat trước khi cảnh báo.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-09">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=473s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">09:10 – 10:09</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Chuẩn bị hình nền chiến thắng bằng Gemini (Luke)</strong><div class="ch-summary">Luke tự tin đang ở mức 0 giây nên tạo sẵn hình nền phòng trưng bày cúp vàng và bằng khen cho Mollie.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-opt">Tùy chọn</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-11">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=550s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">10:09 – 12:07</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Soạn thảo &amp; chỉnh sửa tài liệu theo mẫu cũ (Mollie)</strong><div class="ch-summary">Gemini tự tìm các Doc/Slide cũ để giữ đúng văn phong mở đầu/kết thúc kịch bản, tạo Doc chuẩn bị brainstorm và đính kèm thẳng vào lời mời Calendar.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-12">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=609s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">12:07 – 13:20</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Tạo skill cắt video Shorts (Mollie)</strong><div class="ch-summary">Đóng gói quy trình trích xuất bản nháp video Shorts từ video dài (tải file ngoài mất ~20 giây) thành skill tái sử dụng để lặp cải tiến dần.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-14">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=727s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">13:20 – 17:01</span><br><span class="sub-dur">~4 phút</span></td>
+              <td class="col-ch-title"><strong>Nỗ lực vào Google Meet từ trong Gemini (Luke)</strong><div class="ch-summary">Google Meet chặn nhúng iframe vì lý do bảo mật; Luke thử lách bằng Chrome extension nhưng thất bại (tốn 2:18) và họp vội với Billy (tổng 4:46).</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-15">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=800s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">17:01 – 20:45</span><br><span class="sub-dur">~4 phút</span></td>
+              <td class="col-ch-title"><strong>Công bố kết quả: Ai ở trong Gemini lâu hơn?</strong><div class="ch-summary">Mollie thắng tuyệt đối (20 giây so với 4 phút 46 giây của Luke); cả hai tổng kết bài học thực tế về làm việc tập trung và giới hạn tự nhiên của Meet.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-18">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1021s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">20:45 – 21:26</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Tạo hình nền phạt bằng Gemini (Mollie)</strong><div class="ch-summary">Mollie thiết kế hình nền cầu vồng, mèo con, kỳ lân và mèo bắn tia laser cho Luke dùng trong cuộc họp tiếp theo.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-opt">Tùy chọn</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-19">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1245s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">21:26 – 22:39</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Cuộc họp Google Meet chốt hạ</strong><div class="ch-summary">Luke nghiêm túc điều phối họp Q1 roadmap giữa nền mèo laser/cầu vồng khiến đồng nghiệp bật cười xin bản sao hình nền.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-opt">Tùy chọn</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-20">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1286s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+        </section>
+    <div class="empty-state" id="emptyState">Không tìm thấy thẻ nào khớp với từ khóa hoặc bộ lọc hiện tại.</div>
+    <article class="lesson-card" id="sec-01" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">01</span>
+                <span class="badge badge-slate">MỞ ĐẦU · LUẬT CHƠI</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 37s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=0s" target="_blank" rel="noopener" title="Mở video gốc tại 00:00">▶ Xem YouTube (00:00 – 01:37) ↗</a>
+              </div>
+              <h2 class="sec-title">Thử thách: Một ngày làm việc không rời khỏi Gemini agent</h2>
+              <p class="sec-subtitle">Bấm đồng hồ mỗi khi mở app ngoài — ít giây nhất thắng (00:00 – 01:37)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Bối cảnh:</strong> Luke Schlangen thách đố Mollie Pettit rằng cả hai có thể xử lý trọn vẹn một ngày làm việc thực tế ngay trong <strong>Gemini</strong> nhờ hệ sinh thái tích hợp rộng.</li>
+<li><strong>Luật tính giờ:</strong> Mỗi người được phát một đồng hồ bấm giờ vật lý. Bất kỳ giây nào làm việc bên ngoài Gemini (mở Google Docs, Gmail, Google Meet...) đều phải cộng vào đồng hồ.</li>
+<li><strong>Phần thưởng / Hình phạt:</strong> Người có thời gian bên ngoài ít nhất sẽ thắng và được quyền chọn hình nền Google Meet cho người thua trong cuộc họp tiếp theo.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 00:00 – 01:37)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=0s" target="_blank" rel="noopener" title="Mở YouTube tại 00:00">[00:00]</a><span class="sub-txt">Gemini có quá nhiều tích hợp đến mức vài tuần trước, mình bảo với bạn mình là Molly rằng mình nghĩ mình có thể dành cả ngày làm việc chỉ ở bên trong Gemini. Và vì rất tin tưởng mình, cô ấy bảo: được thôi, sao anh không thử làm luôn đi? — Đúng là mình chẳng nghĩ anh ấy làm nổi đâu, nhưng xem anh ấy loay hoay thử thì chắc vui lắm.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=17s" target="_blank" rel="noopener" title="Mở YouTube tại 00:17">[00:17]</a><span class="sub-txt">Và vì làm gì có bạn cũng vui hơn nên mình rủ Molly cùng tham gia. — Rốt cuộc anh ấy kéo luôn mình vào. Nhưng mình nghĩ đã làm thì làm cho tới bến cho vui. — Hôm nay chính là ngày đó. Chào Molly, khỏe không?</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=32s" target="_blank" rel="noopener" title="Mở YouTube tại 00:32">[00:32]</a><span class="sub-txt">Chào anh, em khỏe. Hôm nay anh có nhận được gói hàng nào không? — À ờ có, bên hông hộp ghi chữ timer (đồng hồ bấm giờ). — Bấm nút là nó bắt đầu chạy, bấm lần nữa là dừng. Nếu tụi mình dành cả ngày trong Gemini thì biến nó thành thử thách thật sự luôn: không ai được làm gì ngoài Gemini, nếu lỡ ra ngoài thì phải tính giờ.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=61s" target="_blank" rel="noopener" title="Mở YouTube tại 01:01">[01:01]</a><span class="sub-txt">Đối đầu trực tiếp, ai ít thời gian hơn thì thắng. — Thế hay người thắng được chọn hình nền cho người thua trong cuộc họp Google Meet đó nhé? — Haha nghe hợp lý đấy! — Vậy là bất cứ thời gian nào ngoài Gemini đều tính, ví dụ mở Google Doc hay vào Google Meet đều tính? — Đúng rồi!</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-01" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">00:00 – 01:37 · Mở đầu</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-01')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-01" src="frames/scene_01.webp" alt="Thử thách: Một ngày làm việc không rời khỏi Gemini agent - 00:00 – 01:37 · Mở đầu" class="frame-img viewer-slide is-active" data-sec-id="sec-01" data-global-idx="0" data-title="Thử thách: Một ngày làm việc không rời khỏi Gemini agent" data-tag="00:00 – 01:37 · Mở đầu" data-caption="Hai luật chơi đơn giản: (1) Rời khỏi Gemini là đồng hồ bắt đầu chạy; (2) Tổng thời gian ít hơn sẽ chiến thắng và được chọn hình nền Meet cho người thua." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=0s" data-ts="00:00 – 01:37" onclick="openLightbox(0)" />
+              </div>
+              <p class="img-caption" id="cap-sec-01">Hai luật chơi đơn giản: (1) Rời khỏi Gemini là đồng hồ bắt đầu chạy; (2) Tổng thời gian ít hơn sẽ chiến thắng và được chọn hình nền Meet cho người thua.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-02" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">02</span>
+                <span class="badge badge-blue">BUỔI SÁNG · CHAT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 12s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=97s" target="_blank" rel="noopener" title="Mở video gốc tại 01:37">▶ Xem YouTube (01:37 – 02:49) ↗</a>
+              </div>
+              <h2 class="sec-title">Tìm tài liệu kế hoạch &amp; nhắn Google Chat cho đồng nghiệp</h2>
+              <p class="sec-subtitle">Mollie khởi động ngày làm việc trong Gemini for business (01:37 – 02:49)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Khởi động bằng tài liệu sẵn có:</strong> Mollie trỏ Gemini tới bản Google Doc nháp kế hoạch công việc trong ngày để agent tự tìm và nắm bối cảnh (context).</li>
+<li><strong>Nhắn tin trực tiếp qua Google Chat:</strong> Thay vì mở ứng dụng chat, cô nhờ Gemini kiểm tra giờ ghi hình trên Calendar và gửi luôn tin nhắn rủ đồng nghiệp Tilde làm co-host.</li>
+<li><strong>Thói quen giữ nhịp:</strong> Không cần liên tục nhảy sang app khác để kiểm chứng — hãy kiểm tra bản nháp ngay trong chat rồi để agent thực thi.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 01:37 – 02:49)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=96s" target="_blank" rel="noopener" title="Mở YouTube tại 01:36">[01:36]</a><span class="sub-txt">Ôi trời, mình phải bắt đầu thôi. Mình có buổi ghi hình này, buổi kia và buổi này nữa. Mục tiêu hôm nay của mình là ở nguyên trong Gemini for business suốt cả ngày. Mình đã soạn sẵn kế hoạch các việc có thể xử lý hôm nay.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=126s" target="_blank" rel="noopener" title="Mở YouTube tại 02:06">[02:06]</a><span class="sub-txt">Bạn tìm giúp mình tài liệu đó nhé? Được rồi, việc đầu tiên tưởng là không làm nổi trong Gemini đâu, hóa ra làm được ở đây luôn! Tuyệt, nó có thể gửi tin nhắn chat thay mình. Buổi ghi hình sáng thứ Sáu đã có trên lịch. Rồi, bạn gửi giúp mình luôn nhé? Nó đã gửi một tin nhắn Google Chat.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=146s" target="_blank" rel="noopener" title="Mở YouTube tại 02:26">[02:26]</a><span class="sub-txt">Quá đã! Mình cứ tạm tin là nó gửi xong mượt mà rồi. Thật sự rất ngầu. — Về phần mình, đồng hồ đã sẵn sàng ở mức 0 giây — đúng y con số mình định giữ tới cuối ngày vì mình sẽ không rời Gemini dù chỉ một lần. Bắt đầu bằng việc xử lý xong cái email đó thôi.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Ghi chú thực chiến (Prompt &amp; Antigravity):</strong> Gom yêu cầu đọc lịch + soạn tin vào <strong>một câu duy nhất</strong> giúp giảm lượt trao đổi. Trên Antigravity, bạn có thể tái lập bằng plugin <strong>Google Drive/Calendar</strong> kết hợp quy trình xác nhận trước khi gửi. <em>Đánh đổi/Rủi ro:</em> gửi trực tiếp tin nhắn mà không mở Chat kiểm tra lại dễ bị sai người nhận/ngữ cảnh — luôn yêu cầu agent hiển thị bản nháp &amp; người nhận trước khi chốt.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-02" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">01:37 – 02:49 · Google Chat &amp; Drive</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-02')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-02" src="frames/scene_02.webp" alt="Tìm tài liệu kế hoạch &amp; nhắn Google Chat cho đồng nghiệp - 01:37 – 02:49 · Google Chat &amp; Drive" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-02" data-global-idx="1" data-title="Tìm tài liệu kế hoạch &amp; nhắn Google Chat cho đồng nghiệp" data-tag="01:37 – 02:49 · Google Chat &amp; Drive" data-caption="Prompt của Mollie nhờ Gemini kiểm tra lịch ghi hình thứ Sáu và soạn lời mời Tilde đồng dẫn (co-host) tập Advent of Agents mà không cần mở Google Chat hay Calendar." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=97s" data-ts="01:37 – 02:49" onclick="openLightbox(1)" />
+              </div>
+              <p class="img-caption" id="cap-sec-02">Prompt của Mollie nhờ Gemini kiểm tra lịch ghi hình thứ Sáu và soạn lời mời Tilde đồng dẫn (co-host) tập Advent of Agents mà không cần mở Google Chat hay Calendar.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-03" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">03</span>
+                <span class="badge badge-blue">BUỔI SÁNG · GMAIL</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 05s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=169s" target="_blank" rel="noopener" title="Mở video gốc tại 02:49">▶ Xem YouTube (02:49 – 03:54) ↗</a>
+              </div>
+              <h2 class="sec-title">Soạn, gửi và hẹn nhắc lại (snooze) email ngay trong Gemini</h2>
+              <p class="sec-subtitle">Luke xử lý trọn vòng đời một email mà không bấm mở Gmail (02:49 – 03:54)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Duyệt bản nháp trước khi gửi:</strong> Luke dùng prompt rõ ràng <em>"soạn thảo email để mình xem lại trước khi bạn gửi"</em> (draft the email we will review before I have you send it).</li>
+<li><strong>Cạm bẫy nút mở ngoài:</strong> Nếu bấm vào liên kết xem trước, trình duyệt sẽ mở Gmail và tính giờ — vì vậy Luke giữ nguyên thao tác gửi ngay trong Gemini.</li>
+<li><strong>Đóng vòng theo dõi bằng Snooze:</strong> Sau khi gửi email, anh ra lệnh hẹn nhắc (snooze) luồng thư tới thứ Tư tuần sau để không bị quên việc follow-up.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 02:49 – 03:54)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=169s" target="_blank" rel="noopener" title="Mở YouTube tại 02:49">[02:49]</a><span class="sub-txt">Hãy soạn thảo email để mình xem lại trước khi bạn gửi nhé. À, nếu mình bấm vào liên kết này thì nó sẽ đẩy mình sang Gmail — đúng thói quen bình thường mình vẫn làm rồi bấm gửi.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=184s" target="_blank" rel="noopener" title="Mở YouTube tại 03:04">[03:04]</a><span class="sub-txt">Nhưng vì luật chơi nên mình không được dùng nút mở Gmail đó, không thì đồng hồ chạy mất. Giờ làm sao đây? 'Chào Corinna, buổi hôm nay diễn ra rất tốt, nhiều người tham gia hơn hẳn và tương tác cực kỳ sôi nổi. Nhắc nhẹ mọi người tham gia Friday Vibe Day nhé!' Mình chưa bao giờ gửi email trực tiếp từ trong Gemini trước đây cả. Ồ, gửi luôn nào!</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=214s" target="_blank" rel="noopener" title="Mở YouTube tại 03:34">[03:34]</a><span class="sub-txt">Rồi, email đó tạm xong, nhưng có thể mình cần kiểm tra lại sau. Vậy mình có thể snooze (tạm ẩn/hẹn nhắc) email này tới thứ Tư tuần sau để theo dõi tiếp không? Xong rồi, tự nhiên thấy thư thái hẳn.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Ghi chú thực chiến (Antigravity + Gmail CLI):</strong> Bạn làm được đúng luồng này bằng plugin <code>gmail</code> trong Antigravity (soạn draft → in toàn văn để duyệt → gửi → gắn nhãn follow-up). <em>Lưu ý giới hạn:</em> không phải connector nào cũng hỗ trợ thao tác UI-only như nút Snooze mặc định của Gmail; giải pháp thay thế bền vững là gắn label <code>Follow-up</code> hoặc đặt lời nhắc <code>/schedule</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-03" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">02:49 – 03:54 · Gmail</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-03')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-03" src="frames/scene_03.webp" alt="Soạn, gửi và hẹn nhắc lại (snooze) email ngay trong Gemini - 02:49 – 03:54 · Gmail" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-03" data-global-idx="2" data-title="Soạn, gửi và hẹn nhắc lại (snooze) email ngay trong Gemini" data-tag="02:49 – 03:54 · Gmail" data-caption="Gemini hiển thị đầy đủ bản nháp email (To, CC, Subject, nội dung) ngay trong giao diện tối để Luke duyệt trước khi ra lệnh gửi và snooze tới thứ Tư tuần sau." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=169s" data-ts="02:49 – 03:54" onclick="openLightbox(2)" />
+              </div>
+              <p class="img-caption" id="cap-sec-03">Gemini hiển thị đầy đủ bản nháp email (To, CC, Subject, nội dung) ngay trong giao diện tối để Luke duyệt trước khi ra lệnh gửi và snooze tới thứ Tư tuần sau.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-04" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">04</span>
+                <span class="badge badge-teal">TÍCH HỢP · MCP</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 05s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=234s" target="_blank" rel="noopener" title="Mở video gốc tại 03:54">▶ Xem YouTube (03:54 – 04:59) ↗</a>
+              </div>
+              <h2 class="sec-title">Hộp thư ghi ý tưởng xuyên ngày &amp; kết nối MCP ngoài Google</h2>
+              <p class="sec-subtitle">Mollie hoàn tất lọc tin sáng và giới thiệu hệ sinh thái tích hợp (03:54 – 04:59)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Hệ thống bắt ý tưởng tự động:</strong> Mollie thiết lập một luồng để bất kỳ ý tưởng nào nảy ra trong ngày gửi vào Gemini đều được nối tiếp (append) vào cùng một Google Doc.</li>
+<li><strong>Mở rộng ra ngoài Workspace:</strong> Video lưu ý Gemini for Workspace không chỉ kết nối Gmail/Chat mà còn hỗ trợ <code>Slack</code>, <code>Microsoft 365</code>, <code>Jira</code>, <code>Salesforce</code>, <code>ServiceNow</code> và các <strong>custom MCP connectors</strong>.</li>
+<li><strong>Làm song song nhiều việc:</strong> Trong một buổi sáng triage, Mollie vừa rủ đồng nghiệp co-host, gửi lời mời Calendar, vừa trả lời câu hỏi theo đúng thread chat bằng dữ liệu tra từ bảng kế hoạch.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 03:54 – 04:59)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=242s" target="_blank" rel="noopener" title="Mở YouTube tại 04:02">[04:02]</a><span class="sub-txt">Mình đã gửi xong tin nhắn cho đồng nghiệp mà không cần rời Gemini. Mình cũng nhận ra suốt cả ngày sẽ còn nảy ra nhiều ý tưởng muốn nhắc tới trong video này, nên mình dựng một quy ước: cứ đưa ý tưởng cho Gemini là nó tự thêm vào một tài liệu Doc chung. À, nhân tiện nói thêm là tụi mình dùng Google Chat và Gmail vì làm ở Google, nhưng Gemini for Workspace cũng kết nối được với Slack, Microsoft 365, Jira, Salesforce, ServiceNow và các MCP connector tùy chỉnh.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=266s" target="_blank" rel="noopener" title="Mở YouTube tại 04:26">[04:26]</a><span class="sub-txt">Bạn hoàn toàn áp dụng được trong không gian làm việc của riêng mình. Một vài việc mình đã giải quyết xong từ Gemini là nhắn hỏi đồng nghiệp co-host tập tiếp theo, gửi vài lời mời lịch họp. Mình nhận ra còn làm hai việc song song được: có đồng nghiệp hỏi một câu và mình trả lời ngay từ trong Gemini. Thôi câu này tạm để lát xử lý.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=294s" target="_blank" rel="noopener" title="Mở YouTube tại 04:54">[04:54]</a><span class="sub-txt">Xong lượt lọc tin buổi sáng rồi và mình thấy khá ổn. Trước đây mình không hề biết mình có thể xử lý được nhiều thứ đến thế ngay bên trong Gemini, giờ thì mình thực sự nghĩ mình sẽ đi qua cả ngày không cần rời nó.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Ghi chú thực chiến (Idea Inbox):</strong> Cách tạo một tài liệu <em>Idea Inbox</em> chuyên dùng để agent ghi nối (append) trong ngày cực kỳ hữu ích khi làm nghiên cứu hoặc sản xuất nội dung. Trên Antigravity, mô hình tương đương là giữ một file Markdown trong workspace hoặc một Google Doc/Sheet kèm <strong>MCP servers</strong> (như PubMed, Chrome DevTools, Drive/Gmail). <em>Đánh đổi:</em> càng nối nhiều connector bên thứ ba, bạn càng cần kiểm soát quyền đọc/ghi và dữ liệu nhạy cảm chặt chẽ hơn.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-04" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">03:54 – 04:59 · MCP &amp; Triage</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-04')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-04" src="frames/scene_04.webp" alt="Hộp thư ghi ý tưởng xuyên ngày &amp; kết nối MCP ngoài Google - 03:54 – 04:59 · MCP &amp; Triage" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-04" data-global-idx="3" data-title="Hộp thư ghi ý tưởng xuyên ngày &amp; kết nối MCP ngoài Google" data-tag="03:54 – 04:59 · MCP &amp; Triage" data-caption="Gemini tìm bài đăng độc lập của đồng nghiệp trong Google Chat, trích xuất danh sách chuyên gia từ bảng lịch và soạn sẵn câu trả lời theo đúng luồng (thread)." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=234s" data-ts="03:54 – 04:59" onclick="openLightbox(3)" />
+              </div>
+              <p class="img-caption" id="cap-sec-04">Gemini tìm bài đăng độc lập của đồng nghiệp trong Google Chat, trích xuất danh sách chuyên gia từ bảng lịch và soạn sẵn câu trả lời theo đúng luồng (thread).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-05" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">05</span>
+                <span class="badge badge-blue">EMAIL KHẨN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 52s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=299s" target="_blank" rel="noopener" title="Mở video gốc tại 04:59">▶ Xem YouTube (04:59 – 05:51) ↗</a>
+              </div>
+              <h2 class="sec-title">Lọc email khẩn &amp; nhận gợi ý cấu trúc tab Luke&#x27;s Focus</h2>
+              <p class="sec-subtitle">Suýt mở nhầm Gmail nhưng giữ vững 0 giây (04:59 – 05:51)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Lọc email khẩn:</strong> Luke kiểm tra các email quan trọng cần phản hồi (đùa rằng email toàn công ty từ CEO Sundar cũng tính là gửi cho anh).</li>
+<li><strong>Suýt phạm luật:</strong> Giao diện gần như mở sang tab Gmail — một rủi ro UX thường gặp khi agent nhúng các nút liên kết trực tiếp tới app gốc.</li>
+<li><strong>Chủ động nắm ngữ cảnh tài liệu:</strong> Gemini tự đọc cấu trúc tab <code>Mollie's focus</code> trong tài liệu <em>Day in Gemini challenges</em> để gợi ý bố cục hợp lý cho tab <code>Luke's focus</code>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 04:59 – 05:51)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=299s" target="_blank" rel="noopener" title="Mở YouTube tại 04:59">[04:59]</a><span class="sub-txt">Việc tiếp theo mình muốn làm là đảm bảo không bỏ sót email khẩn nào. Xem nào... Ồ! Có email từ Sundar này — ý là ông ấy gửi cho toàn công ty nhưng vẫn có gửi cho mình nên tính luôn!</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=316s" target="_blank" rel="noopener" title="Mở YouTube tại 05:16">[05:16]</a><span class="sub-txt">Chết, nó suýt nữa mở sang Gmail, thế là phải bấm giờ mất. Vẫn giữ được 0 giây là thấy ngon rồi. Không biết Molly có đang ở 0 giây không, nhưng chắc chẳng ai tốt hơn 0 giây được đâu nhỉ? À, Molly có giúp mình tạo sẵn một tab trống tên là Luke's Focus.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=345s" target="_blank" rel="noopener" title="Mở YouTube tại 05:45">[05:45]</a><span class="sub-txt">Giờ mình vào chỉnh sửa tài liệu đó luôn. Mình nghĩ cách này hợp lệ, không phạm luật đâu, vì nó vẫn đang nằm ở bên trong Gemini.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-05" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">04:59 – 05:51 · Email &amp; Doc Tab</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-05')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-05" src="frames/scene_05.webp" alt="Lọc email khẩn &amp; nhận gợi ý cấu trúc tab Luke&#x27;s Focus - 04:59 – 05:51 · Email &amp; Doc Tab" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-05" data-global-idx="4" data-title="Lọc email khẩn &amp; nhận gợi ý cấu trúc tab Luke&#x27;s Focus" data-tag="04:59 – 05:51 · Email &amp; Doc Tab" data-caption="Gemini đọc tài liệu chung, phát hiện Mollie đã tạo sẵn tab trống Luke&#x27;s Focus và chủ động đề xuất cách phân chia nhiệm vụ khác biệt để đối chiếu hai bên." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=299s" data-ts="04:59 – 05:51" onclick="openLightbox(4)" />
+              </div>
+              <p class="img-caption" id="cap-sec-05">Gemini đọc tài liệu chung, phát hiện Mollie đã tạo sẵn tab trống Luke&#x27;s Focus và chủ động đề xuất cách phân chia nhiệm vụ khác biệt để đối chiếu hai bên.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-06" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">06</span>
+                <span class="badge badge-emerald">ĐIỂM SÁNG UI</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 24s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=351s" target="_blank" rel="noopener" title="Mở video gốc tại 05:51">▶ Xem YouTube (05:51 – 06:15) ↗</a>
+              </div>
+              <h2 class="sec-title">Nhúng &amp; chỉnh sửa Google Docs trực tiếp ngay trong Gemini</h2>
+              <p class="sec-subtitle">Làm việc chia đôi màn hình kèm thẻ xin quyền Allow once (05:51 – 06:15)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Trình xem &amp; sửa nhúng native:</strong> Gemini có thể mở trực tiếp Google Doc ngay cạnh khung hội thoại (split-pane), cho phép gõ tay hoặc nhờ agent cập nhật mà không đổi tab.</li>
+<li><strong>Kiểm soát an toàn rõ ràng:</strong> Trước khi ghi thay đổi vào tài liệu thật, agent hiển thị thẻ <code>Agent needs your permission</code> với nút <code>Allow once</code> để người dùng xác nhận từng lượt.</li>
+<li><strong>Không phải lách luật:</strong> Cả Luke và Mollie đều đồng thuận đây chính là thiết kế chủ đích (intended use) của trải nghiệm tích hợp Workspace.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 05:51 – 06:15)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=351s" target="_blank" rel="noopener" title="Mở YouTube tại 05:51">[05:51]</a><span class="sub-txt">Nói về những tính năng Gemini làm được mà trước giờ mình không biết: bạn có thể nhúng thẳng Google Docs vào trong Gemini và làm việc trực tiếp ngay tại đó luôn.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=364s" target="_blank" rel="noopener" title="Mở YouTube tại 06:04">[06:04]</a><span class="sub-txt">Nên mình không cần nhảy ra ngoài để sửa nữa, cứ biên tập ngay trong này thôi. Chuyện này dễ hơn mình tưởng rất nhiều. — Mình không nghĩ đây là kẽ hở đâu, đây chính là cách sử dụng đúng thiết kế nên không cần bấm giờ.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Đánh giá ưu/nhược điểm:</strong> Chế độ chia đôi Doc + Agent giúp giảm tối đa việc chuyển ngữ cảnh (context switching) và nhìn thấy ngay diff nội dung vừa được cập nhật. <em>Nhược điểm:</em> khung tài liệu hẹp hơn màn hình Docs đầy đủ, hơi khó thao tác với bảng nhiều cột hoặc định dạng phức tạp.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-06" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">05:51 – 06:15 · Embedded Docs</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-06')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-06" src="frames/scene_06.webp" alt="Nhúng &amp; chỉnh sửa Google Docs trực tiếp ngay trong Gemini - 05:51 – 06:15 · Embedded Docs" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-06" data-global-idx="5" data-title="Nhúng &amp; chỉnh sửa Google Docs trực tiếp ngay trong Gemini" data-tag="05:51 – 06:15 · Embedded Docs" data-caption="Khung phải mở nguyên trình soạn thảo Google Docs của &#x27;Day in Gemini challenges&#x27;; khung trái hiện tiến trình agent kèm hộp thoại xin phép &#x27;Agent needs your permission → Allow once&#x27;." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=351s" data-ts="05:51 – 06:15" onclick="openLightbox(5)" />
+              </div>
+              <p class="img-caption" id="cap-sec-06">Khung phải mở nguyên trình soạn thảo Google Docs của &#x27;Day in Gemini challenges&#x27;; khung trái hiện tiến trình agent kèm hộp thoại xin phép &#x27;Agent needs your permission → Allow once&#x27;.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-07" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">07</span>
+                <span class="badge badge-indigo">TỰ ĐỘNG HÓA · FOCUS</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 15s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=375s" target="_blank" rel="noopener" title="Mở video gốc tại 06:15">▶ Xem YouTube (06:15 – 07:30) ↗</a>
+              </div>
+              <h2 class="sec-title">Thiết lập phiên chat Focus Time kiểm tra tin mỗi 30 phút</h2>
+              <p class="sec-subtitle">Chống gián đoạn thông báo nhưng không bỏ lỡ việc khẩn (06:15 – 07:30)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Bài toán thực tế:</strong> Đóng Gmail/Chat suốt buổi thì yên tĩnh nhưng dễ lo lắng bỏ lỡ tin nhắn gấp từ sếp hoặc đồng nghiệp.</li>
+<li><strong>Giải pháp bộ lọc định kỳ:</strong> Mollie tạo riêng một phiên chat chạy lịch <strong>30 phút/lần</strong> để quét email &amp; chat mới, chỉ báo lên nếu thực sự khẩn cấp.</li>
+<li><strong>Giá trị lâu dài:</strong> Không chỉ hữu ích trong thử thách này, đây là công thức bảo vệ <em>giờ tập trung sâu (focus time)</em> áp dụng được cho mọi ngày làm việc bình thường.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 06:15 – 07:30)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=379s" target="_blank" rel="noopener" title="Mở YouTube tại 06:19">[06:19]</a><span class="sub-txt">Lúc nghỉ giải lao mình chợt nhận ra: buổi sáng mình đã kiểm tra tin rồi, nhưng lỡ có tin nhắn chat hay email mới đến thì sao biết được? Thế là mình tạo một đoạn chat Gemini mới với nhiệm vụ duy nhất là cứ 30 phút quét xem có email/chat mới không — nhưng không được làm phiền mình vì từng tin lẻ tẻ, vì mình muốn có thời gian tập trung.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=407s" target="_blank" rel="noopener" title="Mở YouTube tại 06:47">[06:47]</a><span class="sub-txt">Sẽ có nhiều ngày mình không cần ở nguyên trong Gemini, chỉ cần một khoảng thời gian làm việc sâu mà không bị réo từng tin chat, nhưng vẫn biết ngay nếu có việc quan trọng.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=424s" target="_blank" rel="noopener" title="Mở YouTube tại 07:04">[07:04]</a><span class="sub-txt">Nên mình rất thích việc đã dựng sẵn cơ chế này cho tương lai. Giờ mình thấy yên tâm hẳn khi rời mắt khỏi chat và email. Đây rồi, lúc mình quay lại thì Focus Time đã tự báo: không có gì khẩn cấp cả. Mọi thứ tới giờ nhẹ nhàng thật!</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Tái lập trên Antigravity (<code>/schedule</code>):</strong> Bạn có thể tạo ngay một automation cron định kỳ (ví dụ mỗi 30 phút trong giờ hành chính) dùng <code>gmail</code> CLI để lọc thư chưa đọc theo tiêu chí ưu tiên/người gửi quan trọng và chỉ thông báo khi có việc cần hành động. <em>Đánh đổi/Rủi ro:</em> chạy cron quá dày tốn lượt gọi mô hình/quota; với công việc không quá gấp, chu kỳ 60–120 phút hoặc 2 khung giờ sáng/chiều thường tối ưu hơn.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-07" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">06:15 – 07:30 · Scheduled Check-in</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-07')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-07" src="frames/scene_07.webp" alt="Thiết lập phiên chat Focus Time kiểm tra tin mỗi 30 phút - 06:15 – 07:30 · Scheduled Check-in" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-07" data-global-idx="6" data-title="Thiết lập phiên chat Focus Time kiểm tra tin mỗi 30 phút" data-tag="06:15 – 07:30 · Scheduled Check-in" data-caption="Phiên chat Focus Time tự chạy lúc 2:30 PM, 3:00 PM và 3:30 PM — báo gọn &#x27;không có gì khẩn cấp, bạn cứ tiếp tục làm việc&#x27; thay vì dội hàng loạt thông báo lặt vặt." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=375s" data-ts="06:15 – 07:30" onclick="openLightbox(6)" />
+              </div>
+              <p class="img-caption" id="cap-sec-07">Phiên chat Focus Time tự chạy lúc 2:30 PM, 3:00 PM và 3:30 PM — báo gọn &#x27;không có gì khẩn cấp, bạn cứ tiếp tục làm việc&#x27; thay vì dội hàng loạt thông báo lặt vặt.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-08" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">08</span>
+                <span class="badge badge-blue">LỊCH HỌP</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 23s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=450s" target="_blank" rel="noopener" title="Mở video gốc tại 07:30">▶ Xem YouTube (07:30 – 07:53) ↗</a>
+              </div>
+              <h2 class="sec-title">Rà soát họp 1:1 trong ngày &amp; hủy lịch bị từ chối</h2>
+              <p class="sec-subtitle">Luke dọn sạch Calendar bằng câu lệnh tự nhiên (07:30 – 07:53)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Truy vấn lịch nhanh:</strong> Chỉ với một câu hỏi ngắn, Gemini gom đúng các cuộc họp 1:1 trong ngày kèm trạng thái chấp nhận/từ chối của từng người.</li>
+<li><strong>Hành động dọn lịch tức thì:</strong> Thấy Jack đã từ chối buổi họp, Luke ra lệnh thẳng <code>Cancel the meeting with Jack</code> để xóa khỏi Calendar.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 07:30 – 07:53)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=447s" target="_blank" rel="noopener" title="Mở YouTube tại 07:27">[07:27]</a><span class="sub-txt">Vì Gemini có quyền truy cập lịch của mình nên nó báo chính xác hôm nay mình có cuộc họp nào. Mình vừa họp với Molly xong, chiều có buổi với Billy, còn Jack đã từ chối buổi 1:1 của tụi mình. Nên mình chỉ cần bảo: hủy cuộc họp với Jack để xóa nó khỏi lịch là xong.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-08" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">07:30 – 07:53 · Google Calendar</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-08')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-08" src="frames/scene_08.webp" alt="Rà soát họp 1:1 trong ngày &amp; hủy lịch bị từ chối - 07:30 – 07:53 · Google Calendar" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-08" data-global-idx="7" data-title="Rà soát họp 1:1 trong ngày &amp; hủy lịch bị từ chối" data-tag="07:30 – 07:53 · Google Calendar" data-caption="Prompt &#x27;What 1:1 meetings do I have today?&#x27; trả về danh sách các buổi họp 1:1, ghi rõ Jack đã từ chối buổi 2:00 PM và buổi với Billy lúc 3:30 PM đang chờ phản hồi." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=450s" data-ts="07:30 – 07:53" onclick="openLightbox(7)" />
+              </div>
+              <p class="img-caption" id="cap-sec-08">Prompt &#x27;What 1:1 meetings do I have today?&#x27; trả về danh sách các buổi họp 1:1, ghi rõ Jack đã từ chối buổi 2:00 PM và buổi với Billy lúc 3:30 PM đang chờ phản hồi.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-09" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">09</span>
+                <span class="badge badge-indigo">WORKFLOW · SHEETS</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 45s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=473s" target="_blank" rel="noopener" title="Mở video gốc tại 07:53">▶ Xem YouTube (07:53 – 08:38) ↗</a>
+              </div>
+              <h2 class="sec-title">Xây workflow kiểm tra bảng kế hoạch livestream &amp; chạy thử (dry run)</h2>
+              <p class="sec-subtitle">Rà soát mục thiếu trước 1–2 tuần và gắn tiền tố bot rõ ràng (07:53 – 08:38)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Luật kiểm tra cụ thể:</strong> Quét bảng tính kế hoạch livestream <em>Google Cloud Live</em> tự động trước ngày quay <strong>1 và 2 tuần</strong> để phát hiện ô còn thiếu.</li>
+<li><strong>Best practice — Dry run trước khi bật lịch:</strong> Mollie yêu cầu chạy thử trên tab dữ liệu thật năm 2026 (<em>dry run audit</em>) để xem bot bắt lỗi có chuẩn không trước khi khóa quy tắc.</li>
+<li><strong>Minh bạch khi gửi nhóm:</strong> Chấp nhận gợi ý của Gemini gắn tiền tố emoji robot <code>automated via Gemini</code> đầu mỗi cảnh báo và tinh gọn nội dung cho bớt rườm rà.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 07:53 – 08:38)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=475s" target="_blank" rel="noopener" title="Mở YouTube tại 07:55">[07:55]</a><span class="sub-txt">Giờ mình muốn dựng một workflow cho bảng theo dõi kế hoạch Google Cloud Live — nơi tụi mình quản lý các buổi livestream sắp tới. Mình muốn Gemini tự kiểm tra vào mốc 1 và 2 tuần trước ngày quay và báo những mục còn thiếu. Hãy chạy dry run (chạy thử) trên tab 2026 để mình xem workflow bắt được gì trên dữ liệu thật trước khi chốt luật và lịch chạy.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=501s" target="_blank" rel="noopener" title="Mở YouTube tại 08:21">[08:21]</a><span class="sub-txt">Ồ, thiếu nhiều phết đấy. Mình rất thích ý tưởng gắn tiền tố emoji con bot 'automated via Gemini' ở đầu mỗi cảnh báo để cả nhóm biết là thông báo tự động chứ không phải mình nhắn tay. Làm cho nó gọn hơn, đỡ dài dòng giúp mình nhé?</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Prompt mẫu cực hay (Dry Run trước khi tự động):</strong> Luôn thêm câu <em>"Dry run audit trên tab dữ liệu thật trước khi khóa rule và lịch gửi"</em> khi dựng bất kỳ bot kiểm tra Google Sheets nào (giúp tránh spam cả nhóm vì hiểu sai cột). Trên Antigravity, bạn làm y hệt với plugin <code>gsheets</code> + <code>/schedule</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-09" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">07:53 – 08:38 · Sheets Audit Bot</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-09')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-09" src="frames/scene_09.webp" alt="Xây workflow kiểm tra bảng kế hoạch livestream &amp; chạy thử (dry run) - 07:53 – 08:38 · Sheets Audit Bot" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-09" data-global-idx="8" data-title="Xây workflow kiểm tra bảng kế hoạch livestream &amp; chạy thử (dry run)" data-tag="07:53 – 08:38 · Sheets Audit Bot" data-caption="Bảng kết quả dry run phát hiện chính xác lỗi dữ liệu trên dòng 8/12: thiếu Project Folder và ngày Kickoff Call bị nhập nhầm sau ngày phát sóng (12/18/2026)." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=473s" data-ts="07:53 – 08:38" onclick="openLightbox(8)" />
+              </div>
+              <p class="img-caption" id="cap-sec-09">Bảng kết quả dry run phát hiện chính xác lỗi dữ liệu trên dòng 8/12: thiếu Project Folder và ngày Kickoff Call bị nhập nhầm sau ngày phát sóng (12/18/2026).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-10" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">10</span>
+                <span class="badge badge-amber">NÂNG CẤP WORKFLOW</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 32s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=518s" target="_blank" rel="noopener" title="Mở video gốc tại 08:38">▶ Xem YouTube (08:38 – 09:10) ↗</a>
+              </div>
+              <h2 class="sec-title">Nâng cấp bot tự đồng bộ Calendar/Email/Chat trước khi cảnh báo</h2>
+              <p class="sec-subtitle">Chủ động điền dữ liệu còn trống &amp; cú click nhầm tốn giây đầu tiên (08:38 – 09:10)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Tư duy nâng cấp từ 'chỉ báo lỗi' sang 'tự sửa trước':</strong> Thay vì tin tuyệt đối vào ô trống trong Sheets, bot quét thêm <strong>Calendar, Gmail và Chat spaces</strong> để tự điền ngày <code>Kickoff</code>, <code>Prep</code>, <code>Tech Check</code> đã chốt.</li>
+<li><strong>Rào chắn an toàn dữ liệu:</strong> Ghi rõ luật <em>không bao giờ ghi đè</em> (never overwriting) ô đã có ngày hoặc chữ <code>NA / N/A</code>, và đính kèm ghi chú 1 dòng những gì vừa đồng bộ.</li>
+<li><strong>Cú sảy chân đầu tiên:</strong> Mollie vô tình bấm mở liên kết bảng tính ra ngoài trong tích tắc (~1 giây) nên phải bấm giờ — mất thành tích hoàn hảo 0 giây.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 08:38 – 09:10)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=518s" target="_blank" rel="noopener" title="Mở YouTube tại 08:38">[08:38]</a><span class="sub-txt">Mình mới nảy ra ý hay nữa: hiện tại bot chỉ dựa vào việc tụi mình đã nhập ngày vào bảng tính hay chưa. Giờ mình nâng cấp nó kiểm tra cả lịch, email và các nhóm chat để tìm thông tin đã xác nhận rồi tự cập nhật vào bảng tính trước khi gửi cảnh báo.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=530s" target="_blank" rel="noopener" title="Mở YouTube tại 08:50">[08:50]</a><span class="sub-txt">Ấy chết, mình không định mở đâu! À... về mặt kỹ thuật thì tab vừa mở ra khoảng một giây nên mình vẫn ghi thêm giờ. Chỉ là mở ra rồi đóng ngay thôi, lỗi của mình. Thế là tan giấc mơ ngày hoàn hảo rồi. Dù sao cũng mới dưới một giây nên nếu Luke bị dính thời gian nào thì mình vẫn ổn.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Ghi chú thực chiến (Idempotency &amp; Guardrail):</strong> Chi tiết <em>"chỉ điền vào ô trống, không ghi đè ô đã có hoặc <code>NA/N/A</code>"</em> là nguyên tắc vàng khi cho AI agent tự sửa bảng dữ liệu chung. <em>Đánh đổi/Rủi ro:</em> đọc chéo Calendar/Email/Chat dễ khớp nhầm cuộc họp trùng tên — luôn bắt buộc kèm 1 dòng log <em>đã đồng bộ từ nguồn nào</em> để cả team dễ kiểm chứng.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-10" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">08:38 – 09:10 · Cross-App Sync</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-10')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-10" src="frames/scene_10.webp" alt="Nâng cấp bot tự đồng bộ Calendar/Email/Chat trước khi cảnh báo - 08:38 – 09:10 · Cross-App Sync" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-10" data-global-idx="9" data-title="Nâng cấp bot tự đồng bộ Calendar/Email/Chat trước khi cảnh báo" data-tag="08:38 – 09:10 · Cross-App Sync" data-caption="Quy tắc nâng cấp Google Calendar Auto-Sync: chỉ điền vào ô trống (K, L, M), tuyệt đối không ghi đè ngày đã có hoặc giá trị NA / N/A." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=518s" data-ts="08:38 – 09:10" onclick="openLightbox(9)" />
+              </div>
+              <p class="img-caption" id="cap-sec-10">Quy tắc nâng cấp Google Calendar Auto-Sync: chỉ điền vào ô trống (K, L, M), tuyệt đối không ghi đè ngày đã có hoặc giá trị NA / N/A.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-11" data-priority="optional">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">11</span>
+                <span class="badge badge-slate">TẠO ẢNH · VUI VẺ</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 59s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=550s" target="_blank" rel="noopener" title="Mở video gốc tại 09:10">▶ Xem YouTube (09:10 – 10:09) ↗</a>
+              </div>
+              <h2 class="sec-title">Luke tự tin tạo sẵn hình nền chiến thắng cho Mollie</h2>
+              <p class="sec-subtitle">Sinh 2 mẫu ảnh 1920×1080 phòng trưng bày cúp vàng ngay trong chat (09:10 – 10:09)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Mục tiêu hài hước:</strong> Vẫn giữ mốc 0 giây gần hết ngày, Luke tạo hình nền <em>"phòng cúp vàng và bằng khen của một người cực kỳ tự cao"</em> để ai họp với Mollie cũng phải bật hỏi.</li>
+<li><strong>Chi tiết UX thú vị:</strong> Gemini tự xuất đúng độ phân giải <code>1920×1080</code> vào <code>/workspace/deliverables/</code> và tự lưu ý chữ nhỏ trên bằng khen hơi khó đọc (gibberish), sẵn sàng phủ chữ thật kiểu <em>"World's Most Adequate Human"</em>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 09:10 – 10:09)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=550s" target="_blank" rel="noopener" title="Mở YouTube tại 09:10">[09:10]</a><span class="sub-txt">Mình đã đi gần hết ngày làm việc mà đồng hồ vẫn 0 giây, nên mình khá tự tin sẽ thắng. Giờ phải nghĩ xem nên tạo hình nền gì cho Molly để mọi người phải thốt lên: 'Ủa sao chị ấy lại để hình nền đó?'. Cái gì càng không giống tính cách của Molly càng tốt: 'Hãy tạo một hình nền trông như phòng trưng bày cúp và bằng khen kín tường, kiểu của một người cực kỳ tự đề cao bản thân'.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=599s" target="_blank" rel="noopener" title="Mở YouTube tại 09:59">[09:59]</a><span class="sub-txt">Ồ cả hai tấm đều xuất sắc quá! Mình thích tấm này hơn — chốt tấm này làm hình nền cho Molly luôn.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-11" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">09:10 – 10:09 · Image Generation</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-11')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-11" src="frames/scene_11.webp" alt="Luke tự tin tạo sẵn hình nền chiến thắng cho Mollie - 09:10 – 10:09 · Image Generation" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-11" data-global-idx="10" data-title="Luke tự tin tạo sẵn hình nền chiến thắng cho Mollie" data-tag="09:10 – 10:09 · Image Generation" data-caption="Gemini tạo 2 phương án ảnh nền 1920×1080 lưu tại /workspace/deliverables/, thậm chí tự cảnh báo chữ nhỏ trên bằng khen là chữ giả và đề nghị chèn chữ thật nếu muốn." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=550s" data-ts="09:10 – 10:09" onclick="openLightbox(10)" />
+              </div>
+              <p class="img-caption" id="cap-sec-11">Gemini tạo 2 phương án ảnh nền 1920×1080 lưu tại /workspace/deliverables/, thậm chí tự cảnh báo chữ nhỏ trên bằng khen là chữ giả và đề nghị chèn chữ thật nếu muốn.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-12" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">12</span>
+                <span class="badge badge-emerald">KỊCH BẢN · NGỮ CẢNH</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 41s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=609s" target="_blank" rel="noopener" title="Mở video gốc tại 10:09">▶ Xem YouTube (10:09 – 10:50) ↗</a>
+              </div>
+              <h2 class="sec-title">Soạn kịch bản tập mới giữ đúng giọng văn từ các tài liệu cũ</h2>
+              <p class="sec-subtitle">Gemini tự tìm nguồn mẫu trong Drive mà không cần chỉ tên file (10:09 – 10:50)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Tái sử dụng phong cách có sẵn:</strong> Khi chuẩn bị kịch bản tập mới cho chuỗi <em>Advent of Agents</em>, Mollie giao Gemini học theo phần mở đầu và kết thúc của các tập trước.</li>
+<li><strong>Tự truy xuất đúng tài liệu gốc:</strong> Điểm ấn tượng là agent tự tìm được các file kịch bản cũ trong Drive để bắt chước đúng nhịp điệu và văn phong cá nhân.</li>
+<li><strong>Bài tập gợi ý:</strong> Kết nối một nguồn tri thức thực tế (thư viện Doc, project memory hoặc GitHub) và thử một câu hỏi thường tốn 20 phút đào bới.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 10:09 – 10:50)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=609s" target="_blank" rel="noopener" title="Mở YouTube tại 10:09">[10:09]</a><span class="sub-txt">Bây giờ mình muốn chuẩn bị kịch bản cho vài tập Google Cloud Live sắp tới. Mình đã làm sẵn vài tập Advent of Agents và tuần này lại quay thêm một tập. Phần mở đầu và kết thúc thường tương đối giống nhau nên giao cho Gemini là quá hợp lý.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=625s" target="_blank" rel="noopener" title="Mở YouTube tại 10:25">[10:25]</a><span class="sub-txt">Nó nắm bắt rất chuẩn cách mình mở đầu và kết thúc ở các tập trước, giữ nguyên được cái 'chất' đó. Thậm chí nó còn tự biết phải vào tài liệu nào để tra cứu mẫu mà mình không cần chỉ tận tay.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Ghi chú thực chiến (So với <code>GEMINI.md</code> / Workspace Memory):</strong> Khả năng tự tham chiếu mẫu cũ chính là điểm mạnh lớn nhất giúp rút ngắn thời gian viết lách. <em>Đánh đổi:</em> nếu Drive có nhiều bản nháp lỗi thời, agent có thể học nhầm bản cũ — nên ghim hoặc chỉ định rõ thư mục/tài liệu chuẩn (canonical source) trong rule/skill.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-12" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">10:09 – 10:50 · Context Reuse</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-12')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-12" src="frames/scene_12.webp" alt="Soạn kịch bản tập mới giữ đúng giọng văn từ các tài liệu cũ - 10:09 – 10:50 · Context Reuse" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-12" data-global-idx="11" data-title="Soạn kịch bản tập mới giữ đúng giọng văn từ các tài liệu cũ" data-tag="10:09 – 10:50 · Context Reuse" data-caption="Gợi ý thực hành từ video: kết nối một nguồn tri thức thật mà nhóm đang dùng (thư viện tài liệu, project memory hoặc GitHub) rồi thử giao một việc thường ngốn 20 phút lục tìm." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=609s" data-ts="10:09 – 10:50" onclick="openLightbox(11)" />
+              </div>
+              <p class="img-caption" id="cap-sec-12">Gợi ý thực hành từ video: kết nối một nguồn tri thức thật mà nhóm đang dùng (thư viện tài liệu, project memory hoặc GitHub) rồi thử giao một việc thường ngốn 20 phút lục tìm.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-13" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">13</span>
+                <span class="badge badge-teal">DOC + CALENDAR</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 19s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=650s" target="_blank" rel="noopener" title="Mở video gốc tại 10:50">▶ Xem YouTube (10:50 – 12:09) ↗</a>
+              </div>
+              <h2 class="sec-title">Tạo Doc chuẩn bị brainstorm &amp; đính kèm thẳng vào Calendar invite</h2>
+              <p class="sec-subtitle">Gom quy tắc từ slide cũ, lên agenda và cảm nhận sau nửa ngày (10:50 – 12:09)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Tự ghép nối đa tài liệu:</strong> Gemini tự tìm bộ slide <em>Brainstorming Rules</em> từ các buổi cũ, chèn đúng đường dẫn quy tắc và soạn sẵn agenda kèm câu hỏi <em>How Might We</em>.</li>
+<li><strong>Khép kín quy trình họp:</strong> Sau khi tạo xong Doc, Mollie bảo Gemini đính kèm thẳng tài liệu đó vào lời mời Google Calendar của buổi brainstorm ngày mai.</li>
+<li><strong>Nhận xét bước ngoặt:</strong> Chỉ khi tự đặt ra giới hạn ở nguyên trong Gemini, Mollie mới thấy rõ sức mạnh của việc cắt giảm việc đào bới lặp lại — và cảm thấy nhẹ đầu hơn hẳn nhờ không phải liên tục canh hộp thư.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 10:50 – 12:09)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=650s" target="_blank" rel="noopener" title="Mở YouTube tại 10:50">[10:50]</a><span class="sub-txt">Việc tiếp theo là chuẩn bị cho buổi brainstorm Google Cloud Live sắp tới với vài đồng nghiệp. Vì từng dẫn nhiều buổi nên mình có sẵn bộ slide quy tắc brainstorm. Gemini tự chèn các hướng dẫn brainstorm đó vào tài liệu này mà mình chẳng cần nhắc tên file, rồi tạo luôn agenda dựa trên yêu cầu mới lẫn các buổi cũ.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=672s" target="_blank" rel="noopener" title="Mở YouTube tại 11:12">[11:12]</a><span class="sub-txt">Cuối cùng, mình nhờ nó đính kèm luôn tài liệu này vào lời mời lịch họp. Trước giờ mình hiểu về mặt lý thuyết là Gemini giúp làm nhanh hơn, nhưng chỉ khi tự đặt giới hạn bắt mình ở nguyên bên trong thì mình mới nhận ra nó rút ngắn được bao nhiêu thao tác, nhất là với những việc mình từng làm trước đó.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=701s" target="_blank" rel="noopener" title="Mở YouTube tại 11:41">[11:41]</a><span class="sub-txt">Mình thực sự ấn tượng. Ban đầu mình tưởng sẽ khó ở yên trong đây và cứ lo bị trôi tin nhắn/email, nhưng hóa ra chẳng đáng lo chút nào — thậm chí rất thích cảm giác không phải để mắt tới chúng suốt cả ngày mà chỉ nhận thông báo khi thực sự cần trả lời.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-13" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">10:50 – 12:09 · Docs &amp; Calendar</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-13')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-13" src="frames/scene_13.webp" alt="Tạo Doc chuẩn bị brainstorm &amp; đính kèm thẳng vào Calendar invite - 10:50 – 12:09 · Docs &amp; Calendar" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-13" data-global-idx="12" data-title="Tạo Doc chuẩn bị brainstorm &amp; đính kèm thẳng vào Calendar invite" data-tag="10:50 – 12:09 · Docs &amp; Calendar" data-caption="Tài liệu GCL Brainstorm Prep mở nhúng ngay trong Gemini với các câu hỏi &#x27;How Might We Questions&#x27; kèm liên kết tới bộ slide Brainstorming Rules cũ." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=650s" data-ts="10:50 – 12:09" onclick="openLightbox(12)" />
+              </div>
+              <p class="img-caption" id="cap-sec-13">Tài liệu GCL Brainstorm Prep mở nhúng ngay trong Gemini với các câu hỏi &#x27;How Might We Questions&#x27; kèm liên kết tới bộ slide Brainstorming Rules cũ.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-14" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">14</span>
+                <span class="badge badge-indigo">SKILL TÁI SỬ DỤNG</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 11s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=729s" target="_blank" rel="noopener" title="Mở video gốc tại 12:09">▶ Xem YouTube (12:09 – 13:20) ↗</a>
+              </div>
+              <h2 class="sec-title">Xây dựng skill biến video dài thành bản nháp video Shorts</h2>
+              <p class="sec-subtitle">Tải file transcript ngoài mất ~20 giây nhưng tạo ra quy trình lặp được (12:09 – 13:20)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Bài toán lặp đi lặp lại:</strong> Thay vì tự tua cả video dài để nhặt đoạn cắt Shorts, Mollie đóng gói bước chọn ý nháp đầu tiên (first pass) thành một <strong>video-to-shorts skill</strong>.</li>
+<li><strong>Điểm nghẽn cần rời app:</strong> Vì Gemini chưa tự truy cập thẳng video từ nền tảng gốc, cô phải ra ngoài tải file transcript/nguồn (~20 giây cộng vào đồng hồ).</li>
+<li><strong>Kết quả bản nháp đầu (v0):</strong> Dù chưa qua vòng tinh chỉnh (iteration) nào, các đoạn Shorts được Gemini đề xuất đã khớp ý Mollie và sẵn sàng tiếp tục cải thiện dần.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 12:09 – 13:20)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=729s" target="_blank" rel="noopener" title="Mở YouTube tại 12:09">[12:09]</a><span class="sub-txt">Thứ mình đang làm là: sau khi quay một video dài, mình muốn tạo các clip Shorts từ đó. Thay vì tự ngồi lọc từng đoạn, mình muốn Gemini làm bản nháp chọn đoạn đầu tiên. Nếu nó chưa truy cập được video này thì có lẽ đây là lúc mình phải thoát ra ngoài một tí chỉ để tải file về.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=757s" target="_blank" rel="noopener" title="Mở YouTube tại 12:37">[12:37]</a><span class="sub-txt">Bấm cái này rồi tải xuống — không chắc nó cần file nào nên mình tải hết luôn. Và mình thực sự hào hứng với kết quả từ cái skill 'video-to-shorts' vừa tạo! Chưa cần chỉnh sửa lặp lại vòng nào mà bản nháp đầu đã đề xuất được những đoạn Shorts mình xem xong thấy rất đồng tình. Mình chắc chắn sẽ tiếp tục hoàn thiện skill này thêm.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Ghi chú thực chiến (Tư duy Skill hóa):</strong> Cách biến tác vụ lặp lại thành skill có thể gọi lại bằng một câu (<em>"Start the video-to-shorts skill"</em>) giống hệt cấu trúc <code>SKILL.md</code> trong workspace Antigravity của bạn (chính workspace <code>youtube-lecture-guides</code> này cũng là một ví dụ điển hình!). <em>Đánh đổi:</em> cần vài vòng tinh chỉnh (iteration) để output đạt chất lượng xuất bản.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-14" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">12:09 – 13:20 · Custom Skill</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-14')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-14" src="frames/scene_14.webp" alt="Xây dựng skill biến video dài thành bản nháp video Shorts - 12:09 – 13:20 · Custom Skill" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-14" data-global-idx="13" data-title="Xây dựng skill biến video dài thành bản nháp video Shorts" data-tag="12:09 – 13:20 · Custom Skill" data-caption="Giao diện xem bản gỡ băng (Transcription) với mốc thời gian theo từng người nói để skill video-to-shorts chọn ra các đoạn cắt nổi bật nhất." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=729s" data-ts="12:09 – 13:20" onclick="openLightbox(13)" />
+              </div>
+              <p class="img-caption" id="cap-sec-14">Giao diện xem bản gỡ băng (Transcription) với mốc thời gian theo từng người nói để skill video-to-shorts chọn ra các đoạn cắt nổi bật nhất.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-15" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">15</span>
+                <span class="badge badge-red">GIỚI HẠN BẢO MẬT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 15s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=800s" target="_blank" rel="noopener" title="Mở video gốc tại 13:20">▶ Xem YouTube (13:20 – 14:35) ↗</a>
+              </div>
+              <h2 class="sec-title">Nỗ lực nhúng Google Meet vào Gemini &amp; lý do bảo mật bị chặn</h2>
+              <p class="sec-subtitle">Cảnh báo rõ: &#x27;Do not do as Luke does&#x27; (13:20 – 14:35)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Ý tưởng liều lĩnh của Luke:</strong> Muốn tham gia cuộc họp 1:1 với Billy mà không bấm giờ, Luke nhờ Gemini dựng một trang web xem trước để nhúng (embed) cửa sổ Google Meet vào cạnh khung chat.</li>
+<li><strong>Lý do kỹ thuật &amp; bảo mật chính đáng:</strong> <code>meet.google.com</code> gửi header chặn nhúng iframe trên trang khác (chống clickjacking/lừa đảo). Chỉ chính trang bị nhúng mới gỡ được rào chắn này.</li>
+<li><strong>Tuyên bố an toàn rõ ràng:</strong> Gemini trả lời thẳng không có cách công khai nào được hỗ trợ; video cũng chèn chú thích nhắc người xem <em>"Do not do as Luke does"</em>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 13:20 – 14:35)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=803s" target="_blank" rel="noopener" title="Mở YouTube tại 13:23">[13:23]</a><span class="sub-txt">Giờ làm sao mình vào họp Google Meet mà không rời Gemini đây? Mình đang hy vọng có thể nhúng Google Meet vào một trang web mà tụi mình tự dựng rồi hiện ở khung bên cạnh. Có kế hoạch giữ nguyên 0 giây rồi!</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=819s" target="_blank" rel="noopener" title="Mở YouTube tại 13:39">[13:39]</a><span class="sub-txt">Tuyệt vời, dán link họp vào nào... Ồ, tính năng nhúng không hoạt động: Google Meet chặn hiển thị bên trong trang web khác, kể cả khung preview này. Thử ép nhúng xem sao? Ôi không ổn rồi.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=841s" target="_blank" rel="noopener" title="Mở YouTube tại 14:01">[14:01]</a><span class="sub-txt">Một website thông thường không thể nhúng cuộc gọi Google Meet hoạt động bên trong, và Google cũng không cung cấp cách công khai nào được hỗ trợ. Tại sao? Vì Meet chặn để bảo mật — hoàn toàn hợp lý thôi, chỉ hơi bất tiện cho mình lúc này. Trước khi làm tới bước sau, mình cũng phải dặn trước: đừng làm theo cách này ở nhà nhé!</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Bài học ranh giới sản phẩm:</strong> Đừng cố ép AI agent làm những tác vụ không thuộc thế mạnh hoặc vi phạm cơ chế bảo mật trình duyệt (X-Frame-Options / CSP <code>frame-ancestors</code>). Gemini sinh ra để chuẩn bị nội dung, lọc tin và tự động hóa — còn họp video trực tiếp vẫn nên mở ứng dụng Meet chuyên dụng.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-15" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">13:20 – 14:35 · Security Boundary</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-15')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-15" src="frames/scene_15.webp" alt="Nỗ lực nhúng Google Meet vào Gemini &amp; lý do bảo mật bị chặn - 13:20 – 14:35 · Security Boundary" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-15" data-global-idx="14" data-title="Nỗ lực nhúng Google Meet vào Gemini &amp; lý do bảo mật bị chặn" data-tag="13:20 – 14:35 · Security Boundary" data-caption="Gemini giải thích thẳng thắn: meet.google.com cấm trình duyệt hiển thị bên trong trang web khác (refused to connect) và Google không mở API công khai để nhúng cuộc gọi trực tiếp." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=800s" data-ts="13:20 – 14:35" onclick="openLightbox(14)" />
+              </div>
+              <p class="img-caption" id="cap-sec-15">Gemini giải thích thẳng thắn: meet.google.com cấm trình duyệt hiển thị bên trong trang web khác (refused to connect) và Google không mở API công khai để nhúng cuộc gọi trực tiếp.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-16" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">16</span>
+                <span class="badge badge-red">ĐỪNG LÀM THEO</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 55s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=875s" target="_blank" rel="noopener" title="Mở video gốc tại 14:35">▶ Xem YouTube (14:35 – 16:30) ↗</a>
+              </div>
+              <h2 class="sec-title">Thử lách bằng Chrome extension tự cài &amp; cái giá 2 phút 18 giây</h2>
+              <p class="sec-subtitle">Lỗi ERR_BLOCKED_BY_RESPONSE khiến đồng hồ nhảy vọt (14:35 – 16:30)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Quyết định đánh đổi sai lầm:</strong> Để né phải chạy đồng hồ trong lúc họp 3:30 PM, Luke chấp nhận ra ngoài để giải nén, bật Developer Mode và nạp Chrome extension do Gemini gợi ý thử.</li>
+<li><strong>Thất bại hoàn toàn:</strong> Quá trình cài đặt thủ công đã ngốn mất <strong>2 phút 01 giây</strong>, rồi Meet vẫn báo <code>ERR_BLOCKED_BY_RESPONSE</code> — tổng cộng đốt <strong>2 phút 18 giây</strong> vô ích.</li>
+<li><strong>Bài học UX &amp; bảo mật:</strong> Cố đi đường vòng vượt qua rào chắn bảo mật vừa rủi ro an ninh, vừa tốn nhiều thời gian hơn cả việc dùng công cụ chuẩn.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 14:35 – 16:30)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=875s" target="_blank" rel="noopener" title="Mở YouTube tại 14:35">[14:35]</a><span class="sub-txt">Họp với Billy lúc 3:30, giờ mới 2:50 nên mình có 40 phút xoay sở. Để thử cách Chrome extension này thì phải rời Gemini một chút, giờ phải cân nhắc xem đánh đổi có đáng không. Thôi liều thử luôn: 3, 2, 1 chạy!</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=907s" target="_blank" rel="noopener" title="Mở YouTube tại 15:07">[15:07]</a><span class="sub-txt">Giải nén, mở trang tiện ích Chrome, bật chế độ nhà phát triển góc phải trên... trời ơi tốn thời gian quá! Load extension, ghim lên... không, mình cần nó chạy ngay trong trang này cơ! Tạo họp mới... Meet không tải được trang! Ôi trời ơi, 2 phút 01 giây rồi!</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=952s" target="_blank" rel="noopener" title="Mở YouTube tại 15:52">[15:52]</a><span class="sub-txt">Thật sự lố bịch quá, đừng ai làm theo trò này nhé, sai lầm quá rồi! Thử lại cửa sổ neo (docked window)... dán link... vẫn không load nổi! Dừng đồng hồ: 2 phút 18 giây.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-16" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">14:35 – 16:30 · Failed Workaround</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-16')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-16" src="frames/scene_16.webp" alt="Thử lách bằng Chrome extension tự cài &amp; cái giá 2 phút 18 giây - 14:35 – 16:30 · Failed Workaround" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-16" data-global-idx="15" data-title="Thử lách bằng Chrome extension tự cài &amp; cái giá 2 phút 18 giây" data-tag="14:35 – 16:30 · Failed Workaround" data-caption="Trình duyệt tiếp tục từ chối tải Google Meet với mã lỗi net::ERR_BLOCKED_BY_RESPONSE ngay cả khi đã bật Developer Mode và nạp extension ngoài." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=875s" data-ts="14:35 – 16:30" onclick="openLightbox(15)" />
+              </div>
+              <p class="img-caption" id="cap-sec-16">Trình duyệt tiếp tục từ chối tải Google Meet với mã lỗi net::ERR_BLOCKED_BY_RESPONSE ngay cả khi đã bật Developer Mode và nạp extension ngoài.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-17" data-priority="optional">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">17</span>
+                <span class="badge badge-amber">HỌP VỘI VÃ</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 31s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=990s" target="_blank" rel="noopener" title="Mở video gốc tại 16:30">▶ Xem YouTube (16:30 – 17:01) ↗</a>
+              </div>
+              <h2 class="sec-title">Cuộc gọi Google Meet ngượng ngùng với Billy (tổng 4:46)</h2>
+              <p class="sec-subtitle">Kết thúc vội vã để cứu đồng hồ (16:30 – 17:01)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Cái giá của luật chơi cứng nhắc:</strong> Khi Billy hào hứng kể về mẻ 2.500 chiếc bánh quy dịp lễ, Luke lại phải cố chốt nhanh cho xong vì sợ đồng hồ tăng.</li>
+<li><strong>Mốc thời gian chốt của Luke:</strong> Kết thúc cuộc gọi, đồng hồ của anh dừng ở <strong>4 phút 46 giây</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 16:30 – 17:01)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=990s" target="_blank" rel="noopener" title="Mở YouTube tại 16:30">[16:30]</a><span class="sub-txt">Thôi vào họp luôn. Chào Billy, có chuyện gì thế? — Chào Luke, không thể tin anh từng định hủy buổi này! Cuối tuần rồi mình làm mẻ bánh quy lễ hội to đùng, chắc phải 2.500 cái. — Ồ, còn chuyện gì công việc cần bàn không nhỉ? — Không, chỉ muốn khoe anh thôi. — Ừ vậy nhé, mai nói chuyện! — Bye! — Trời, mình thấy mình vừa bất lịch sự kinh khủng.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-17" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">16:30 – 17:01 · Real Meeting</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-17')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-17" src="frames/scene_17.webp" alt="Cuộc gọi Google Meet ngượng ngùng với Billy (tổng 4:46) - 16:30 – 17:01 · Real Meeting" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-17" data-global-idx="16" data-title="Cuộc gọi Google Meet ngượng ngùng với Billy (tổng 4:46)" data-tag="16:30 – 17:01 · Real Meeting" data-caption="Luke kết nối Google Meet trực tiếp với Billy trong khi đồng hồ tiếp tục đếm; tổng thời gian ngoài Gemini vọt lên 4 phút 46 giây." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=990s" data-ts="16:30 – 17:01" onclick="openLightbox(16)" />
+              </div>
+              <p class="img-caption" id="cap-sec-17">Luke kết nối Google Meet trực tiếp với Billy trong khi đồng hồ tiếp tục đếm; tổng thời gian ngoài Gemini vọt lên 4 phút 46 giây.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-18" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">18</span>
+                <span class="badge badge-emerald">KẾT QUẢ · ĐÚC KẾT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 3p 44s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1021s" target="_blank" rel="noopener" title="Mở video gốc tại 17:01">▶ Xem YouTube (17:01 – 20:45) ↗</a>
+              </div>
+              <h2 class="sec-title">Công bố kết quả: Mollie thắng áp đảo (20 giây so với 4 phút 46 giây)</h2>
+              <p class="sec-subtitle">Nhìn lại trải nghiệm thực tế và bài học từ giới hạn Meet (17:01 – 20:45)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Tỷ số cuối cùng:</strong> Mollie chỉ rời Gemini đúng <strong>~20 giây</strong> (gồm cú click nhầm Sheets &amp; tải file cho skill Shorts), còn Luke mất <strong>4 phút 46 giây</strong>.</li>
+<li><strong>Khoảnh khắc hài hước:</strong> Thoạt nhìn số <code>4</code> vs <code>20</code> Luke tưởng mình thắng — nhưng hóa ra đó là 4 <em>phút</em> đối đầu 20 <em>giây</em>!</li>
+<li><strong>Đúc kết công bằng:</strong> Cả hai thừa nhận nếu thiết kế luật chơi kỹ hơn thì nên loại trừ các cuộc gọi Google Meet vì đó vốn không phải việc của Gemini; điều giá trị nhất là cảm giác làm việc tập trung, ít xao nhãng suốt cả ngày.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 17:01 – 20:45)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1024s" target="_blank" rel="noopener" title="Mở YouTube tại 17:04">[17:04]</a><span class="sub-txt">Tổng mình bị 4 phút 46 giây rồi. — Không biết Molly sao rồi: nếu Luke giữ được 0 giây thì anh ấy thắng, nhưng 20 giây cũng ít lắm nên chắc mình ổn. — Mình chỉ lo cô ấy không có cuộc họp nào hôm nay thôi. — Mình tự hào ghê, hầu như chẳng rời Gemini và dựng sẵn được bản đầu mấy workflow rất hữu ích, tổng cuối cùng chỉ nhỉnh hơn 20 giây chút.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1101s" target="_blank" rel="noopener" title="Mở YouTube tại 18:21">[18:21]</a><span class="sub-txt">Nào đếm 3, 2, 1 rồi giơ đồng hồ nhé! 20 giây! — Khoan, cô 20 còn tôi... ủa số 4 là 4 giây hay 4 phút? — 4 phút đấy! — Ôi không, toang rồi! — Mình thắng rồi nhé! Thật ra nếu nghĩ luật kỹ hơn thì có lẽ nên miễn trừ việc vào Google Meet vì Gemini vốn không sinh ra để làm việc đó. Nhưng luật đặt ra sao thì cứ thế mà tính thôi.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1182s" target="_blank" rel="noopener" title="Mở YouTube tại 19:42">[19:42]</a><span class="sub-txt">Thật ra hôm qua lại thấy thư giãn một cách bất ngờ. Sao anh xử lý họp được hay vậy? — Đâu có, Billy muốn gặp mà mình cứ vội vội vàng vàng. Mình mất tới hơn 2 phút vì cố viết Chrome extension nhúng Meet vào Gemini nhưng bị chặn vì lý do bảo mật hợp lý thôi. — Sáng tạo thật đấy! — Đừng 'sáng tạo' quá lúc làm hình nền cho tôi nhé, một nền chuyên nghiệp lịch sự thôi là được rồi...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Đánh giá tổng thể cân bằng:</strong> <em>Điểm mạnh rõ rệt:</em> gom gọn email/chat/calendar/docs/sheets về một giao diện duy nhất và dựng nhanh workflow + skill sơ bộ. <em>Hạn chế thực tế:</em> vẫn phải rời ra ngoài khi gọi video (Meet), tải file đa phương tiện từ nền tảng ngoài, hoặc lỡ bấm nhầm liên kết sâu về app gốc.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-18" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">17:01 – 20:45 · Results &amp; Debrief</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-18')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-18" src="frames/scene_18.webp" alt="Công bố kết quả: Mollie thắng áp đảo (20 giây so với 4 phút 46 giây) - 17:01 – 20:45 · Results &amp; Debrief" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-18" data-global-idx="17" data-title="Công bố kết quả: Mollie thắng áp đảo (20 giây so với 4 phút 46 giây)" data-tag="17:01 – 20:45 · Results &amp; Debrief" data-caption="Mollie giơ chiếc đồng hồ vật lý dừng ở mức 00:20:39 (20,39 giây — gồm 1 giây click nhầm link Sheets và ~19 giây tải file transcript cho skill Shorts)." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1021s" data-ts="17:01 – 20:45" onclick="openLightbox(17)" />
+              </div>
+              <p class="img-caption" id="cap-sec-18">Mollie giơ chiếc đồng hồ vật lý dừng ở mức 00:20:39 (20,39 giây — gồm 1 giây click nhầm link Sheets và ~19 giây tải file transcript cho skill Shorts).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-19" data-priority="optional">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">19</span>
+                <span class="badge badge-slate">HÌNH PHẠT · TẠO ẢNH</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 41s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1245s" target="_blank" rel="noopener" title="Mở video gốc tại 20:45">▶ Xem YouTube (20:45 – 21:26) ↗</a>
+              </div>
+              <h2 class="sec-title">Mollie thiết kế hình nền phạt &#x27;siêu nghiêm túc&#x27; cho Luke</h2>
+              <p class="sec-subtitle">Cầu vồng, mèo con, kỳ lân và mèo bắn tia laser (20:45 – 21:26)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Ý tưởng trớ trêu:</strong> Luke năn nỉ một hình nền chuyên nghiệp, nhưng Mollie nhờ Gemini động não rồi chốt phương án <em>cầu vồng, mèo con, kỳ lân và mèo bắn tia laser</em>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 20:45 – 21:26)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1247s" target="_blank" rel="noopener" title="Mở YouTube tại 20:47">[20:47]</a><span class="sub-txt">Mình thắng thử thách rồi, tức là được thiết kế hình nền cuộc họp sắp tới cho Luke! Gemini giúp mình nghĩ ý tưởng vui vui nào... Ồ, làm một cái hình nền có cầu vồng, mèo con và kỳ lân đi. Có khi thêm cả mèo bắn tia laser nữa! Đúng là kiệt tác, mê quá đi mất.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-19" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">20:45 – 21:26 · Punishment Prompt</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-19')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-19" src="frames/scene_19.webp" alt="Mollie thiết kế hình nền phạt &#x27;siêu nghiêm túc&#x27; cho Luke - 20:45 – 21:26 · Punishment Prompt" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-19" data-global-idx="18" data-title="Mollie thiết kế hình nền phạt &#x27;siêu nghiêm túc&#x27; cho Luke" data-tag="20:45 – 21:26 · Punishment Prompt" data-caption="Mollie nhập prompt: &#x27;Let&#x27;s make a background of rainbows, kittens, and unicorns. And laser cats.&#x27; để tạo hình nền cho cuộc họp Q1 roadmap của Luke." data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1245s" data-ts="20:45 – 21:26" onclick="openLightbox(18)" />
+              </div>
+              <p class="img-caption" id="cap-sec-19">Mollie nhập prompt: &#x27;Let&#x27;s make a background of rainbows, kittens, and unicorns. And laser cats.&#x27; để tạo hình nền cho cuộc họp Q1 roadmap của Luke.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-20" data-priority="optional">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">20</span>
+                <span class="badge badge-slate">KẾT THÚC · MEET</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 13s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1286s" target="_blank" rel="noopener" title="Mở video gốc tại 21:26">▶ Xem YouTube (21:26 – 22:39) ↗</a>
+              </div>
+              <h2 class="sec-title">Cuộc họp Q1 roadmap với hình nền mèo laser &amp; lời kêu gọi cuối</h2>
+              <p class="sec-subtitle">Đồng nghiệp đồng loạt nhắn chat xin bản sao hình nền (21:26 – 22:39)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Giữ mặt lạnh giữa họp:</strong> Luke trình bày các mục tiêu Q1/Q2 đầy trịnh trọng trong khi đồng nghiệp liên tục nhắn chat thắc mắc về đàn mèo laser sau lưng.</li>
+<li><strong>Thông điệp kết video:</strong> Thử thách chỉ mang tính giải trí nhưng minh họa rất thực tế cách <strong>Gemini for Google Workspace</strong> trở thành trung tâm điều phối công việc hằng ngày.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 21:26 – 22:39)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1286s" target="_blank" rel="noopener" title="Mở YouTube tại 21:26">[21:26]</a><span class="sub-txt">Cảm ơn mọi người đã tham gia. Chúng ta có nhiều quyết định cần chốt cho lộ trình Q1 vào cuối tuần này, mời Luke bắt đầu nhé. — Cảm ơn Molly, rất trân trọng tinh thần chuyên nghiệp của cả đội để cùng thống nhất mục tiêu bước sang Q2. Có 3 trụ cột mình muốn bàn, ai có câu hỏi gì trước khi bắt đầu không? — Ừ, mời Lucia.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1341s" target="_blank" rel="noopener" title="Mở YouTube tại 22:21">[22:21]</a><span class="sub-txt">Anh có thể cho em xin một bản hình nền đó được không? — Bạn muốn thử xem mình điều hành được bao nhiêu công việc từ một nơi duy nhất? Hãy xem thêm Gemini for Google Workspace ở liên kết phần mô tả và bình luận workflow bạn muốn thử đầu tiên nhé!</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-20" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">21:26 – 22:39 · Outro</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-20')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-20" src="frames/scene_20.webp" alt="Cuộc họp Q1 roadmap với hình nền mèo laser &amp; lời kêu gọi cuối - 21:26 – 22:39 · Outro" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-20" data-global-idx="19" data-title="Cuộc họp Q1 roadmap với hình nền mèo laser &amp; lời kêu gọi cuối" data-tag="21:26 – 22:39 · Outro" data-caption="Luke nghiêm túc trình bày 3 trụ cột Q1 roadmap giữa nền kỳ lân/mèo laser; khung chat bùng nổ bình luận hài hước: &#x27;That&#x27;s a choice on a VP call...&#x27; và &#x27;can I get a copy of your background Luke?&#x27;" data-yt="https://www.youtube.com/watch?v=_1PG1s-ZGVM&amp;t=1286s" data-ts="21:26 – 22:39" onclick="openLightbox(19)" />
+              </div>
+              <p class="img-caption" id="cap-sec-20">Luke nghiêm túc trình bày 3 trụ cột Q1 roadmap giữa nền kỳ lân/mèo laser; khung chat bùng nổ bình luận hài hước: &#x27;That&#x27;s a choice on a VP call...&#x27; và &#x27;can I get a copy of your background Luke?&#x27;</p>
+              
+            </div>
+          </div>
+</article>
+    
+    
+        <section class="references-card" id="references">
+          <h2>Tài liệu &amp; liên kết đối chiếu</h2>
+          <ol class="references-list">
+            <li>Video gốc: We spent an entire workday without leaving the Gemini agent — <em>Google Cloud Tech (YouTube)</em> <a href="https://www.youtube.com/watch?v=_1PG1s-ZGVM" target="_blank" rel="noopener">Xem trên YouTube ↗</a></li>
+<li>Gemini for business — <em>g.dev/ai/dig-gemini-for-business</em> <a href="https://g.dev/ai/dig-gemini-for-business" target="_blank" rel="noopener">Tìm hiểu thêm ↗</a></li>
+<li>Gemini beta agent features — <em>g.dev/ai/dig-beta-gemini-agent-features</em> <a href="https://g.dev/ai/dig-beta-gemini-agent-features" target="_blank" rel="noopener">Xem tính năng beta ↗</a></li>
+<li>Google Cloud AI — <em>g.dev/ai/dig-gc-gemini</em> <a href="https://g.dev/ai/dig-gc-gemini" target="_blank" rel="noopener">Mở Google Cloud AI ↗</a></li>
+<li>Builders Central — <em>g.dev/ai/dig-builders</em> <a href="https://g.dev/ai/dig-builders" target="_blank" rel="noopener">Khám phá Builders Central ↗</a></li>
+<li>Google Developer Community Discord — <em>g.dev/community/dig-google-dev-discord</em> <a href="https://g.dev/community/dig-google-dev-discord" target="_blank" rel="noopener">Tham gia Discord ↗</a></li>
+          </ol>
+        </section>
+    <p class="footer-note">Tài liệu học tập đầy đủ (00:00 – 22:39) trích từ video &#x27;We spent an entire workday without leaving the Gemini agent&#x27; (Google Cloud Tech) · 20 khung hình UI/demo 1080p sắc nét · Tạo bởi youtube-lecture-guides.</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-controls">
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(-1)">← Trước</button>
+        <span class="lb-title" id="lb-title"></span>
+        <a class="lb-yt" id="lb-yt" href="#" target="_blank" rel="noopener">▶ Xem trên YouTube</a>
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(1)">Sau →</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p class="lightbox-cap" id="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.lesson-card'));
+    const frameImgs = Array.from(document.querySelectorAll('.frame-img'));
+    const navBarEl = document.querySelector('.nav-bar');
+    const searchInput = document.getElementById('guideSearch');
+    const clearBtn = document.getElementById('btnClearSearch');
+    const filterCountEl = document.getElementById('filterCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const chapterJumpEl = document.getElementById('chapterJump');
+
+    function syncNavHeight() {
+      if (!navBarEl) return;
+      const pos = window.getComputedStyle(navBarEl).position;
+      const h = (pos === 'sticky' || pos === 'fixed')
+        ? Math.ceil(navBarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty('--nav-h', h + 'px');
+    }
+    syncNavHeight();
+    if (navBarEl && 'ResizeObserver' in window) {
+      new ResizeObserver(syncNavHeight).observe(navBarEl);
+    }
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavHeight);
+    }
+
+    let lbVisibleList = frameImgs.slice();
+    let lbIndex = 0;
+    let activeFilter = 'all';
+
+    function normVi(s) {
+      return (s || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase();
+    }
+
+    const cardIndex = cards.map(card => {
+      const id = card.id;
+      const summaryBox = card.querySelector('.box-summary');
+      const notesBox = card.querySelector('.box-notes');
+      const capEl = card.querySelector('.img-caption');
+      const detailsEl = card.querySelector('.transcript-box');
+      const transBody = card.querySelector('.transcript-body, .bilingual-body');
+      const vocabBox = card.querySelector('.vocab-box');
+
+      // Build searchable text outside transcript separately so we know when to auto-open
+      const outerParts = [];
+      if (summaryBox) {
+        const titleEl = summaryBox.querySelector('.sec-title');
+        const subEl = summaryBox.querySelector('.sec-subtitle');
+        const badgeEl = summaryBox.querySelector('.badge');
+        const sumList = summaryBox.querySelector('.summary-list');
+        if (titleEl) outerParts.push(titleEl.textContent);
+        if (subEl) outerParts.push(subEl.textContent);
+        if (badgeEl) outerParts.push(badgeEl.textContent);
+        if (sumList) outerParts.push(sumList.textContent);
+      }
+      if (vocabBox) outerParts.push(vocabBox.textContent);
+      if (notesBox) outerParts.push(notesBox.textContent);
+      if (capEl) outerParts.push(capEl.textContent);
+
+      const transText = normVi(transBody ? transBody.textContent : '');
+      const outerText = normVi(outerParts.join(' '));
+      return {
+        card,
+        id,
+        prio: card.dataset.priority || 'skim',
+        detailsEl,
+        outerText,
+        transText,
+        fullText: outerText + ' ' + transText,
+      };
+    });
+
+    function applyFilters() {
+      const q = normVi((searchInput ? searchInput.value : '').trim());
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+
+      let shown = 0;
+      const visibleIds = new Set();
+
+      cardIndex.forEach(item => {
+        const prioOk = activeFilter === 'all' || item.prio === activeFilter;
+        const textOk = !q || item.fullText.includes(q);
+        const visible = prioOk && textOk;
+        item.card.classList.toggle('is-hidden', !visible);
+
+        if (item.detailsEl) {
+          if (visible && q && item.transText.includes(q) && !item.outerText.includes(q)) {
+            if (!item.detailsEl.open) {
+              item.detailsEl.open = true;
+              item.detailsEl.dataset.autoOpened = '1';
+            }
+          } else if (!q && item.detailsEl.dataset.autoOpened === '1') {
+            item.detailsEl.open = false;
+            delete item.detailsEl.dataset.autoOpened;
+          }
+        }
+
+        if (visible) {
+          shown += 1;
+          visibleIds.add(item.id);
+        }
+      });
+
+      if (filterCountEl) {
+        filterCountEl.textContent = shown + '/' + cardIndex.length + ' thẻ';
+      }
+      if (emptyStateEl) {
+        emptyStateEl.classList.toggle('visible', shown === 0);
+      }
+      lbVisibleList = frameImgs.filter(img => {
+        const sid = img.dataset.secId || img.id.replace(/^img-/, '');
+        return visibleIds.has(sid);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        }
+      });
+    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+    if (chapterJumpEl) {
+      chapterJumpEl.addEventListener('change', () => {
+        const val = chapterJumpEl.value || '';
+        if (!val.startsWith('#')) return;
+        const target = document.getElementById(val.slice(1));
+        if (!target) {
+          chapterJumpEl.value = '';
+          return;
+        }
+        if (target.classList.contains('is-hidden')) {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          applyFilters();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        chapterJumpEl.value = '';
+      });
+    }
+
+    function renderLightbox() {
+      if (!lbVisibleList.length) return;
+      const img = lbVisibleList[lbIndex];
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-img').alt = img.alt;
+      const slideTag = img.dataset.tag ? (' · ' + img.dataset.tag) : '';
+      document.getElementById('lb-title').textContent = (lbIndex + 1) + '/' + lbVisibleList.length + ' · ' + (img.dataset.title || '') + slideTag;
+      const ytBtn = document.getElementById('lb-yt');
+      ytBtn.href = img.dataset.yt || '#';
+      ytBtn.textContent = '▶ YouTube (' + (img.dataset.ts || '') + ')';
+      document.getElementById('lb-cap').textContent = img.dataset.caption || '';
+    }
+
+    function openLightbox(globalIdx) {
+      const targetImg = frameImgs[globalIdx];
+      if (!targetImg) return;
+      const vIdx = lbVisibleList.indexOf(targetImg);
+      if (vIdx >= 0) {
+        lbIndex = vIdx;
+      } else {
+        lbVisibleList = frameImgs.slice();
+        lbIndex = Math.max(0, Math.min(globalIdx, lbVisibleList.length - 1));
+      }
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setCardSlide(secId, slideIdx) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const slides = Array.from(frame.querySelectorAll('.viewer-slide'));
+      if (!slides.length) return;
+      const next = (slideIdx + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const thumbs = Array.from(frame.querySelectorAll('.viewer-thumb'));
+      thumbs.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const activeImg = slides[next];
+      const tagEl = frame.querySelector('.plane-tag');
+      if (tagEl && activeImg.dataset.tag) tagEl.textContent = activeImg.dataset.tag;
+      const capEl = frame.querySelector('.img-caption');
+      if (capEl) capEl.textContent = activeImg.dataset.caption || '';
+      const cntEl = frame.querySelector('.viewer-counter');
+      if (cntEl) cntEl.textContent = (next + 1) + '/' + slides.length;
+      frame.dataset.activeSlide = String(next);
+    }
+
+    function stepCardSlide(secId, delta) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const cur = Number(frame.dataset.activeSlide) || 0;
+      setCardSlide(secId, cur + delta);
+    }
+
+    function openActiveCardLightbox(secId) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const activeImg = frame.querySelector('.viewer-slide.is-active') || frame.querySelector('.frame-img');
+      if (!activeImg) return;
+      const globalIdx = Number(activeImg.dataset.globalIdx);
+      openLightbox(Number.isFinite(globalIdx) ? globalIdx : 0);
+    }
+
+    function stepLightbox(delta) {
+      if (!lbVisibleList.length) return;
+      lbIndex = (lbIndex + delta + lbVisibleList.length) % lbVisibleList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function toggleAllTranscripts() {
+      const boxes = Array.from(document.querySelectorAll('.transcript-box'));
+      const anyClosed = boxes.some(b => !b.open);
+      boxes.forEach(b => {
+        b.open = anyClosed;
+        delete b.dataset.autoOpened;
+      });
+      const btn = document.getElementById('btnToggleAllSubs');
+      if (btn) btn.textContent = anyClosed ? '📕 Thu gọn tất cả phụ đề' : '📖 Mở tất cả phụ đề';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      const isLbOpen = lb.classList.contains('open');
+      if (isLbOpen) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && searchInput && (document.activeElement === searchInput || searchInput.value)) {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.blur();
+      }
+    });
+
+    applyFilters();
+
+    // ===== English Study Mode: Master Audio Engine, Bilingual Subtitles, Flashcards =====
+    (function initEnglishStudy() {
+      const audio = document.getElementById('masterAudio');
+      const players = Array.from(document.querySelectorAll('.audio-player'));
+      const speedSelect = document.getElementById('globalSpeed');
+      const subModeBtns = Array.from(document.querySelectorAll('.sub-mode-btn'));
+      const fab = document.getElementById('floatingAudioBar');
+      const fabLabel = document.getElementById('fabLabel');
+      const fabPauseBtn = document.getElementById('fabPauseBtn');
+      const fabStopBtn = document.getElementById('fabStopBtn');
+
+      let activePlayer = null;
+      let activeButton = null;
+      let activeButtonOrigHtml = '';
+      let activeKind = ''; // 'card' | 'sentence' | 'clip'
+      let activeLabel = '';
+      let activeRangeStart = 0;
+      let activeRangeEnd = Infinity;
+      let activeLoop = false;
+      let rafId = null;
+      let playNonce = 0;
+      let pendingSeekTarget = null;
+      const loopSet = new Set();
+
+      function fmtRel(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function setPlayerUI(pl, playing) {
+        if (!pl) return;
+        const btn = pl.querySelector('.ap-play');
+        if (btn) {
+          btn.classList.toggle('is-playing', playing);
+          btn.textContent = playing ? '⏸ Dừng' : '▶ Nghe đoạn';
+        }
+      }
+
+      function clearActiveButton() {
+        if (activeButton) {
+          activeButton.classList.remove('is-playing');
+          if (activeButtonOrigHtml) activeButton.textContent = activeButtonOrigHtml;
+          activeButton = null;
+          activeButtonOrigHtml = '';
+        }
+      }
+
+      function clearSpeakingHighlight() {
+        document.querySelectorAll('.sub-line-bi.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      }
+
+      function updateFab(visible, paused) {
+        if (!fab) return;
+        fab.classList.toggle('is-visible', !!visible);
+        if (fabLabel && activeLabel) fabLabel.textContent = activeLabel;
+        if (fabPauseBtn) fabPauseBtn.textContent = paused ? '▶ Tiếp' : '⏸ Tạm dừng';
+      }
+
+      function stopMonitor() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncCardProgress() {
+        if (!activePlayer || !audio) return;
+        const pStart = Number(activePlayer.dataset.start) || 0;
+        const pEnd = Number(activePlayer.dataset.end) || pStart;
+        const dur = Math.max(0.1, pEnd - pStart);
+        const cur = audio.currentTime;
+        const rel = Math.max(0, Math.min(dur, cur - pStart));
+        const fill = activePlayer.querySelector('.ap-progress-fill');
+        if (fill) fill.style.width = ((rel / dur) * 100).toFixed(1) + '%';
+        const timeEl = activePlayer.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = fmtRel(rel) + ' / ' + fmtRel(dur);
+
+        const card = document.getElementById(activePlayer.dataset.cardId);
+        if (card) {
+          const lines = Array.from(card.querySelectorAll('.sub-line-bi'));
+          let matched = null;
+          for (let i = 0; i < lines.length; i++) {
+            const s = Number(lines[i].dataset.start ?? lines[i].dataset.sec) || 0;
+            const e = Number(lines[i].dataset.end) || Infinity;
+            if (cur >= s - 0.05 && cur <= e + 0.05) {
+              matched = lines[i];
+              break;
+            }
+          }
+          lines.forEach(l => l.classList.toggle('is-speaking', l === matched));
+        }
+      }
+
+      function stopAudio(hideBar = true) {
+        playNonce += 1;
+        pendingSeekTarget = null;
+        stopMonitor();
+        if (audio) audio.pause();
+        if (activePlayer) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+        if (hideBar) {
+          updateFab(false, true);
+          activeKind = '';
+        } else {
+          updateFab(true, true);
+        }
+      }
+
+      function tickMonitor() {
+        if (!audio || audio.paused) {
+          rafId = null;
+          return;
+        }
+        if (audio.seeking) {
+          rafId = requestAnimationFrame(tickMonitor);
+          return;
+        }
+        const cur = audio.currentTime;
+        if (pendingSeekTarget !== null) {
+          if (Math.abs(cur - pendingSeekTarget) <= 1.5) {
+            pendingSeekTarget = null;
+          } else {
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+        }
+        if (activeKind === 'card' && activePlayer) {
+          syncCardProgress();
+        } else if (activeKind === 'sentence' && activePlayer) {
+          syncCardProgress();
+        }
+        if (cur >= activeRangeEnd - 0.02) {
+          if (activeKind === 'card' && activeLoop) {
+            pendingSeekTarget = activeRangeStart;
+            audio.currentTime = activeRangeStart;
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+          const finishedPl = activePlayer;
+          const wasCard = activeKind === 'card';
+          stopAudio(true);
+          if (wasCard && finishedPl) {
+            const fill = finishedPl.querySelector('.ap-progress-fill');
+            if (fill) fill.style.width = '100%';
+          }
+          return;
+        }
+        rafId = requestAnimationFrame(tickMonitor);
+      }
+
+      function startPlayback(opts) {
+        if (!audio) return;
+        const {
+          start,
+          end,
+          kind,
+          label,
+          player = null,
+          button = null,
+          stopText = '⏹ Dừng',
+          toggleIfSame = true,
+        } = opts;
+
+        // Clicking the exact same active button/player toggles immediate stop
+        if (toggleIfSame && !audio.paused) {
+          if ((button && button === activeButton) || (!button && player && player === activePlayer && activeKind === 'card')) {
+            stopAudio(true);
+            return;
+          }
+        }
+
+        // Clean up previous state
+        playNonce += 1;
+        const myNonce = playNonce;
+        stopMonitor();
+        if (activePlayer && activePlayer !== player) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+
+        activePlayer = player;
+        activeKind = kind;
+        activeLabel = label || '';
+        activeRangeStart = Math.max(0, Number(start) || 0);
+        activeRangeEnd = (Number(end) > activeRangeStart) ? Number(end) : (audio.duration || Infinity);
+        activeLoop = !!(kind === 'card' && player && loopSet.has(player.dataset.cardId));
+        pendingSeekTarget = activeRangeStart;
+
+        if (button) {
+          activeButton = button;
+          activeButtonOrigHtml = button.textContent || '';
+          button.classList.add('is-playing');
+          button.textContent = stopText;
+        }
+
+        if (player && kind === 'card') {
+          setPlayerUI(player, true);
+        } else if (player) {
+          setPlayerUI(player, false);
+        }
+
+        if (speedSelect) {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        }
+        updateFab(true, false);
+
+        const applySeekAndStart = () => {
+          if (myNonce !== playNonce) return;
+          if (Number(end) <= activeRangeStart && Number.isFinite(audio.duration) && audio.duration > activeRangeStart) {
+            activeRangeEnd = audio.duration;
+          }
+          if (Math.abs(audio.currentTime - activeRangeStart) > 0.12) {
+            try {
+              audio.currentTime = activeRangeStart;
+            } catch (_) {}
+          } else {
+            pendingSeekTarget = null;
+          }
+          stopMonitor();
+          rafId = requestAnimationFrame(tickMonitor);
+        };
+
+        audio.addEventListener('seeked', () => {
+          if (myNonce !== playNonce) return;
+          pendingSeekTarget = null;
+        }, { once: true });
+
+        // Call audio.play() synchronously inside user gesture so iOS Safari unlocks playback
+        if (audio.readyState >= 1) {
+          try {
+            audio.currentTime = activeRangeStart;
+          } catch (_) {}
+          audio.play().then(() => {
+            applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) stopAudio(true);
+          });
+        } else {
+          const onReady = () => {
+            audio.removeEventListener('loadedmetadata', onReady);
+            audio.removeEventListener('canplay', onReady);
+            applySeekAndStart();
+          };
+          audio.addEventListener('loadedmetadata', onReady, { once: true });
+          audio.addEventListener('canplay', onReady, { once: true });
+          audio.play().then(() => {
+            if (audio.readyState >= 1) applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) {
+              audio.removeEventListener('loadedmetadata', onReady);
+              audio.removeEventListener('canplay', onReady);
+              stopAudio(true);
+            }
+          });
+        }
+      }
+
+      if (fabPauseBtn && audio) {
+        fabPauseBtn.addEventListener('click', () => {
+          if (!audio.paused) {
+            audio.pause();
+            stopMonitor();
+            if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, false);
+            updateFab(true, true);
+          } else if (activeKind) {
+            audio.play().then(() => {
+              if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, true);
+              updateFab(true, false);
+              stopMonitor();
+              rafId = requestAnimationFrame(tickMonitor);
+            }).catch(() => {});
+          }
+        });
+      }
+      if (fabStopBtn) {
+        fabStopBtn.addEventListener('click', () => stopAudio(true));
+      }
+
+      players.forEach(pl => {
+        const cardId = pl.dataset.cardId;
+        const pStart = Number(pl.dataset.start) || 0;
+        const pEnd = Number(pl.dataset.end) || pStart;
+        const dur = Math.max(0, pEnd - pStart);
+        const timeEl = pl.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = '00:00 / ' + fmtRel(dur);
+
+        const playBtn = pl.querySelector('.ap-play');
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            const shortTitle = cardEl?.querySelector('.sec-title')?.textContent?.trim() || ('Thẻ ' + num);
+            const resumeStart = (activePlayer === pl && activeKind === 'card' && audio.currentTime >= pStart && audio.currentTime < pEnd - 0.15)
+              ? audio.currentTime
+              : pStart;
+            startPlayback({
+              start: resumeStart,
+              end: pEnd,
+              kind: 'card',
+              label: (num ? 'Thẻ ' + num + ' · ' : '') + shortTitle,
+              player: pl,
+            });
+          });
+        }
+        const loopBtn = pl.querySelector('.ap-loop');
+        if (loopBtn) {
+          loopBtn.addEventListener('click', () => {
+            if (loopSet.has(cardId)) {
+              loopSet.delete(cardId);
+              loopBtn.classList.remove('active');
+              if (activePlayer === pl) activeLoop = false;
+            } else {
+              loopSet.add(cardId);
+              loopBtn.classList.add('active');
+              if (activePlayer === pl) activeLoop = true;
+            }
+          });
+        }
+        const progWrap = pl.querySelector('.ap-progress-wrap');
+        if (progWrap) {
+          progWrap.addEventListener('click', (e) => {
+            const rect = progWrap.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const target = pStart + ratio * dur;
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            startPlayback({
+              start: target,
+              end: pEnd,
+              kind: 'card',
+              label: 'Thẻ ' + num + ' · ' + fmtRel(target),
+              player: pl,
+              toggleIfSame: false,
+            });
+          });
+        }
+      });
+
+      if (speedSelect && audio) {
+        speedSelect.addEventListener('change', () => {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        });
+      }
+
+      if (audio) {
+        audio.addEventListener('ended', () => stopAudio(true));
+      }
+
+      // Single-sentence play buttons (auto-stop at sentence end, click again to stop)
+      document.querySelectorAll('.sub-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const line = btn.closest('.sub-line-bi');
+          const start = Number(btn.dataset.start ?? btn.dataset.sec) || 0;
+          const end = Number(btn.dataset.end) || (start + 8);
+          const card = btn.closest('.lesson-card');
+          const pl = card ? card.querySelector('.audio-player') : null;
+          const tsLbl = btn.dataset.ts || fmtRel(start);
+          const enPreview = line?.querySelector('.sub-en')?.textContent?.trim() || ('Câu ' + tsLbl);
+          startPlayback({
+            start,
+            end,
+            kind: 'sentence',
+            label: '🔊 ' + enPreview.slice(0, 42),
+            player: pl,
+            button: btn,
+            stopText: '⏹ ' + tsLbl,
+          });
+        });
+      });
+
+      // Exact phrase / sentence clip buttons (on vocab cards, glossary, flashcards)
+      document.addEventListener('click', (e) => {
+        const vbtn = e.target.closest('.vocab-play-btn, .vocab-sent-btn');
+        if (!vbtn) return;
+        e.stopPropagation();
+        const isSent = vbtn.classList.contains('vocab-sent-btn');
+        const start = Number(vbtn.dataset.start ?? vbtn.dataset.sec) || 0;
+        const end = Number(vbtn.dataset.end) || (start + (isSent ? 6 : 2));
+        const label = vbtn.dataset.label || (isSent ? 'Nghe cả câu' : 'Nghe cụm từ');
+        startPlayback({
+          start,
+          end,
+          kind: 'clip',
+          label: (isSent ? '💬 ' : '🔊 ') + label,
+          player: null,
+          button: vbtn,
+          stopText: isSent ? '⏹ Dừng câu' : '⏹ Dừng',
+        });
+      });
+
+      // Subtitle mode switching (Song ngữ / Chỉ EN / Nghe chay)
+      function setSubMode(mode) {
+        document.body.classList.remove('submode-en', 'submode-blind');
+        if (mode === 'en') document.body.classList.add('submode-en');
+        if (mode === 'blind') document.body.classList.add('submode-blind');
+        subModeBtns.forEach(b => b.classList.toggle('active', b.dataset.submode === mode));
+        document.querySelectorAll('.sub-line-bi.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+      }
+      subModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => setSubMode(btn.dataset.submode || 'both'));
+      });
+
+      // Click blurred line to reveal/hide in active recall modes
+      document.querySelectorAll('.sub-line-bi').forEach(line => {
+        line.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          if (document.body.classList.contains('submode-en') || document.body.classList.contains('submode-blind')) {
+            line.classList.toggle('is-revealed');
+          }
+        });
+      });
+
+      // Vocab Studio Tabs
+      const studioTabs = Array.from(document.querySelectorAll('.studio-tab'));
+      const studioPanels = Array.from(document.querySelectorAll('.studio-panel'));
+      studioTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.panel;
+          studioTabs.forEach(t => t.classList.toggle('active', t === tab));
+          studioPanels.forEach(p => p.classList.toggle('is-hidden', p.id !== target));
+        });
+      });
+
+      // Master Glossary Search
+      const gSearch = document.getElementById('glossarySearch');
+      const gRows = Array.from(document.querySelectorAll('.glossary-table tbody tr'));
+      if (gSearch) {
+        gSearch.addEventListener('input', () => {
+          const q = normVi(gSearch.value.trim());
+          gRows.forEach(tr => {
+            const ok = !q || normVi(tr.textContent).includes(q);
+            tr.classList.toggle('is-hidden', !ok);
+          });
+        });
+      }
+
+      // Interactive Flashcards
+      const fcDataEl = document.getElementById('vocabFlashcardData');
+      const fcCard = document.getElementById('fcCard');
+      if (!fcDataEl || !fcCard) return;
+
+      let allVocab = [];
+      try { allVocab = JSON.parse(fcDataEl.textContent || '[]'); } catch (_) { allVocab = []; }
+      if (!allVocab.length) return;
+
+      const storeKey = 'yt_vocab_known_' + (fcDataEl.dataset.videoId || 'default');
+      let knownSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+        if (Array.isArray(saved)) knownSet = new Set(saved);
+      } catch (_) {}
+
+      let fcFilter = 'all';
+      let deck = allVocab.slice();
+      let idx = 0;
+
+      const fcTerm = document.getElementById('fcTerm');
+      const fcPos = document.getElementById('fcPos');
+      const fcIpa = document.getElementById('fcIpa');
+      const fcHint = document.getElementById('fcHint');
+      const fcAudioFront = document.getElementById('fcAudioFront');
+      const fcSentFront = document.getElementById('fcSentFront');
+      const fcVi = document.getElementById('fcVi');
+      const fcNuance = document.getElementById('fcNuance');
+      const fcEx = document.getElementById('fcEx');
+      const fcJump = document.getElementById('fcJump');
+      const fcCounter = document.getElementById('fcCounter');
+      const fcProgress = document.getElementById('fcProgress');
+      const fcKnownBtn = document.getElementById('fcKnownBtn');
+
+      function saveKnown() {
+        try { localStorage.setItem(storeKey, JSON.stringify(Array.from(knownSet))); } catch (_) {}
+      }
+
+      function rebuildDeck(keepShuffle) {
+        const base = fcFilter === 'unknown'
+          ? allVocab.filter(v => !knownSet.has(v.id))
+          : allVocab.slice();
+        if (keepShuffle) {
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = base[i]; base[i] = base[j]; base[j] = tmp;
+          }
+        }
+        deck = base;
+        idx = 0;
+        renderCard();
+      }
+
+      function renderCard() {
+        stopAudio(true);
+        const knownCount = allVocab.filter(v => knownSet.has(v.id)).length;
+        if (fcProgress) fcProgress.textContent = knownCount + '/' + allVocab.length + ' đã thuộc';
+        fcCard.classList.remove('is-flipped');
+
+        if (!deck.length) {
+          if (fcTerm) fcTerm.textContent = '🎉 Đã thuộc hết các thẻ!';
+          if (fcPos) fcPos.textContent = 'DONE';
+          if (fcIpa) fcIpa.textContent = '';
+          if (fcHint) fcHint.textContent = 'Chuyển sang “Tất cả” để ôn lại toàn bộ từ vựng.';
+          if (fcCounter) fcCounter.textContent = '0/0';
+          if (fcKnownBtn) fcKnownBtn.classList.remove('active');
+          return;
+        }
+        const item = deck[idx];
+        if (fcTerm) fcTerm.textContent = item.term || '';
+        if (fcPos) fcPos.textContent = item.pos || 'phrase';
+        if (fcIpa) fcIpa.textContent = item.ipa || '';
+        if (fcHint) fcHint.textContent = item.card_title ? ('Ngữ cảnh: ' + item.card_title + ' (' + (item.ts || '') + ')') : '';
+        if (fcAudioFront) {
+          const pStart = Number(item.phrase_start ?? item.sec) || 0;
+          const pEnd = Number(item.phrase_end) || (pStart + 2);
+          fcAudioFront.dataset.start = String(pStart);
+          fcAudioFront.dataset.end = String(pEnd);
+          fcAudioFront.dataset.sec = String(pStart);
+          fcAudioFront.dataset.cardId = item.card_id || '';
+          fcAudioFront.dataset.label = item.term || '';
+          fcAudioFront.textContent = '🔊 Nghe cụm từ';
+        }
+        if (fcSentFront) {
+          const sStart = Number(item.sent_start ?? item.sec) || 0;
+          const sEnd = Number(item.sent_end) || (sStart + 8);
+          fcSentFront.dataset.start = String(sStart);
+          fcSentFront.dataset.end = String(sEnd);
+          fcSentFront.dataset.sec = String(sStart);
+          fcSentFront.dataset.cardId = item.card_id || '';
+          fcSentFront.dataset.label = item.term || '';
+          fcSentFront.textContent = '💬 Nghe cả câu';
+        }
+        if (fcVi) fcVi.textContent = item.vi || '';
+        if (fcNuance) fcNuance.textContent = item.nuance || '';
+        if (fcEx) fcEx.textContent = item.example_en || '';
+        if (fcJump) {
+          fcJump.href = '#' + (item.card_id || '');
+          fcJump.textContent = '↗ Xem thẻ ' + (item.card_num || '');
+        }
+        if (fcCounter) fcCounter.textContent = (idx + 1) + '/' + deck.length;
+        if (fcKnownBtn) {
+          const isK = knownSet.has(item.id);
+          fcKnownBtn.classList.toggle('active', isK);
+          fcKnownBtn.textContent = isK ? '✓ Đã thuộc' : '○ Đánh dấu đã thuộc';
+        }
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcFlipBtn')?.addEventListener('click', () => {
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcPrevBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx - 1 + deck.length) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcNextBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx + 1) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcShuffleBtn')?.addEventListener('click', () => rebuildDeck(true));
+      fcKnownBtn?.addEventListener('click', () => {
+        if (!deck.length) return;
+        const item = deck[idx];
+        if (knownSet.has(item.id)) knownSet.delete(item.id);
+        else knownSet.add(item.id);
+        saveKnown();
+        if (fcFilter === 'unknown' && knownSet.has(item.id)) {
+          deck.splice(idx, 1);
+          if (idx >= deck.length) idx = 0;
+        }
+        renderCard();
+      });
+      document.querySelectorAll('.fc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fcFilter = btn.dataset.fcFilter || 'all';
+          document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          rebuildDeck(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('open')) return;
+        const rect = fcCard.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (e.code === 'Space' && inView) {
+          e.preventDefault();
+          stopAudio(true);
+          fcCard.classList.toggle('is-flipped');
+        }
+      });
+
+      renderCard();
+    })();
+</script>
+</body>
+</html>

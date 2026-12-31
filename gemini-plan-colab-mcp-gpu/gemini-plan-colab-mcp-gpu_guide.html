@@ -1,0 +1,3431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lecture Guides" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="data:," />
+  <title>Tính Năng Bị Đánh Giá Thấp Nhất Trong Gói Gemini: Dùng GPU NVIDIA Miễn Phí Trên Google Colab Qua MCP</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-blue-bg: #eff6ff;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --yt-red: #dc2626;
+      --yt-red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --slate: #334155;
+      --slate-bg: #e2e8f0;
+      --viewer-bg: #0b0e14;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .box-notes code {
+      background: rgba(4, 120, 87, 0.1);
+      border-color: rgba(4, 120, 87, 0.22);
+      color: #064e3b;
+    }
+    .tldr-box code, .ch-summary code {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 24px 24px 20px;
+      border-bottom: 3px solid #ef4444;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.8vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .topbar .meta { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-back-lib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-back-lib:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-yt-main {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-yt-main:hover { background: #dc2626; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-print {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #fde047; }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+    .nav-tools {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 150px;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: #e2e8f0; color: #0f172a; }
+    .filter-group { display: inline-flex; gap: 6px; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .filter-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #f8fafc;
+    }
+    .filter-btn[data-filter="must"].active {
+      background: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chapter-select {
+      max-width: 215px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .chapter-select:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .empty-state.visible { display: block; }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .triage-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dc2626;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .triage-card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .tldr-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .triage-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .triage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .triage-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .triage-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .col-ch-time { white-space: nowrap; width: 125px; }
+    .mono-ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12.5px; }
+    .sub-dur { font-size: 11.5px; color: var(--text-muted); }
+    .ch-summary { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+    .col-ch-prio { white-space: nowrap; width: 115px; }
+    .prio-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .prio-must { background: #dcfce7; color: #166534; }
+    .prio-skim { background: #fef3c7; color: #92400e; }
+    .prio-opt { background: #f1f5f9; color: #475569; }
+    .col-ch-act { white-space: nowrap; width: 175px; }
+    .tbl-btn {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-right: 4px;
+    }
+    .tbl-jump { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid #bfdbfe; }
+    .tbl-jump:hover { background: #dbeafe; }
+    .tbl-yt { background: var(--yt-red-bg); color: var(--yt-red); border: 1px solid #fecaca; }
+    .tbl-yt:hover { background: #fee2e2; }
+    .tbl-muted { font-size: 11.5px; color: #94a3b8; margin-right: 6px; }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 1.08fr);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .lesson-card.is-hidden { display: none; }
+    .col-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+    .box-summary { padding: 20px 22px 18px; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-slate { background: var(--slate-bg); color: var(--slate); }
+    .dur-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .yt-pill {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yt-red);
+      background: var(--yt-red-bg);
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-pill:hover { background: #fee2e2; }
+    .sec-title { margin: 0 0 2px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+    .sec-subtitle { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 6px;
+    }
+    .notes-label { color: var(--accent-emerald); margin-top: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-blue { background: var(--accent-blue); }
+    .dot-emerald { background: var(--accent-emerald); }
+    .dot-slate { background: #475569; }
+    .summary-list {
+      margin: 0 0 14px;
+      padding: 12px 14px 12px 28px;
+      background: var(--accent-blue-bg);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+    .summary-list li + li { margin-top: 6px; }
+    .transcript-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .transcript-toggle {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+    }
+    .transcript-toggle::-webkit-details-marker { display: none; }
+    .transcript-toggle:hover { background: #f1f5f9; }
+    .toggle-left { display: inline-flex; align-items: center; gap: 7px; }
+    .toggle-hint { font-size: 12px; font-weight: 600; color: var(--accent-blue); }
+    .transcript-box[open] .toggle-hint { display: none; }
+    .transcript-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 420px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-size: 13.7px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .sub-ts {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      text-decoration: none;
+    }
+    .sub-ts:hover { background: #dbeafe; text-decoration: underline; }
+    .box-notes {
+      padding: 14px 22px 16px;
+      background: var(--accent-emerald-bg);
+      border-top: 1px solid var(--accent-emerald-border);
+    }
+    .notes-list { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: #064e3b; }
+    .notes-list li + li { margin-top: 6px; }
+    .col-media {
+      background: var(--viewer-bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+    .viewer-frame { width: 100%; display: flex; flex-direction: column; gap: 10px; position: sticky; top: calc(var(--nav-h, 56px) + 14px); }
+    .viewer-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plane-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .zoom-btn {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .frame-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+    }
+    .viewer-slide { display: none; }
+    .viewer-slide.is-active { display: block; }
+    .viewer-topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .viewer-nav-group { display: inline-flex; align-items: center; gap: 4px; }
+    .viewer-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .viewer-nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .viewer-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 3px;
+    }
+    .viewer-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      scrollbar-width: thin;
+    }
+    .viewer-thumb {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      color: #cbd5e1;
+      max-width: 118px;
+    }
+    .viewer-thumb:hover { background: rgba(255, 255, 255, 0.14); }
+    .viewer-thumb.is-active {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+    }
+    .viewer-thumb img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .viewer-thumb span {
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
+    }
+    .img-caption { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; text-align: center; }
+    .references-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .references-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .references-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-muted); }
+    .references-list li + li { margin-top: 6px; }
+    .references-list a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    .footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    /* ===== English Study Mode Styles ===== */
+    .mode-pill-group {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .sub-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-right: 1px solid #e2e8f0;
+    }
+    .sub-mode-btn:last-child { border-right: none; }
+    .sub-mode-btn.active { background: #4338ca; color: #fff; }
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .speed-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .audio-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin: 12px 0 8px;
+    }
+    .ap-play {
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+    .ap-play:hover { background: #2563eb; }
+    .ap-play.is-playing { background: #ef4444; }
+    .ap-progress-wrap {
+      flex: 1 1 120px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .ap-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #facc15;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .ap-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .ap-loop {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-loop.active {
+      background: #facc15;
+      border-color: #facc15;
+      color: #0f172a;
+    }
+    .vocab-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+    }
+    .vocab-label {
+      color: #4338ca;
+      margin-bottom: 8px;
+    }
+    .dot-indigo { background: #4338ca; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .vocab-item {
+      background: #fff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .vocab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .vocab-term { font-weight: 800; color: #1e1b4b; font-size: 13.5px; }
+    .vocab-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #64748b; }
+    .vocab-pos {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .vocab-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .vocab-play-btn {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-play-btn:hover { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .vocab-vi { color: #0f172a; font-weight: 600; }
+    .vocab-nuance { color: #475569; font-size: 12.2px; margin-top: 2px; }
+    .bilingual-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .bilingual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #eef2ff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #312e81;
+    }
+    .bilingual-body {
+      padding: 6px 10px 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line-bi {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sub-line-bi:last-child { border-bottom: none; }
+    .sub-line-bi.is-speaking {
+      background: #dbeafe;
+      box-shadow: inset 3px 0 0 #1d4ed8;
+    }
+    .sub-line-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-top: 2px;
+    }
+    .sub-play-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-play-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sub-yt-mini {
+      font-size: 11px;
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 700;
+      padding-left: 4px;
+    }
+    .sub-en {
+      font-size: 13.6px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.48;
+    }
+    .sub-vi {
+      font-size: 12.8px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    mark.vocab-hl {
+      background: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    body.submode-en .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(5px);
+      opacity: 0.45;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-en,
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(6px);
+      opacity: 0.38;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-en .sub-line-bi,
+    body.submode-blind .sub-line-bi { cursor: pointer; }
+    .sub-reveal-hint {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    /* Vocab Studio (Flashcards + Master Glossary) */
+    .vocab-studio {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .vocab-studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vocab-studio-head h2 { margin: 4px 0 0; font-size: 21px; font-weight: 800; }
+    .studio-tabs { display: flex; gap: 6px; }
+    .studio-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab.active { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .studio-panel.is-hidden { display: none; }
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .fc-progress {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .fc-card {
+      position: relative;
+      min-height: 250px;
+      border-radius: 14px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.08);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #a7f3d0;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .fc-term { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #1e1b4b; margin: 8px 0 4px; }
+    .fc-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .fc-hint { font-size: 13px; color: #64748b; max-width: 540px; margin-top: 6px; font-style: italic; }
+    .fc-vi-main { font-size: 20px; font-weight: 800; color: #064e3b; margin-bottom: 6px; }
+    .fc-nuance { font-size: 13.8px; color: #334155; margin-bottom: 8px; }
+    .fc-ex {
+      font-size: 13px;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.8);
+      border-left: 3px solid #047857;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      width: 100%;
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .fc-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fc-btn:hover { background: #f1f5f9; }
+    .fc-btn-primary { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .fc-btn-primary:hover { background: #3730a3; }
+    .fc-btn-known.active { background: #047857; border-color: #047857; color: #fff; }
+    .fc-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 72px; text-align: center; }
+    .glossary-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .glossary-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+    .glossary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .glossary-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .glossary-table tr:last-child td { border-bottom: none; }
+    .glossary-table tr.is-hidden { display: none; }
+    .vocab-play-btn.is-playing, .sub-play-btn.is-playing {
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+    }
+    .vocab-sent-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-sent-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .vocab-sent-btn.is-playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .fc-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+    }
+    .fc-audio-btn {
+      margin-left: 0 !important;
+      font-size: 12.5px !important;
+      padding: 5px 13px !important;
+      border-radius: 8px !important;
+    }
+    .floating-audio-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px 8px 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(8px);
+      max-width: min(92vw, 440px);
+    }
+    .floating-audio-bar.is-visible { display: flex; }
+    .fab-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .fab-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fab-pause { background: #3b82f6; color: #fff; }
+    .fab-pause:hover { background: #2563eb; }
+    .fab-stop { background: #ef4444; color: #fff; }
+    .fab-stop:hover { background: #dc2626; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1120px; width: 100%; text-align: center; }
+    .lightbox-inner img { max-height: 78vh; max-width: 100%; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-title { color: #f8fafc; font-size: 14px; font-weight: 700; }
+    .lb-yt {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lightbox-cap { color: #cbd5e1; font-size: 13.5px; margin-top: 10px; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .lesson-card { grid-template-columns: 1fr; }
+      .col-text { border-right: none; border-bottom: 1px solid var(--border); }
+      .viewer-frame { position: static; }
+      .filter-count { margin-left: 0; }
+    }
+    @media (max-width: 768px) {
+      .search-input, .chapter-select, .speed-select, .glossary-search { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: max(18px, env(safe-area-inset-top)) 14px 16px; }
+      .topbar-actions { width: 100%; gap: 8px; }
+      .btn-back-lib, .btn-yt-main, .btn-secondary, .btn-print { padding: 8px 11px; font-size: 13px; }
+      .nav-bar { position: static; padding: 10px 12px 8px; }
+      .container { margin: 14px auto 40px; padding: 0 10px; gap: 16px; }
+      .triage-card, .vocab-studio, .references-card { padding: 16px 14px; }
+      .box-summary { padding: 14px 14px 12px; }
+      .box-notes { padding: 12px 14px; }
+      .col-media { padding: 12px; }
+      .sec-title { font-size: 17px; }
+      .yt-pill { margin-left: 0; }
+      .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .ap-play, .ap-loop, .viewer-nav-btn, .zoom-btn { min-height: 32px; padding: 4px 9px; }
+      .floating-audio-bar { left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: none; justify-content: space-between; }
+      .fab-label { max-width: 48vw; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; font-size: 11.5px; }
+      .nav-bar, .topbar-actions, .btn-back-lib, .zoom-btn, .lightbox, .toggle-hint, .empty-state, .audio-player, .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .fc-toolbar, .fc-stage, .fc-controls, .studio-tabs, .glossary-search, .sub-reveal-hint, .floating-audio-bar, .viewer-nav-group, .viewer-thumbs { display: none !important; }
+      .studio-panel.is-hidden { display: block !important; }
+      body.submode-en .sub-vi, body.submode-blind .sub-en, body.submode-blind .sub-vi { filter: none !important; opacity: 1 !important; }
+      .bilingual-body { max-height: none; overflow: visible; }
+      .viewer-frame { position: static; }
+      .topbar { padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0; padding: 0; gap: 14px; }
+      .triage-card, .lesson-card, .references-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .lesson-card { grid-template-columns: 1.15fr 1.05fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .lesson-card.is-hidden { display: grid !important; }
+      .transcript-body { max-height: none; overflow: visible; }
+    }
+</style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="kicker">Travis Automates · Google Colab MCP &amp; Cloud GPU</span>
+        <h1>Tính Năng Bị Đánh Giá Thấp Nhất Trong Gói Gemini: Dùng GPU NVIDIA Miễn Phí Trên Google Colab Qua MCP</h1>
+        <p class="meta">Travis Automates · Thời lượng: 17:36 · Đầy đủ toàn bộ video (00:00 – 17:36)</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-back-lib" href="../index.html">← Thư viện</a>
+        <a class="btn-yt-main" href="https://www.youtube.com/watch?v=zgUVAMLCWGk" target="_blank" rel="noopener">▶ Mở video gốc YouTube</a>
+        <button type="button" class="btn-secondary" id="btnToggleAllSubs" onclick="toggleAllTranscripts()">📖 Mở tất cả phụ đề</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Điều hướng &amp; lọc bài giảng">
+    <div class="nav-tools">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="guideSearch" class="search-input" type="search" placeholder="Tìm tiêu đề, ý chính, từ vựng, phụ đề... (nhấn /)" autocomplete="off" />
+        <button type="button" id="btnClearSearch" class="search-clear" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Lọc mức độ ưu tiên">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả (19)</button>
+        <button type="button" class="filter-btn" data-filter="must">★ Rất đáng xem (13)</button>
+      </div>
+      
+      <select id="chapterJump" class="chapter-select" aria-label="Nhảy nhanh tới chương hoặc mục"><option value="">📑 Nhảy nhanh (17 chương)...</option><option value="#triage">★ Bản đồ lọc nhanh</option><option value="#sec-01">01. GPU NVIDIA miễn phí ẩn trong gói Gemini (00:00)</option><option value="#sec-02">02. 3 thứ cần chuẩn bị để bắt đầu (01:13)</option><option value="#sec-03">03. Google Colab &amp; cơ chế Compute Units (01:39)</option><option value="#sec-04">04. Các cách kết nối tới Google Colab (03:00)</option><option value="#sec-05">05. Cài đặt Google Colab MCP từng bước (03:41)</option><option value="#sec-06">06. Cấu hình quy tắc dùng Cloud GPU cho Agent (04:36)</option><option value="#sec-07">07. Theo dõi tài nguyên GPU thực tế (05:10)</option><option value="#sec-08">08. Demo 1: Thị trường dự đoán &amp; Monte Carlo (05:33)</option><option value="#sec-09">09. Quản lý phiên &amp; ngắt GPU tránh tốn phí (06:10)</option><option value="#sec-10">10. Demo 2: Chạy LLM riêng tư với Ollama &amp; SSH (06:27)</option><option value="#sec-12">11. Demo 3: ComfyUI &amp; FLUX.1 Schnell miễn phí (08:27)</option><option value="#sec-14">12. Demo 4: Render 3D nâng cao với Blender MCP (10:49)</option><option value="#sec-15">13. Thời gian &amp; chi phí render Blender Cycles OptiX (12:13)</option><option value="#sec-16">14. Render hoạt hình 3D 96 khung hình trên Cloud (13:30)</option><option value="#sec-17">15. So sánh Google Colab và RunPod (14:10)</option><option value="#sec-18">16. Thưởng thêm: Tín dụng Google Cloud Developer (15:09)</option><option value="#sec-19">17. Lời kết &amp; bộ tài nguyên trước khi nâng cấp máy (15:55)</option></select>
+      <span class="filter-count" id="filterCount">19/19 thẻ</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+        <section class="triage-card" id="triage">
+          <div class="triage-head">
+            <div>
+              <span class="triage-kicker">BẢN ĐỒ LỌC NHANH · ĐỌC TRONG 1 PHÚT</span>
+              <h2>Video này có đáng xem không? Nên nhảy thẳng tới đoạn nào?</h2>
+            </div>
+          </div>
+          <div class='tldr-box'><div class='tldr-row'><strong>Đánh giá nhanh:</strong> <strong>Rất đáng xem</strong> nếu bạn đang trả phí gói Google AI (Pro hoặc Ultra) và dùng máy Mac RAM thấp (như 8 GB) với <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Codex</strong> hoặc <strong>Cursor</strong>. Video chỉ ra cách kết nối trực tiếp AI agent tới GPU NVIDIA đám mây (T4, L4, A100, H100) qua <strong>Colab MCP</strong> chỉ bằng vài bước sao chép–dán, kèm 4 demo thực chiến từ mô phỏng Monte Carlo, Ollama, ComfyUI tới render 3D Blender.</div><div class='tldr-row'><strong>Nên xem nếu:</strong> Người dùng gói Google AI Pro/Ultra muốn tận dụng hết quyền lợi Compute Units và tín dụng Google Cloud hàng tháng; người dùng macOS Apple Silicon (đặc biệt RAM 8–16 GB) cần chạy tác vụ nặng (ML, AI tạo ảnh/video mã nguồn mở, Blender Cycles OptiX) mà không muốn thuê RunPod hay nâng cấp phần cứng ngay.</div><div class='tldr-row'><strong>Có thể lướt/bỏ qua:</strong> Có thể lướt nhanh phần tổng quan các cách kết nối Colab (03:00–03:41), màn hình demo Polymarket chi tiết (05:33–06:10), và phần kêu gọi đăng ký/giới thiệu cheat sheet ở cuối (15:55–17:36). Đừng bỏ qua phần thiết lập <code>colab-mcp</code>, quy tắc <code>GEMINI.md</code>, cách ngắt phiên tránh đốt tín dụng và mục thưởng tín dụng AI Studio (15:09–15:55).</div></div>
+          
+            <div class="triage-table-wrap">
+              <table class="triage-table">
+                <thead>
+                  <tr>
+                    <th>Mốc giờ</th>
+                    <th>Chương &amp; Nội dung chính</th>
+                    <th>Mức độ</th>
+                    <th>Đi tới</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+              <td class="col-ch-time"><span class="mono-ts">00:00 – 01:13</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>GPU NVIDIA miễn phí ẩn trong gói Gemini</strong><div class="ch-summary">Giới thiệu tổng quan quyền lợi GPU đám mây đi kèm gói Google AI và điểm qua 4 demo thực tế thực hiện từ máy Mac 8 GB RAM.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-01">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=0s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:13 – 01:39</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>3 thứ cần chuẩn bị để bắt đầu</strong><div class="ch-summary">Chỉ cần gói Google AI trả phí, một ứng dụng AI agent hỗ trợ plugin/MCP (Antigravity, Claude Code, Codex, Cursor) và máy chủ chính thức <code>colab-mcp</code>.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-02">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=73s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:39 – 03:00</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Google Colab &amp; cơ chế Compute Units</strong><div class="ch-summary">Giải thích Colab Compute Units đi kèm gói Google AI Pro (200 CU/tháng) và Ultra, cộng dồn tối đa 90 ngày và cơ chế chặn trần cứng (hard cap).</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-03">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=99s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">03:00 – 03:41</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Các cách kết nối tới Google Colab</strong><div class="ch-summary">So sánh 4 cách truy cập cùng một GPU Google: trình duyệt, VS Code extension, SSH/CLI và <strong>Colab MCP</strong> (dễ nhất cho AI agent).</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-04">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=180s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">03:41 – 04:36</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Cài đặt Google Colab MCP từng bước</strong><div class="ch-summary">Dán link repo GitHub <code>googlecolab/colab-mcp</code> để agent tự cài, mở phiên chat mới sau khi đăng nhập và đổi Runtime của tab <code>scratchpad</code> từ CPU sang GPU.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-05">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=221s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">04:36 – 05:10</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Cấu hình quy tắc dùng Cloud GPU cho Agent</strong><div class="ch-summary">Thêm quy tắc cố định vào <code>GEMINI.md</code> để agent tự động đẩy tác vụ nặng sang cụm từ khóa <code>my Colab GPU</code> thay vì vắt kiệt máy Mac cục bộ.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-06">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=276s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">05:10 – 05:33</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Theo dõi tài nguyên GPU thực tế</strong><div class="ch-summary">Kiểm tra kết nối GPU thật qua <code>!nvidia-smi</code> và bảng Resources (phân biệt System RAM và GPU RAM).</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-07">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=310s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">05:33 – 06:10</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Demo 1: Thị trường dự đoán &amp; Monte Carlo</strong><div class="ch-summary">Xây Prediction Market Lab trên Colab T4 lấy dữ liệu Polymarket trực tiếp và chạy 10 triệu mô phỏng Monte Carlo nhanh gấp 86,9 lần CPU.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-08">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=333s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">06:10 – 06:27</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Quản lý phiên &amp; ngắt GPU tránh tốn phí</strong><div class="ch-summary">Luôn kiểm tra <code>Runtime → Manage sessions</code> hoặc bấm <code>Disconnect and delete runtime</code> ngay khi xong việc để dừng đốt Compute Units.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-09">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=370s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">06:27 – 08:27</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Demo 2: Chạy LLM riêng tư với Ollama &amp; SSH</strong><div class="ch-summary">Cài Ollama + Qwen3-14B không kiểm duyệt trên Colab L4 (24 GB VRAM), mở giao diện web <code>localhost:8090</code> qua đường hầm SSH mã hóa và tắt hẳn Antigravity để chứng minh độc lập.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-10">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=387s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">08:27 – 10:49</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Demo 3: ComfyUI &amp; FLUX.1 Schnell miễn phí</strong><div class="ch-summary">Dựng studio tạo ảnh mã nguồn mở trên Colab T4 High-RAM qua SSH tunnel (<code>localhost:8188</code>), tránh template có vương miện vàng tính phí API và xem chi phí ~2,5 cent / 10 phút.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-12">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=507s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">10:49 – 12:13</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Demo 4: Render 3D nâng cao với Blender MCP</strong><div class="ch-summary">Kết hợp Blender MCP + quy tắc bảo vệ Mac 8 GB: xuất script Python tái lập cảnh khinh khí cầu Hindenburg và hiển thị ảnh checkpoint từng giai đoạn ngay trong Colab notebook.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-14">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=649s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">12:13 – 13:30</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Thời gian &amp; chi phí render Blender Cycles OptiX</strong><div class="ch-summary">Bóc tách thời gian 4 giai đoạn (từ 3 giây blockout đến 1 phút 43 giây render 1080p 144 samples chỉ tốn 0,6 cent) và tổng phiên lặp 5 vòng hết ~16 cent.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-15">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=733s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">13:30 – 14:10</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Render hoạt hình 3D 96 khung hình trên Cloud</strong><div class="ch-summary">Xuất video MP4 xoay camera 4 giây (96 frames) với mây bão thể tích và đèn chiếu bằng Cycles OptiX với tổng chi phí chỉ 5,5 cent.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-16">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=810s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">14:10 – 15:09</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>So sánh Google Colab và RunPod</strong><div class="ch-summary">Colab thắng tuyệt đối cho tác vụ nặng theo đợt (burst jobs) đã trả sẵn; RunPod vẫn vượt trội nếu cần server 24/7, ổ đĩa lưu trữ cố định (persistent disk) và đảm bảo GPU cao cấp giờ cao điểm.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-17">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=850s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">15:09 – 15:55</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Thưởng thêm: Tín dụng Google Cloud Developer</strong><div class="ch-summary">Mỗi tháng gói Google AI Pro được tặng $10 (Ultra được $40) tín dụng Google Cloud dùng trong Google AI Studio / Gemini API, hiệu lực cộng dồn 12 tháng.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-18">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=909s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">15:55 – 17:36</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Lời kết &amp; bộ tài nguyên trước khi nâng cấp máy</strong><div class="ch-summary">Tổng hợp tài liệu Free GPU Starter Kit (link repo, quy tắc mẫu, prompt 4 demo) và giới thiệu các video hướng dẫn tiếp theo trên kênh.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-opt">Tùy chọn</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-19">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=955s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+        </section>
+    <div class="empty-state" id="emptyState">Không tìm thấy thẻ nào khớp với từ khóa hoặc bộ lọc hiện tại.</div>
+    <article class="lesson-card" id="sec-01" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">01</span>
+                <span class="badge badge-blue">TỔNG QUAN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 13s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=0s" target="_blank" rel="noopener" title="Mở video gốc tại 00:00">▶ Xem YouTube (00:00 – 01:13) ↗</a>
+              </div>
+              <h2 class="sec-title">GPU NVIDIA miễn phí ẩn trong gói Gemini trả phí</h2>
+              <p class="sec-subtitle">Chạy tác vụ nặng như render 3D Hindenburg, Ollama hay ComfyUI từ một chiếc Mac 8 GB RAM</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Nếu đang trả phí gói <strong>Google AI (Gemini)</strong>, bạn đã được bao gồm quyền truy cập <strong>GPU NVIDIA đám mây</strong> (cloud GPUs) — tương đương tài nguyên thường phải thuê theo giờ trên RunPod.</li>
+<li>Toàn bộ 4 quy trình trong video đều điều khiển trực tiếp từ chiếc laptop <strong>8 GB RAM</strong> thông qua kết nối MCP kiểu sao chép–dán.</li>
+<li>4 ứng dụng thực tế sẽ được demo: (1) mô phỏng thị trường dự đoán và backtesting hàng chục triệu kịch bản, (2) chạy mô hình AI riêng tư không kiểm duyệt (uncensored AI), (3) dựng studio tạo ảnh/video mã nguồn mở với <strong>ComfyUI</strong>, và (4) render cảnh 3D phức tạp trong <strong>Blender</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 00:00 – 01:13)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=0s" target="_blank" rel="noopener" title="Mở YouTube tại 00:00">[00:00]</a><span class="sub-txt">Nếu bạn đang trả tiền cho Gemini — gói AI của Google — có một tính năng nằm ẩn trong đó thậm chí còn đáng giá hơn cả toàn bộ gói Gemini. Hầu như chẳng ai dùng tới nó. Chúng ta đang nói về GPU đám mây miễn phí, phần cứng NVIDIA thực thụ — loại bình thường bạn phải bỏ tiền thuê theo giờ trên RunPod — và nó đã nằm sẵn trong số tiền bạn trả hàng tháng cho gói Gemini. Và đây là mô hình 3D Hindenburg được dò tia toàn phần (path traced) mà GPU của Google...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=30s" target="_blank" rel="noopener" title="Mở YouTube tại 00:30">[00:30]</a><span class="sub-txt">...đã tạo cho tôi trong Blender. Máy tính của tôi chỉ có 8 GB RAM, hoàn toàn không có cửa để thử render một cảnh như thế này. Trong video này, tôi sẽ chỉ bạn cách dễ nhất để kết nối vào GPU miễn phí này — đơn giản chỉ cần copy, paste là xong. Cùng với đó là 4 việc thực tế bạn có thể làm với nó: như chạy hàng chục triệu mô phỏng thị trường dự đoán (prediction market simulations) và backtesting; chạy mô hình AI riêng tư không kiểm duyệt; mở ComfyUI như một Higgsfield mã nguồn mở để tạo...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=60s" target="_blank" rel="noopener" title="Mở YouTube tại 01:00">[01:00]</a><span class="sub-txt">...studio AI tạo sinh của riêng bạn miễn phí; hoặc giống như thứ tôi vừa chiếu, render các cảnh 3D cực kỳ phức tạp trong Blender mà bình thường RAM trên máy tính cục bộ không thể nào kham nổi. Bắt đầu thôi, cùng dùng GPU miễn phí của Google nào. Bạn chỉ cần đúng 3 thứ để làm theo video này. Thứ nhất, bất kỳ gói Google AI trả phí nào. Thứ hai, một ứng dụng AI agent có thể cài đặt plugin.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-01" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">00:00 – 01:13</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-01')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-01" src="frames/scene_01.webp" alt="GPU NVIDIA miễn phí ẩn trong gói Gemini trả phí - 00:00 – 01:13" class="frame-img viewer-slide is-active" data-sec-id="sec-01" data-global-idx="0" data-title="GPU NVIDIA miễn phí ẩn trong gói Gemini trả phí" data-tag="00:00 – 01:13" data-caption="Mô hình 3D khinh khí cầu Hindenburg có cấu trúc khung sườn và tháp neo đầy đủ, được render bằng path tracing trên GPU của Google thay vì máy Mac 8 GB RAM." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=0s" data-ts="00:00 – 01:13" onclick="openLightbox(0)" />
+              </div>
+              <p class="img-caption" id="cap-sec-01">Mô hình 3D khinh khí cầu Hindenburg có cấu trúc khung sườn và tháp neo đầy đủ, được render bằng path tracing trên GPU của Google thay vì máy Mac 8 GB RAM.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-02" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">02</span>
+                <span class="badge badge-teal">CHUẨN BỊ</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 26s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=73s" target="_blank" rel="noopener" title="Mở video gốc tại 01:13">▶ Xem YouTube (01:13 – 01:39) ↗</a>
+              </div>
+              <h2 class="sec-title">3 điều kiện duy nhất để kết nối Cloud GPU</h2>
+              <p class="sec-subtitle">Gói Google AI trả phí + AI agent hỗ trợ MCP + máy chủ chính thức Google Colab MCP</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>1. Gói Google AI trả phí:</strong> Pro hoặc Ultra (đều tích hợp sẵn Compute Units của Colab).</li>
+<li><strong>2. Ứng dụng AI agent hỗ trợ plugin/MCP:</strong> Antigravity (dùng xuyên suốt video), Claude Code, Codex hoặc Cursor đều tương thích.</li>
+<li><strong>3. Máy chủ chính thức <code>colab-mcp</code>:</strong> cầu nối ngắn nhất và ít thao tác thủ công nhất để agent gửi lệnh trực tiếp tới máy ảo GPU của Google.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 01:13 – 01:39)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=86s" target="_blank" rel="noopener" title="Mở YouTube tại 01:26">[01:26]</a><span class="sub-txt">Hãy nghĩ tới Antigravity, Claude Code, Codex hoặc Cursor. Trong video này tôi sẽ dùng Antigravity, nhưng bạn có thể dùng bất kỳ công cụ nào trong số đó. Và thứ ba là Colab MCP chính thức của Google. Đây là cách dễ nhất tuyệt đối để kết nối với GPU này và bắt đầu dùng ngay lập tức. Vậy Colab thực chất là gì? Nếu bạn chưa từng nghe tới nó, hãy hình dung nó giống như Google Docs nhưng dành cho code — chỉ khác là code chạy trên máy tính của Google chứ không phải laptop của bạn. Điều đa số mọi người chưa để ý hiện nay là mọi gói Google...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li>Trên macOS Apple Silicon, hãy đảm bảo máy đã cài sẵn Python và công cụ <code>uv</code> (cung cấp lệnh <code>uvx</code>) vì cấu hình chính thức của <code>googlecolab/colab-mcp</code> khởi chạy qua <code>uvx</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-02" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">01:13 – 01:39</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-02')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-02" src="frames/scene_02.webp" alt="3 điều kiện duy nhất để kết nối Cloud GPU - 01:13 – 01:39" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-02" data-global-idx="1" data-title="3 điều kiện duy nhất để kết nối Cloud GPU" data-tag="01:13 – 01:39" data-caption="Slide 3 yêu cầu tối thiểu: gói Google AI (Pro/Ultra), ứng dụng AI agent (Antigravity, Claude Code, Codex hoặc Cursor) và Colab MCP chính thức." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=73s" data-ts="01:13 – 01:39" onclick="openLightbox(1)" />
+              </div>
+              <p class="img-caption" id="cap-sec-02">Slide 3 yêu cầu tối thiểu: gói Google AI (Pro/Ultra), ứng dụng AI agent (Antigravity, Claude Code, Codex hoặc Cursor) và Colab MCP chính thức.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-03" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">03</span>
+                <span class="badge badge-indigo">CƠ CHẾ TÍN DỤNG</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 21s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=99s" target="_blank" rel="noopener" title="Mở video gốc tại 01:39">▶ Xem YouTube (01:39 – 03:00) ↗</a>
+              </div>
+              <h2 class="sec-title">Google Colab Compute Units &amp; quyền lợi gói Pro / Ultra</h2>
+              <p class="sec-subtitle">Cơ chế tích lũy 90 ngày, giới hạn trần cứng (hard cap) và chạy nền trên gói Ultra</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Mọi gói Google AI trả phí đều đi kèm <strong>Compute Units (CU)</strong> hàng tháng — dạng tín dụng thời gian dùng GPU trên Colab.</li>
+<li>Gói <strong>$20/tháng (Google AI Pro)</strong> nhận <strong>200 CU/tháng</strong> (tương đương ~$20 GPU nếu mua lẻ); gói <strong>Ultra</strong> nhận mức lớn hơn nhiều kèm khả năng <strong>chạy nền (background execution)</strong> ngay cả khi gập laptop.</li>
+<li>Tín dụng chưa dùng sẽ được <strong>cộng dồn (roll over) tối đa 90 ngày</strong> — tác giả phát hiện gần 3.000 CU (~$300 GPU NVIDIA) nằm sẵn trong tài khoản.</li>
+<li><strong>Ưu điểm an toàn chi phí:</strong> có <strong>trần cứng (hard cap)</strong>; khi hết CU thì tạm dừng chờ reset tháng sau chứ không tự động trừ thêm tiền thẻ như Google Cloud Billing.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 01:39 – 03:00)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=117s" target="_blank" rel="noopener" title="Mở YouTube tại 01:57">[01:57]</a><span class="sub-txt">...AI hiện đều bao gồm Colab compute units — về cơ bản là tín dụng GPU hàng tháng. Với gói $20, bạn nhận được 200 đơn vị mỗi tháng, xấp xỉ $20 tiền GPU nếu mua riêng — gần bằng nguyên giá gói đăng ký. Trên gói Ultra $100 mà tôi đang dùng, bạn còn được nhiều hơn nữa. Và vì các đơn vị chưa dùng được cộng dồn tối đa 90 ngày, tuần này tôi mở tài khoản ra và thấy gần 3.000 compute units đang...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=147s" target="_blank" rel="noopener" title="Mở YouTube tại 02:27">[02:27]</a><span class="sub-txt">...nằm chờ sẵn. Đó là khoảng $300 thời gian GPU NVIDIA mà tôi thậm chí không nhận ra mình đang có. Thế là nảy ra kha khá ý tưởng. Một điểm rất dễ chịu khác là có giới hạn trần cứng (hard cap). Nên nếu bạn dùng hết, Google sẽ không cộng dồn phí vượt mức vào hóa đơn như khi dùng tài khoản Google Cloud (nếu gắn thẻ billing mà chạy quá hạn mức, bạn vẫn phải trả tiền). Nó chỉ đơn giản tạm dừng cho tới khi đặt lại vào tháng sau. Và nếu dùng gói Ultra, bạn còn có cả chế độ chạy nền (background execution)...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=177s" target="_blank" rel="noopener" title="Mở YouTube tại 02:57">[02:57]</a><span class="sub-txt">...nữa. Nhờ vậy bạn có thể chạy những tác vụ rất dài ở chế độ nền ngay cả sau khi gập laptop. Khi bắt đầu bấm quanh trong Colab, bạn sẽ thấy khá nhiều cách để kết nối. Có notebook trên trình duyệt, tiện ích mở rộng VS Code, có thể SSH vào, công cụ dòng lệnh CLI, và tất nhiên là Colab MCP — thứ chúng ta tập trung trong video này. Bạn có thể hiểu mọi phương thức này đều giống nhau ở chỗ đều trỏ về cùng một máy tính thuê từ Google, bất kể bạn kết nối...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng tài liệu chính thức Google (2026):</strong> Google AI Plus có <strong>50 CU/tháng</strong>, Google AI Pro có <strong>200 CU/tháng</strong>, và Ultra có hạn mức cao hơn (1.000–2.000 CU/tháng tùy đợt áp dụng) kèm ưu tiên GPU cao cấp và chạy nền (<em>background execution</em>). Tất cả CU đều có hạn sử dụng <strong>90 ngày</strong> kể từ ngày cấp và có thể cộng dồn nếu bạn mua thêm gói Colab độc lập. Nguồn: <a href="https://developers.googleblog.com/" target="_blank" rel="noopener">Google Developers Blog</a> &amp; <a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener">Colab FAQ</a>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-03" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">01:39 – 03:00</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-03')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-03" src="frames/scene_03.webp" alt="Google Colab Compute Units &amp; quyền lợi gói Pro / Ultra - 01:39 – 03:00" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-03" data-global-idx="2" data-title="Google Colab Compute Units &amp; quyền lợi gói Pro / Ultra" data-tag="01:39 – 03:00" data-caption="Bảng Resources trên Colab Pro+ của tác giả hiển thị 2999.99 Compute Units khả dụng với tốc độ tiêu thụ khoảng 4.75 đơn vị/giờ." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=99s" data-ts="01:39 – 03:00" onclick="openLightbox(2)" />
+              </div>
+              <p class="img-caption" id="cap-sec-03">Bảng Resources trên Colab Pro+ của tác giả hiển thị 2999.99 Compute Units khả dụng với tốc độ tiêu thụ khoảng 4.75 đơn vị/giờ.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-04" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">04</span>
+                <span class="badge badge-slate">PHƯƠNG THỨC</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 41s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=180s" target="_blank" rel="noopener" title="Mở video gốc tại 03:00">▶ Xem YouTube (03:00 – 03:41) ↗</a>
+              </div>
+              <h2 class="sec-title">Cùng một GPU Google — khác nhau ở cách điều khiển</h2>
+              <p class="sec-subtitle">So sánh trình duyệt, VS Code extension, SSH/CLI và Colab MCP</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Trình duyệt web (Browser), tiện ích mở rộng <strong>VS Code</strong>, kết nối <strong>SSH / CLI</strong> hay <strong>Colab MCP</strong> đều sử dụng chung nguồn phần cứng GPU (T4, L4, A100, H100) trong gói Google AI.</li>
+<li>Điểm khác biệt duy nhất là người cầm lái: ba cách đầu bạn tự gõ/chạy lệnh thủ công, còn <strong>Colab MCP</strong> cho phép AI agent trực tiếp viết code, cài gói và chạy cell hộ bạn.</li>
+<li>Với người dùng muốn tối ưu thời gian và bắt đầu nhanh nhất, <strong>Colab MCP</strong> là lựa chọn mặc định nên dùng.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 03:00 – 03:41)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=206s" target="_blank" rel="noopener" title="Mở YouTube tại 03:26">[03:26]</a><span class="sub-txt">...bằng cách nào. Nếu bạn chưa chắc phương thức nào phù hợp nhất với tình huống của mình, tôi khuyên bạn cứ làm giống tôi trong video này, vì Colab MCP chắc chắn là cách dễ nhất để kết nối vào GPU và chạy được ngay lập tức. Bây giờ hãy kết nối với Colab MCP. Chúng ta sẽ mở repo Colab MCP chính thức của Google trên GitHub, copy đường dẫn rồi dán thẳng vào Antigravity, Claude Code hoặc...</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-04" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">03:00 – 03:41</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-04')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-04" src="frames/scene_04.webp" alt="Cùng một GPU Google — khác nhau ở cách điều khiển - 03:00 – 03:41" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-04" data-global-idx="3" data-title="Cùng một GPU Google — khác nhau ở cách điều khiển" data-tag="03:00 – 03:41" data-caption="Sơ đồ so sánh 4 phương thức kết nối cùng trỏ về cụm GPU T4 / L4 / A100 / H100 của Google, trong đó Colab MCP để AI tự điều khiển (dễ nhất)." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=180s" data-ts="03:00 – 03:41" onclick="openLightbox(3)" />
+              </div>
+              <p class="img-caption" id="cap-sec-04">Sơ đồ so sánh 4 phương thức kết nối cùng trỏ về cụm GPU T4 / L4 / A100 / H100 của Google, trong đó Colab MCP để AI tự điều khiển (dễ nhất).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-05" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">05</span>
+                <span class="badge badge-amber">THIẾT LẬP CỐT LÕI</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 55s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=221s" target="_blank" rel="noopener" title="Mở video gốc tại 03:41">▶ Xem YouTube (03:41 – 04:36) ↗</a>
+              </div>
+              <h2 class="sec-title">Thiết lập Google Colab MCP trong vài giây (và 2 lưu ý quan trọng)</h2>
+              <p class="sec-subtitle">Khởi động lại phiên chat sau khi đăng nhập &amp; đổi runtime của scratchpad từ CPU sang GPU</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Cài đặt kiểu copy–paste:</strong> sao chép URL GitHub <code>https://github.com/googlecolab/colab-mcp</code>, dán vào Antigravity/Claude Code/Codex và yêu cầu <em>cài đặt giúp tôi</em>.</li>
+<li><strong>Lưu ý #1 (rất hay gặp lỗi):</strong> sau khi cài xong và đăng nhập, bắt buộc phải <strong>mở một cuộc trò chuyện/phiên (session) mới</strong> thì công cụ MCP mới có hiệu lực.</li>
+<li><strong>Lưu ý #2:</strong> khi agent kết nối, nó luôn mở một tab tạm tên là <code>scratchpad</code> (không tự gắn vào notebook bạn đang mở sẵn). Mặc định tab này chạy <strong>CPU</strong> — hãy bấm <code>Runtime → Change runtime type</code> chọn GPU (T4, L4, A100 hoặc H100), nhấn Save rồi báo lại cho agent.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 03:41 – 04:36)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=236s" target="_blank" rel="noopener" title="Mở YouTube tại 03:56">[03:56]</a><span class="sub-txt">...Codex rồi bảo: hãy cài đặt thứ này giúp tôi. Có một lưu ý quan trọng: nhớ mở một cuộc trò chuyện hoặc phiên mới sau khi đăng nhập xong, vì MCP sẽ không áp dụng cho phiên cũ nơi bạn bắt đầu cài đặt. Và lưu ý thứ hai: khi bạn bảo agent kết nối, nó sẽ mở một tab tạm gọi là scratchpad và sẽ không bám vào notebook mà bạn đã mở sẵn từ trước. Tab scratchpad đó khởi đầu bằng CPU thuần. Vì vậy hãy nhớ bấm vào Runtime, đổi loại runtime...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=266s" target="_blank" rel="noopener" title="Mở YouTube tại 04:26">[04:26]</a><span class="sub-txt">...sang bất kỳ GPU nào bạn muốn dùng — như T4, L4, A100, NVIDIA H100 — bấm Save, rồi báo cho agent biết GPU bạn chọn đã kết nối và sẵn sàng chạy. Sau đó thêm một quy tắc cố định (standing rule) cho agent của bạn, đại khái như thế này: bất cứ khi nào tôi nói 'my Colab GPU', hãy đảm bảo chạy tác vụ nặng ở đó thay vì trên máy tính cục bộ. Bằng cách đó bạn trao cho agent sự linh hoạt để tự quyết định...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Cấu hình thủ công &amp; xử lý lỗi timeout trên macOS:</strong> nếu cấu hình <code>mcp.json</code> trực tiếp, nên đặt <code>"timeout": 30000</code> (30 giây) với <code>"command": "uvx"</code> và <code>"args": ["git+https://github.com/googlecolab/colab-mcp"]</code>. Nếu gặp lỗi treo/timeout khi <code>open_colab_browser_connection</code>, thường do tiến trình proxy cũ bị kẹt (zombie process) hoặc cookie cũ — chạy <code>colab-mcp --kill-stale</code> trong Terminal và xóa cookie trang <code>colab.research.google.com</code> rồi thử lại (theo repo chính thức <code>googlecolab/colab-mcp</code>).</li>
+<li><strong>Góc độ bảo mật:</strong> <code>colab-mcp</code> tạo proxy cục bộ kèm mã xác thực tạm (<code>mcpProxyToken</code>) nối giữa agent và tab trình duyệt, giúp cô lập việc thực thi code nặng vào máy ảo đám mây (cloud sandbox) thay vì cài thư viện lạ làm bẩn môi trường macOS cục bộ.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-05" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">03:41 – 04:36</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-05')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-05" src="frames/scene_05.webp" alt="Thiết lập Google Colab MCP trong vài giây (và 2 lưu ý quan trọng) - 03:41 – 04:36" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-05" data-global-idx="4" data-title="Thiết lập Google Colab MCP trong vài giây (và 2 lưu ý quan trọng)" data-tag="03:41 – 04:36" data-caption="Hộp thoại &#x27;Connect to a local Colab MCP server&#x27; xuất hiện trong tab scratchpad của Google Colab khi agent gọi kết nối lần đầu." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=221s" data-ts="03:41 – 04:36" onclick="openLightbox(4)" />
+              </div>
+              <p class="img-caption" id="cap-sec-05">Hộp thoại &#x27;Connect to a local Colab MCP server&#x27; xuất hiện trong tab scratchpad của Google Colab khi agent gọi kết nối lần đầu.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-06" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">06</span>
+                <span class="badge badge-amber">QUY TẮC AGENT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 34s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=276s" target="_blank" rel="noopener" title="Mở video gốc tại 04:36">▶ Xem YouTube (04:36 – 05:10) ↗</a>
+              </div>
+              <h2 class="sec-title">Thêm quy tắc cố định vào GEMINI.md để bảo vệ máy Mac 8 GB</h2>
+              <p class="sec-subtitle">Cụm từ kích hoạt &#x27;my Colab GPU&#x27; giúp agent tự động chọn cloud thay vì làm treo laptop</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Lưu một <strong>quy tắc cố định (standing rule)</strong> vào file <code>GEMINI.md</code> (hoặc file rule của agent bạn dùng) với cụm kích hoạt như <code>my Colab GPU</code>.</li>
+<li>Nội dung thực tế trên màn hình của tác giả gồm 6 bước chuẩn: (1) viết script Python tái lập được (<code>build.py</code>), (2) kết nối <code>colab-mcp</code> và kiểm tra <code>nvidia-smi</code> trước khi chạy, (3) cài Blender Linux headless và render bằng <code>OPTIX</code>, (4) in bằng chứng GPU/VRAM, (5) tải file ảnh và <code>.blend</code> về máy, (6) in bảng tóm tắt chi phí + nhắc ngắt runtime.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 04:36 – 05:10)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=294s" target="_blank" rel="noopener" title="Mở YouTube tại 04:54">[04:54]</a><span class="sub-txt">...kiểu 'ồ được rồi, mình nên dùng GPU này cho bản render Blender cực nặng này thay vì bắt laptop 8 GB RAM gồng gánh'. Bạn sẽ bắt đầu nghĩ ra đủ loại dự án khác mà trước đó bị kẹt và thấy 'à, dùng Colab GPU thôi vì mình có sẵn rồi'. Đúng là một đặc quyền cực kỳ đáng giá. Trước khi bước vào các demo, chúng ta cần chắc chắn rằng mình thực sự đang dùng GPU và nó đã kết nối đúng. Hãy nhìn vào bảng Resources ở cạnh phải màn hình. Nó hiển thị...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li>Mẹo hay khi dùng <strong>Antigravity</strong>: thêm yêu cầu bắt buộc in dòng thiết bị GPU và bảng ước tính chi phí Compute Units vào cuối mỗi phiên trong <code>GEMINI.md</code> giúp ngăn agent chạy nhầm trên CPU mà bạn không hề hay biết.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-06" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">04:36 – 05:10</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-06')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-06" src="frames/scene_06.webp" alt="Thêm quy tắc cố định vào GEMINI.md để bảo vệ máy Mac 8 GB - 04:36 – 05:10" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-06" data-global-idx="5" data-title="Thêm quy tắc cố định vào GEMINI.md để bảo vệ máy Mac 8 GB" data-tag="04:36 – 05:10" data-caption="Quy tắc cố định lưu trong GEMINI.md trên Antigravity: chỉ dùng máy Mac cho xem trước nhẹ, còn render Cycles OptiX nặng phải đẩy qua colab-mcp và luôn nhắc ngắt runtime sau khi xong." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=276s" data-ts="04:36 – 05:10" onclick="openLightbox(5)" />
+              </div>
+              <p class="img-caption" id="cap-sec-06">Quy tắc cố định lưu trong GEMINI.md trên Antigravity: chỉ dùng máy Mac cho xem trước nhẹ, còn render Cycles OptiX nặng phải đẩy qua colab-mcp và luôn nhắc ngắt runtime sau khi xong.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-07" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">07</span>
+                <span class="badge badge-teal">KIỂM TRA GPU</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 23s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=310s" target="_blank" rel="noopener" title="Mở video gốc tại 05:10">▶ Xem YouTube (05:10 – 05:33) ↗</a>
+              </div>
+              <h2 class="sec-title">Xác nhận GPU thật bằng nvidia-smi &amp; bảng Resources</h2>
+              <p class="sec-subtitle">Phân biệt System RAM và GPU RAM để biết khi nào card đồ họa thực sự chịu tải</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Mở bảng <strong>Resources</strong> ở cạnh phải giao diện Colab để giám sát trực tiếp 3 chỉ số: <strong>System RAM</strong>, <strong>GPU RAM (VRAM)</strong> và <strong>Disk</strong>.</li>
+<li><strong>GPU RAM sẽ ở mức 0.0 GB</strong> khi mới kết nối — điều này bình thường, nó chỉ tăng khi code thực sự nạp dữ liệu/mô hình vào card đồ họa.</li>
+<li>Chạy lệnh <code>!nvidia-smi</code> để xác nhận tên GPU chính xác (ví dụ Tesla T4, L4, A100) trước khi bắt đầu tải mô hình dung lượng lớn.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 05:10 – 05:33)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=323s" target="_blank" rel="noopener" title="Mở YouTube tại 05:23">[05:23]</a><span class="sub-txt">...System RAM, tức là bộ nhớ máy tính thông thường, và GPU RAM, tức là bộ nhớ của chính card đồ họa. GPU RAM sẽ đứng ở mức 0 cho tới khi tác vụ GPU thực sự bắt đầu chạy. Vì vậy tôi đã thử nghiệm bằng cách yêu cầu Antigravity dựng một phòng thí nghiệm thị trường dự đoán (prediction market lab) ngay bên trong scratchpad. Về cơ bản, chúng ta lấy dữ liệu các thị trường sôi động nhất từ Polymarket, vẽ biểu đồ lịch sử giá, rồi chạy hàng chục triệu mô phỏng Monte Carlo...</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-07" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">05:10 – 05:33</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-07')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-07" src="frames/scene_07.webp" alt="Xác nhận GPU thật bằng nvidia-smi &amp; bảng Resources - 05:10 – 05:33" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-07" data-global-idx="6" data-title="Xác nhận GPU thật bằng nvidia-smi &amp; bảng Resources" data-tag="05:10 – 05:33" data-caption="Output !nvidia-smi xác nhận Tesla T4 (CUDA 13.0) đã gắn kèm bảng Resources hiển thị System RAM 1.2/12.7 GB và GPU RAM 0.0/15.0 GB trước khi chạy tác vụ nặng." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=310s" data-ts="05:10 – 05:33" onclick="openLightbox(6)" />
+              </div>
+              <p class="img-caption" id="cap-sec-07">Output !nvidia-smi xác nhận Tesla T4 (CUDA 13.0) đã gắn kèm bảng Resources hiển thị System RAM 1.2/12.7 GB và GPU RAM 0.0/15.0 GB trước khi chạy tác vụ nặng.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-08" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">08</span>
+                <span class="badge badge-blue">DEMO 1</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 37s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=333s" target="_blank" rel="noopener" title="Mở video gốc tại 05:33">▶ Xem YouTube (05:33 – 06:10) ↗</a>
+              </div>
+              <h2 class="sec-title">Demo 1: Prediction Market Lab &amp; 10 triệu mô phỏng Monte Carlo</h2>
+              <p class="sec-subtitle">Lấy dữ liệu trực tiếp từ Polymarket và tăng tốc 86,9 lần trên Tesla T4</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Từ một câu prompt duy nhất (không phải tự viết Python), agent kéo top thị trường hoạt động mạnh nhất trên <strong>Polymarket CLOB API</strong> và vẽ lịch sử giá.</li>
+<li>Chạy <strong>10 triệu đường mô phỏng giá Monte Carlo</strong> bằng PyTorch trên GPU Tesla T4, nhanh gấp <strong>86,9 lần</strong> so với CPU (~1,97 giây trên T4).</li>
+<li>Mô hình ứng dụng rộng hơn: mô phỏng xác suất, dự báo chuỗi thời gian, phân tích dữ liệu lớn và thử nghiệm machine learning (tương tự chạy mô phỏng Monte Carlo tính cỡ mẫu / lực thống kê trong nghiên cứu).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 05:33 – 06:10)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=351s" target="_blank" rel="noopener" title="Mở YouTube tại 05:51">[05:51]</a><span class="sub-txt">...cho các đường đi giá trong tương lai. Bạn có thể quan sát System RAM và GPU tăng lên để chắc chắn nó đang thực sự hoạt động trong lúc agent làm việc. Kiểu quy trình này cực kỳ hữu ích cho mô phỏng, dự báo, phân tích dữ liệu và học máy ngay từ một prompt mà không cần đụng tay vào Python. Và khi làm xong bất kỳ phiên nào, hãy luôn kiểm tra Runtime → Manage sessions, hoặc bấm Disconnect and delete runtime để không vô tình để GPU...</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-08" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">05:33 – 06:10</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-08')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-08" src="frames/scene_08.webp" alt="Demo 1: Prediction Market Lab &amp; 10 triệu mô phỏng Monte Carlo - 05:33 – 06:10" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-08" data-global-idx="7" data-title="Demo 1: Prediction Market Lab &amp; 10 triệu mô phỏng Monte Carlo" data-tag="05:33 – 06:10" data-caption="Biểu đồ phân bố xác suất từ 10.000.000 kịch bản Monte Carlo (PyTorch trên Tesla T4) hoàn thành trong 1,97 giây — nhanh gấp 86,9 lần so với CPU." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=333s" data-ts="05:33 – 06:10" onclick="openLightbox(7)" />
+              </div>
+              <p class="img-caption" id="cap-sec-08">Biểu đồ phân bố xác suất từ 10.000.000 kịch bản Monte Carlo (PyTorch trên Tesla T4) hoàn thành trong 1,97 giây — nhanh gấp 86,9 lần so với CPU.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-09" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">09</span>
+                <span class="badge badge-red">QUẢN LÝ CHI PHÍ</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 17s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=370s" target="_blank" rel="noopener" title="Mở video gốc tại 06:10">▶ Xem YouTube (06:10 – 06:27) ↗</a>
+              </div>
+              <h2 class="sec-title">Bắt buộc ngắt GPU sau khi xong việc để khỏi đốt Compute Units</h2>
+              <p class="sec-subtitle">Kiểm tra Runtime → Manage sessions và Disconnect and delete runtime</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Thói quen sống còn:</strong> đóng tab trình duyệt không đồng nghĩa với dừng tính phí GPU — Colab vẫn tiếp tục giữ phiên và trừ Compute Units nếu chưa hết thời gian chờ rảnh (idle timeout).</li>
+<li>Luôn vào <code>Runtime → Manage sessions</code> để kiểm tra không còn phiên GPU nào chạy ngầm, hoặc bấm trực tiếp <code>Runtime → Disconnect and delete runtime</code> khi hoàn tất.</li>
+<li>Lưu ý: xóa runtime sẽ <strong>xóa sạch mọi file tạm trên máy ảo Colab</strong> — hãy tải kết quả (ảnh, CSV, model output, file <code>.blend</code>) về máy Mac trước khi ngắt.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 06:10 – 06:27)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=381s" target="_blank" rel="noopener" title="Mở YouTube tại 06:21">[06:21]</a><span class="sub-txt">...chạy ngầm đốt tiền — cơn ác mộng lớn nhất của mọi người. Mỗi demo tiếp theo sẽ càng thú vị và hữu ích hơn. Vậy demo số 2 sẽ nói về việc tự chạy một mô hình AI riêng tư không kiểm duyệt của riêng bạn mà không cần RunPod hay thuê dịch vụ bên thứ ba nào. Tôi biết chúng ta kết nối tới Colab MCP thông qua Antigravity...</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-09" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">06:10 – 06:27</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-09')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-09" src="frames/scene_09.webp" alt="Bắt buộc ngắt GPU sau khi xong việc để khỏi đốt Compute Units - 06:10 – 06:27" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-09" data-global-idx="8" data-title="Bắt buộc ngắt GPU sau khi xong việc để khỏi đốt Compute Units" data-tag="06:10 – 06:27" data-caption="Hộp thoại Active sessions trên Colab giúp phát hiện nhanh các phiên GPU còn treo (ví dụ scratchpad đang chiếm 3.25 GB RAM / 8.97 GB GPU RAM)." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=370s" data-ts="06:10 – 06:27" onclick="openLightbox(8)" />
+              </div>
+              <p class="img-caption" id="cap-sec-09">Hộp thoại Active sessions trên Colab giúp phát hiện nhanh các phiên GPU còn treo (ví dụ scratchpad đang chiếm 3.25 GB RAM / 8.97 GB GPU RAM).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-10" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">10</span>
+                <span class="badge badge-emerald">DEMO 2 · CÀI ĐẶT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 15s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=387s" target="_blank" rel="noopener" title="Mở video gốc tại 06:27">▶ Xem YouTube (06:27 – 07:42) ↗</a>
+              </div>
+              <h2 class="sec-title">Demo 2: Dựng Ollama &amp; Qwen3-14B trên L4 qua đường hầm SSH</h2>
+              <p class="sec-subtitle">Không cài gì nặng lên Mac — hai nút Start/Stop ngay trong Finder</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Phân biệt rõ vai trò:</strong> Antigravity <em>không phải</em> là mô hình riêng tư vì prompt vẫn qua máy chủ Google — nó chỉ đóng vai trò người cài đặt hộ (installer).</li>
+<li>Chuyển runtime sang <strong>NVIDIA L4 (24 GB VRAM)</strong> và ra lệnh một lần: cài <strong>Ollama</strong> lên máy ảo Colab, tải mô hình <code>Qwen3-14B</code> (bản abliterated ~9 GB) và mở <strong>đường hầm SSH mã hóa (encrypted SSH tunnel)</strong> về máy Mac.</li>
+<li>Trên máy Mac không tốn dung lượng ổ cứng cho model: agent dựng sẵn web chat ở <code>localhost:8090</code> cùng 2 file <code>Start Private AI.command</code> và <code>Stop Private AI.command</code> trong Finder để bấm đúp bật/tắt.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 06:27 – 07:42)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=403s" target="_blank" rel="noopener" title="Mở YouTube tại 06:43">[06:43]</a><span class="sub-txt">...nhưng Antigravity không phải là AI không kiểm duyệt. Nếu tin nhắn đi qua Antigravity thì rõ ràng không riêng tư hay không kiểm duyệt vì vẫn đi qua máy chủ Google. Antigravity chỉ là trình cài đặt giúp ta dựng kết nối AI riêng tư thôi. Thế nên tôi chuyển scratchpad sang NVIDIA L4 với 24 GB bộ nhớ và giao cho Antigravity một prompt duy nhất: cài Ollama trên máy Colab, kéo mô hình Qwen3 14B không kiểm duyệt về, rồi mở một đường hầm SSH...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=432s" target="_blank" rel="noopener" title="Mở YouTube tại 07:12">[07:12]</a><span class="sub-txt">...mã hóa nối ngược về máy Mac của tôi. Đây là kết quả: chẳng có gì nặng được cài lên máy Mac cả. Ollama và mô hình 9 GB đều nằm hoàn toàn trên máy L4 của Google. Sau đó agent tự dựng một giao diện chat gọn gàng tại localhost:8090 rồi đấu nối qua đường hầm SSH mã hóa. Nó còn tạo luôn 2 lệnh trong Finder: Start Private AI và Stop Private AI — bạn chỉ cần bấm đúp là bật/tắt server. Và ta cũng có thể chứng minh Antigravity không còn nằm trong luồng nữa — nhìn lên thanh menu nhé.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-10" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">06:27 – 07:42</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-10')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-10" src="frames/scene_10.webp" alt="Demo 2: Dựng Ollama &amp; Qwen3-14B trên L4 qua đường hầm SSH - 06:27 – 07:42" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-10" data-global-idx="9" data-title="Demo 2: Dựng Ollama &amp; Qwen3-14B trên L4 qua đường hầm SSH" data-tag="06:27 – 07:42" data-caption="Hai file lệnh Start Private AI.command và Stop Private AI.command nằm gọn trong Finder, kết nối tới Ollama trên Colab L4 (8.9/22.5 GB VRAM) qua SSH tunnel." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=387s" data-ts="06:27 – 07:42" onclick="openLightbox(9)" />
+              </div>
+              <p class="img-caption" id="cap-sec-10">Hai file lệnh Start Private AI.command và Stop Private AI.command nằm gọn trong Finder, kết nối tới Ollama trên Colab L4 (8.9/22.5 GB VRAM) qua SSH tunnel.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-11" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">11</span>
+                <span class="badge badge-emerald">DEMO 2 · QUYỀN RIÊNG TƯ</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 45s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=462s" target="_blank" rel="noopener" title="Mở video gốc tại 07:42">▶ Xem YouTube (07:42 – 08:27) ↗</a>
+              </div>
+              <h2 class="sec-title">Thoát hẳn Antigravity &amp; giới hạn thực sự của &#x27;Private AI&#x27; trên Colab</h2>
+              <p class="sec-subtitle">Trò chuyện trực tiếp với Qwen3-14B trên localhost:8090 — nhưng dữ liệu vẫn nằm trên VM Google</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Tác giả <strong>Quit hoàn toàn Antigravity</strong> rồi mở trình duyệt chat thẳng với Qwen3-14B trên <code>localhost:8090</code> để chứng minh luồng dữ liệu đi thẳng qua SSH tunnel tới Colab L4.</li>
+<li><strong>Hiểu đúng chữ 'riêng tư' (private):</strong> nghĩa là không có ứng dụng chatbot thương mại nào đọc, lọc hay ghi log hội thoại của bạn, và máy ảo Colab sẽ <strong>xóa sạch toàn bộ dữ liệu ngay khi ngắt kết nối</strong>.</li>
+<li><strong>Giới hạn quan trọng:</strong> mô hình vẫn đang chạy trên phần cứng thuê của Google — nếu bắt buộc dữ liệu <em>tuyệt đối không rời khỏi nhà/bệnh viện</em>, bạn phải chạy Ollama cục bộ trên máy có GPU/RAM đủ mạnh.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 07:42 – 08:27)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=462s" target="_blank" rel="noopener" title="Mở YouTube tại 07:42">[07:42]</a><span class="sub-txt">Tôi sẽ thoát hoàn toàn Antigravity — xong, nó biến mất rồi. Bên trái là GPU Colab L4 của tôi đang chạy trực tiếp, bên phải là trình duyệt nói chuyện thẳng với mô hình. Tôi hỏi thẳng nó: cậu đang chạy qua Ollama và SSH à? So sánh cậu với các mô hình frontier thế nào? Và làm sao gắn khả năng duyệt web cho cậu khi hiện mới chỉ là giao diện chatbot đơn giản trên GPU? Một lưu ý trung thực ở đây: 'riêng tư' trong trường hợp này nghĩa là không có công ty chatbot nào đọc, lưu log hay lọc prompt của tôi. Và máy ảo...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=490s" target="_blank" rel="noopener" title="Mở YouTube tại 08:10">[08:10]</a><span class="sub-txt">...sẽ xóa sạch mọi thứ ngay khi ngắt kết nối. Dĩ nhiên, nó vẫn đang chạy trên một máy chủ thuê từ Google. Vậy nên nếu bạn cần dữ liệu tuyệt đối không bao giờ rời khỏi ngôi nhà mình, cứ chạy Ollama cục bộ trên máy có đủ GPU. Còn với những ai đang xài MacBook 8 GB thì cách này cực kỳ tuyệt vời. Được rồi, sang demo tiếp theo — tôi nghĩ đây là phần sẽ làm rất nhiều người phấn khích: chạy ComfyUI trên GPU Colab. Nếu bạn chưa từng dùng ComfyUI, đó là...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Lưu ý bảo mật dữ liệu nhạy cảm / y khoa (PII):</strong> dù không qua ứng dụng chatbot thương mại, lưu lượng vẫn đi qua hạ tầng Google Colab (và nếu dùng tunnel công khai như <code>cloudflared</code> thì cần cẩn trọng quyền truy cập URL). Tuyệt đối không đưa hồ sơ bệnh nhân chưa ẩn danh, mật khẩu hoặc khóa API sản xuất lên Colab VM.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-11" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">07:42 – 08:27</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-11')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-11" src="frames/scene_11.webp" alt="Thoát hẳn Antigravity &amp; giới hạn thực sự của &#x27;Private AI&#x27; trên Colab - 07:42 – 08:27" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-11" data-global-idx="10" data-title="Thoát hẳn Antigravity &amp; giới hạn thực sự của &#x27;Private AI&#x27; trên Colab" data-tag="07:42 – 08:27" data-caption="Antigravity đã được thoát hoàn toàn; bên trái là Colab L4 đang chạy trực tiếp và bên phải là trình duyệt chat thẳng với Qwen3-14B qua localhost:8090." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=462s" data-ts="07:42 – 08:27" onclick="openLightbox(10)" />
+              </div>
+              <p class="img-caption" id="cap-sec-11">Antigravity đã được thoát hoàn toàn; bên trái là Colab L4 đang chạy trực tiếp và bên phải là trình duyệt chat thẳng với Qwen3-14B qua localhost:8090.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-12" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">12</span>
+                <span class="badge badge-indigo">DEMO 3 · CHI PHÍ</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 59s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=507s" target="_blank" rel="noopener" title="Mở video gốc tại 08:27">▶ Xem YouTube (08:27 – 09:26) ↗</a>
+              </div>
+              <h2 class="sec-title">Demo 3: ComfyUI + FLUX.1 Schnell — Studio AI mã nguồn mở</h2>
+              <p class="sec-subtitle">Cảnh giác với template có biểu tượng vương miện vàng &#x27;API&#x27; tính phí</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>ComfyUI</strong> là chuẩn công nghiệp dạng node để chạy mô hình ảnh/video AI, hoàn toàn miễn phí và mã nguồn mở.</li>
+<li>Kết hợp với các mô hình mở trên Hugging Face như <strong>FLUX.1 Schnell</strong>: $0 tiền phần mềm + $0 tiền từng ảnh — bạn chỉ trả bằng Compute Units đã nằm sẵn trong gói Google AI.</li>
+<li><strong>Bẫy chi phí cần tránh:</strong> trong menu Templates của ComfyUI, bất kỳ mẫu nào gắn <strong>nhãn vương miện vàng API</strong> đều gọi dịch vụ trả phí riêng của ComfyUI — hãy bỏ qua và chỉ tải model mã nguồn mở trực tiếp về GPU Colab.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 08:27 – 09:26)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=520s" target="_blank" rel="noopener" title="Mở YouTube tại 08:40">[08:40]</a><span class="sub-txt">...công cụ dạng node chuẩn ngành để chạy các mô hình ảnh và video AI. Bình thường mọi người phải mua card đồ họa $2.000, thuê server RunPod, hoặc trả gói tháng cho các nền tảng như Higgsfield. Bản thân ComfyUI miễn phí và mã nguồn mở 100%, và các mô hình trên Hugging Face như FLUX.1 Schnell mà ta dùng ở đây cũng miễn phí mã nguồn mở 100%. Nghĩa là bạn tốn $0 cho phần mềm và $0 cho mỗi bức ảnh — bạn chỉ thuần túy...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=549s" target="_blank" rel="noopener" title="Mở YouTube tại 09:09">[09:09]</a><span class="sub-txt">...trả bằng thời gian GPU, mà thứ đó đã có sẵn trong gói Google của bạn rồi. Một lưu ý nhanh: khi vào trong ComfyUI, không phải thứ gì trên nền tảng cũng miễn phí. Trong menu Templates của ComfyUI, bất cứ thứ gì có biểu tượng vương miện vàng nhỏ ghi API đều là dịch vụ trả phí của ComfyUI — hãy tránh xa những cái đó.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-12" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">08:27 – 09:26</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-12')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-12" src="frames/scene_12.webp" alt="Demo 3: ComfyUI + FLUX.1 Schnell — Studio AI mã nguồn mở - 08:27 – 09:26" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-12" data-global-idx="11" data-title="Demo 3: ComfyUI + FLUX.1 Schnell — Studio AI mã nguồn mở" data-tag="08:27 – 09:26" data-caption="So sánh chi phí kiểu cũ (card $2.000 / RunPod / Higgsfield) với công thức Google AI Plan: ComfyUI ($0) + FLUX.1 ($0) + GPU Colab (~2,5 cent/10 phút)." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=507s" data-ts="08:27 – 09:26" onclick="openLightbox(11)" />
+              </div>
+              <p class="img-caption" id="cap-sec-12">So sánh chi phí kiểu cũ (card $2.000 / RunPod / Higgsfield) với công thức Google AI Plan: ComfyUI ($0) + FLUX.1 ($0) + GPU Colab (~2,5 cent/10 phút).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-13" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">13</span>
+                <span class="badge badge-indigo">DEMO 3 · THỰC CHIẾN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 23s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=566s" target="_blank" rel="noopener" title="Mở video gốc tại 09:26">▶ Xem YouTube (09:26 – 10:49) ↗</a>
+              </div>
+              <h2 class="sec-title">Chạy ComfyUI tại localhost:8188 &amp; tạo ảnh tham chiếu Hindenburg</h2>
+              <p class="sec-subtitle">Tải model 16 GB trong 51 giây trên mạng cáp quang Google, render ảnh chỉ 10–13 giây</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Dùng lại đúng mô hình <strong>SSH tunnel</strong> trên runtime <strong>Colab T4 High-RAM</strong>: toàn bộ ComfyUI và file trọng số <strong>FLUX.1 Schnell (16 GB)</strong> được tải về máy ảo Google trong chỉ <strong>51 giây</strong>.</li>
+<li>Giao diện ComfyUI đầy đủ mở ngay trên trình duyệt tại <code>localhost:8188</code>; mỗi ảnh tham chiếu Hindenburg 1344×768 (4 steps) render mất <strong>~10–13 giây</strong> (tương đương ~<strong>2,5 cent / 10 phút</strong> GPU).</li>
+<li>Có thể gắn thêm upscaler hoặc mô hình video mã nguồn mở như <strong>Wan</strong> hoặc <strong>LTX Video</strong>; làm xong bấm đúp Stop và ngắt runtime ngay trên Colab để dừng tính phí.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 09:26 – 10:49)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=566s" target="_blank" rel="noopener" title="Mở YouTube tại 09:26">[09:26]</a><span class="sub-txt">Cứ trung thành với các mô hình mã nguồn mở tải về GPU của mình thì sẽ luôn miễn phí 100%. Chúng ta áp dụng lại y hệt mẫu đường hầm SSH cho demo này: Antigravity cài ComfyUI trên runtime Colab T4 High-RAM chứ không phải trên máy Mac của tôi. Nếu bạn tìm trong Finder hay trên máy, bạn sẽ không thấy app ComfyUI nào cả vì nó nằm trên máy của Google. Chúng tôi tải mô hình Flux 16 GB trong khoảng 51 giây...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=595s" target="_blank" rel="noopener" title="Mở YouTube tại 09:55">[09:55]</a><span class="sub-txt">...nhờ đường truyền cáp quang của Google, rồi mở nguyên giao diện ComfyUI trên trình duyệt ở địa chỉ localhost:8188. Sau đó tôi nạp workflow, dán prompt tạo ảnh tham chiếu Hindenburg phong cách năm 1937 u tối, bấm Run. Mất khoảng 10 đến 13 giây là xong — bùm, bức ảnh Hindenburg hiện ra ngay. Chi phí khoảng 2,5 cent cho mỗi 10 phút.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=619s" target="_blank" rel="noopener" title="Mở YouTube tại 10:19">[10:19]</a><span class="sub-txt">Và vì đây là ComfyUI, bạn có thể thả bất kỳ mô hình mã nguồn mở nào trên Hugging Face vào: tạo ảnh, phóng lớn ảnh (upscalers), thậm chí mô hình video mở như Wan hoặc LTX Video. Về cơ bản bạn đã tự dựng được một nền tảng tạo ảnh và video AI mã nguồn mở của riêng mình. Xong việc tôi chỉ cần bấm đúp Stop ComfyUI — bạn sẽ thấy tunnel đứt và ComfyUI chuyển sang trạng thái 'reconnecting'.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=642s" target="_blank" rel="noopener" title="Mở YouTube tại 10:42">[10:42]</a><span class="sub-txt">Sau đó tôi bấm Disconnect and delete runtime trong Colab để dừng tính phí ngay lập tức và không bị trừ tiền vì thời gian rảnh trong ComfyUI. Giờ đến màn kết hoành tráng nhất trên Colab — và cũng là quy trình mà tôi sẽ thực sự dùng thường xuyên nhất cho kênh này.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-13" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">09:26 – 10:49</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-13')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-13" src="frames/scene_13.webp" alt="Chạy ComfyUI tại localhost:8188 &amp; tạo ảnh tham chiếu Hindenburg - 09:26 – 10:49" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-13" data-global-idx="12" data-title="Chạy ComfyUI tại localhost:8188 &amp; tạo ảnh tham chiếu Hindenburg" data-tag="09:26 – 10:49" data-caption="Quy trình node ComfyUI (CLIP Text Encode → KSampler 4 steps → VAE Decode → Save Image) tạo ảnh khinh khí cầu Hindenburg 1344×768 ngay trên localhost:8188." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=566s" data-ts="09:26 – 10:49" onclick="openLightbox(12)" />
+              </div>
+              <p class="img-caption" id="cap-sec-13">Quy trình node ComfyUI (CLIP Text Encode → KSampler 4 steps → VAE Decode → Save Image) tạo ảnh khinh khí cầu Hindenburg 1344×768 ngay trên localhost:8188.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-14" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">14</span>
+                <span class="badge badge-amber">DEMO 4 · BLENDER</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 24s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=649s" target="_blank" rel="noopener" title="Mở video gốc tại 10:49">▶ Xem YouTube (10:49 – 12:13) ↗</a>
+              </div>
+              <h2 class="sec-title">Demo 4: Blender MCP + quy tắc &#x27;Bảo vệ Mac 8 GB bằng mọi giá&#x27;</h2>
+              <p class="sec-subtitle">Chạy Blender headless với Cycles OptiX và xem ảnh checkpoint từng bước ngay trong Colab</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Giải quyết điểm nghẽn cổ chai của chiếc Mac 8 GB khi kết hợp với <strong>Blender MCP</strong>: không thể render mây bão thể tích (volumetric storm clouds) hay <strong>Cycles path tracing</strong> nặng tại máy cục bộ.</li>
+<li>Quy tắc vàng: viết mọi cảnh 3D dưới dạng <strong>script Python tái lập được</strong> rồi chạy render <strong>Cycles bằng NVIDIA OptiX</strong> trên Colab GPU (dùng đúng bức ảnh tham chiếu Hindenburg vừa tạo từ ComfyUI ở Demo 3).</li>
+<li><strong>Cách không bị 'mù' khi render headless:</strong> yêu cầu agent xuất <strong>ảnh checkpoint</strong> ngay trong Colab notebook sau mỗi giai đoạn (Stage 1 clay blockout mất 3 giây, Stage 2 PBR shader &amp; cửa sổ sáng mất 3,5 giây).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 10:49 – 12:13)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=661s" target="_blank" rel="noopener" title="Mở YouTube tại 11:01">[11:01]</a><span class="sub-txt">Tôi vốn có sẵn một dự án Antigravity chứa bộ kỹ năng Blender riêng, công thức shader, phong cách hình ảnh và thông số thương hiệu. Nút thắt cổ chai trước giờ luôn là chiếc Mac 8 GB tội nghiệp phải ráng gồng hết sức khi chạy Blender MCP.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=678s" target="_blank" rel="noopener" title="Mở YouTube tại 11:18">[11:18]</a><span class="sub-txt">Đặc biệt khi đụng đến mấy thứ nâng cao như mây bão thể tích (volumetric storm clouds) và dò tia Cycles, ừm... không ổn, chúng ta cần GPU mạnh hơn nhiều. Thế nên tôi thả đúng một quy tắc vào dự án Blender trên Antigravity: 'Bảo vệ máy Mac 8 GB của tôi bằng mọi giá. Xây dựng các cảnh Blender nặng thành script Python tái lập được rồi chạy render Cycles trên Colab GPU bằng OptiX.'</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=704s" target="_blank" rel="noopener" title="Mở YouTube tại 11:44">[11:44]</a><span class="sub-txt">Tôi tải đúng bức ảnh tham chiếu Hindenburg u tối vừa tạo miễn phí bằng ComfyUI lúc nãy lên rồi bấm chạy. Một nỗi lo tôi từng có là: nếu Blender render không giao diện (headless) trên máy chủ Google thì chẳng lẽ tôi bị mù hoàn toàn không thấy gì? Không hẳn đâu.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=724s" target="_blank" rel="noopener" title="Mở YouTube tại 12:04">[12:04]</a><span class="sub-txt">Bạn có thể bảo agent hiển thị các ảnh checkpoint xuyên suốt quá trình dựng ngay bên trong Colab notebook. Nhờ vậy bạn không bị mất dấu khi agent đang xây cảnh trên đám mây. Stage 1 là dựng khối thô đất sét (clay geometry blockout): 36 khung sườn, tháp neo, cặp xe mặt đất — render mất khoảng 3 giây. Stage 2 phủ PBR shaders và cửa sổ khoang khách phát sáng ấm áp — mất 3,5 giây.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-14" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">10:49 – 12:13</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-14')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-14" src="frames/scene_14.webp" alt="Demo 4: Blender MCP + quy tắc &#x27;Bảo vệ Mac 8 GB bằng mọi giá&#x27; - 10:49 – 12:13" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-14" data-global-idx="13" data-title="Demo 4: Blender MCP + quy tắc &#x27;Bảo vệ Mac 8 GB bằng mọi giá&#x27;" data-tag="10:49 – 12:13" data-caption="Ảnh checkpoint giai đoạn 1 (blockout đất sét 36 sườn cấu trúc, 4 vỏ động cơ và tháp neo) được hiển thị trực tiếp bên trong notebook Colab dù Blender chạy headless." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=649s" data-ts="10:49 – 12:13" onclick="openLightbox(13)" />
+              </div>
+              <p class="img-caption" id="cap-sec-14">Ảnh checkpoint giai đoạn 1 (blockout đất sét 36 sườn cấu trúc, 4 vỏ động cơ và tháp neo) được hiển thị trực tiếp bên trong notebook Colab dù Blender chạy headless.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-15" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">15</span>
+                <span class="badge badge-amber">CHI PHÍ RENDER</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 17s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=733s" target="_blank" rel="noopener" title="Mở video gốc tại 12:13">▶ Xem YouTube (12:13 – 13:30) ↗</a>
+              </div>
+              <h2 class="sec-title">Bóc tách thời gian &amp; chi phí 4 giai đoạn render 1080p</h2>
+              <p class="sec-subtitle">1 phút 43 giây render hero 144 samples chỉ tốn 0,6 cent — toàn phiên 5 vòng lặp hết ~16 cent</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Stage 3 (mây bão thể tích 3D):</strong> phần nặng nhất từng khiến laptop hú như động cơ phản lực — chạy mất <strong>~28 giây</strong> trên Colab GPU.</li>
+<li><strong>Stage 4 (hero render 1080p, 144 samples, Cycles OptiX + AgX color):</strong> hoàn thành trong <strong>1 phút 43 giây</strong> với chi phí chỉ <strong>0,6 cent</strong> (chưa tới 1 xu Mỹ).</li>
+<li>Toàn bộ phiên làm việc <strong>48 phút</strong> qua <strong>5 vòng chỉnh sửa ánh sáng &amp; mây</strong> tiêu tốn khoảng <strong>16 cent</strong> — và file <code>.blend</code> trả về có hình học/shader thật, <strong>không bị lỗi dị dạng kiểu AI tạo sinh</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 12:13 – 13:30)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=751s" target="_blank" rel="noopener" title="Mở YouTube tại 12:31">[12:31]</a><span class="sub-txt">Tiếp theo Stage 3, điêu khắc mây bão thể tích 3D — đúng thứ bình thường sẽ làm laptop của tôi kêu như động cơ phản lực — phần đó tốn khoảng 28 giây, chắc chắn là nặng nhất. Và cuối cùng Stage 4: render hero đầy đủ 1080p, 144 samples Cycles OptiX với không gian màu AgX.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=774s" target="_blank" rel="noopener" title="Mở YouTube tại 12:54">[12:54]</a><span class="sub-txt">Mất 1 phút 43 giây. Chi phí: 0,6 cent — chưa tới một xu Mỹ! Cả phiên dựng kéo dài khoảng 48 phút và tổng chi phí chỉ tầm 16 cent vì AI lặp qua 5 vòng tinh chỉnh thị giác để cân lại ánh sáng và mây cho thật đẹp. Bản thân thời gian render GPU thực tế cực nhanh và rẻ. Khi mở file .blend ra kiểm tra, tôi rất ấn tượng: hình học 3D thật, shader thật, không có bất kỳ lỗi giả (AI artifacts) nào cả.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=802s" target="_blank" rel="noopener" title="Mở YouTube tại 13:22">[13:22]</a><span class="sub-txt">Tất cả những lỗi kiểu bạn sẽ gặp khi cố tạo cảnh này bằng AI tạo sinh đều không hề tồn tại. Đó là lý do dùng Blender thú vị đến vậy. Và nhân lúc GPU vẫn đang mở, tôi muốn tạo thêm một đoạn chuyển động xoay camera 4 giây (96 frames) với cánh quạt quay, đèn chiếu quét qua lại, mây trôi rồi xuất thành MP4.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-15" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">12:13 – 13:30</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-15')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-15" src="frames/scene_15.webp" alt="Bóc tách thời gian &amp; chi phí 4 giai đoạn render 1080p - 12:13 – 13:30" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-15" data-global-idx="14" data-title="Bóc tách thời gian &amp; chi phí 4 giai đoạn render 1080p" data-tag="12:13 – 13:30" data-caption="Khung hình cuối 1080p 144 samples Cycles OptiX + hệ màu AgX: mây bão thể tích, phản chiếu đèn tìm kiếm trên mặt nước và hình học 3D chuẩn xác." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=733s" data-ts="12:13 – 13:30" onclick="openLightbox(14)" />
+              </div>
+              <p class="img-caption" id="cap-sec-15">Khung hình cuối 1080p 144 samples Cycles OptiX + hệ màu AgX: mây bão thể tích, phản chiếu đèn tìm kiếm trên mặt nước và hình học 3D chuẩn xác.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-16" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">16</span>
+                <span class="badge badge-blue">HOẠT HÌNH 3D</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 40s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=810s" target="_blank" rel="noopener" title="Mở video gốc tại 13:30">▶ Xem YouTube (13:30 – 14:10) ↗</a>
+              </div>
+              <h2 class="sec-title">Render hoạt hình 3D xoay camera 96 frames chỉ với 5,5 cent</h2>
+              <p class="sec-subtitle">Tận dụng cùng phiên GPU đang mở để xuất thẳng MP4 volumetric Cycles</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Tận dụng phiên GPU đang mở sẵn sau khi duyệt file <code>.blend</code> để xuất video MP4 dài <strong>4 giây (96 khung hình)</strong> có mây bão thể tích, cánh quạt quay và đèn pha quét.</li>
+<li>Tổng chi phí render cả 96 khung hình Cycles volumetric chỉ <strong>5,5 cent</strong> — mức giá gần như không tưởng nếu so với thời gian chờ hoặc chi phí đầu tư máy trạm tại nhà.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 13:30 – 14:10)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=825s" target="_blank" rel="noopener" title="Mở YouTube tại 13:45">[13:45]</a><span class="sub-txt">Tổng chi phí render cho đoạn hoạt hình Cycles thể tích 96 khung hình đó là 5,5 cent. Thật sự điên rồ! Bạn thấy đó, ta đi từ backtest thị trường dự đoán đơn giản (vốn cũng đã tốn khá nhiều sức tính toán) cho tới các bản render Blender cực kỳ phức tạp mà nhiều laptop cá nhân thậm chí còn chẳng mở nổi.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-16" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">13:30 – 14:10</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-16')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-16" src="frames/scene_16.webp" alt="Render hoạt hình 3D xoay camera 96 frames chỉ với 5,5 cent - 13:30 – 14:10" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-16" data-global-idx="15" data-title="Render hoạt hình 3D xoay camera 96 frames chỉ với 5,5 cent" data-tag="13:30 – 14:10" data-caption="Một khung hình trong chuỗi hoạt hình 96 frames (4 giây ở 24 fps) với chuyển động camera xoay quanh khinh khí cầu, đèn chiếu mặt đất và mây trôi." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=810s" data-ts="13:30 – 14:10" onclick="openLightbox(15)" />
+              </div>
+              <p class="img-caption" id="cap-sec-16">Một khung hình trong chuỗi hoạt hình 96 frames (4 giây ở 24 fps) với chuyển động camera xoay quanh khinh khí cầu, đèn chiếu mặt đất và mây trôi.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-17" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">17</span>
+                <span class="badge badge-red">SO SÁNH</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 59s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=850s" target="_blank" rel="noopener" title="Mở video gốc tại 14:10">▶ Xem YouTube (14:10 – 15:09) ↗</a>
+              </div>
+              <h2 class="sec-title">Google Colab có thay thế được RunPod không?</h2>
+              <p class="sec-subtitle">Thắng áp đảo với tác vụ nặng theo đợt — nhưng hạn chế khi cần server 24/7 &amp; GPU giờ cao điểm</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Khi nào Colab thắng tuyệt đối:</strong> các tác vụ nặng không liên tục (burst heavy jobs) như backtesting, mô phỏng định lượng, chạy Ollama/ComfyUI theo phiên, render Blender, hoặc mở rộng thêm các MCP khác (như Unity) vì <strong>bạn đã trả tiền sẵn trong gói Google AI</strong>.</li>
+<li><strong>Khi nào RunPod vẫn thắng:</strong> cần máy chủ bật <strong>24/7</strong>, cần <strong>ổ đĩa lưu trữ cố định (persistent disk)</strong> giữ nguyên môi trường/model giữa các lần bật, và đảm bảo có ngay GPU đầu bảng vào giờ cao điểm.</li>
+<li><strong>Thực tế trên Colab:</strong> đôi khi bạn chọn A100/L4 nhưng bị báo hết hàng và rơi xuống T4 — cách xử lý đơn giản là đợi khoảng 5 phút rồi thử kết nối lại (re-roll).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 14:10 – 15:09)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=854s" target="_blank" rel="noopener" title="Mở YouTube tại 14:14">[14:14]</a><span class="sub-txt">Vậy đây có phải là 'sát thủ RunPod' không? Ý tôi là nó cực kỳ ngon cho mọi công việc nặng mà bạn cần làm, kể cả khi không chạy liên tục — như backtesting, mô phỏng định lượng, dự báo, AI riêng tư, xây app AI, ComfyUI, AI tạo sinh, render Blender hay các MCP khác (tôi còn nghĩ tới làm game với Unity nữa). Nó cực kỳ hữu ích bởi nếu đã trả phí gói Google AI thì bạn vốn đã trả tiền...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=884s" target="_blank" rel="noopener" title="Mở YouTube tại 14:44">[14:44]</a><span class="sub-txt">...cho nguồn compute này rồi. Dĩ nhiên RunPod vẫn thắng nếu bạn cần một server bật 24/7. Nó linh hoạt hơn, có ổ đĩa lưu trữ cố định (persistent disk) và đảm bảo truy cập được GPU đỉnh nhất vào giờ cao điểm. Đôi khi trên Colab bạn chọn một GPU nhưng hệ thống báo tạm hết.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=902s" target="_blank" rel="noopener" title="Mở YouTube tại 15:02">[15:02]</a><span class="sub-txt">Tôi thấy cách dễ nhất là cứ thử lại (re-roll) 5 phút sau là thường sẽ có. Dù vậy đó vẫn là điểm cần cân nhắc nếu bạn nhất thiết phải có A100 ngay lập tức. Còn một đặc quyền nữa tôi muốn nhắc nếu bạn vẫn đang xem đến đây — cảm ơn bạn — và tôi tặng thêm vài thứ miễn phí nữa từ Google AI.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng giới hạn thời gian chạy Colab (Colab FAQ):</strong> Google không công bố con số cố định vì hạn mức thay đổi theo tải hệ thống; thực tế máy ảo (VM) tiêu chuẩn thường giới hạn tối đa khoảng <strong>12 giờ</strong>, sẽ tự ngắt khi rảnh (<em>idle timeout</em>). Gói cao cấp (Pro+/Ultra) hỗ trợ <strong>background execution tối đa tới 24 giờ</strong> nếu còn Compute Units — không phù hợp cho dịch vụ production 24/7.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-17" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">14:10 – 15:09</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-17')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-17" src="frames/scene_17.webp" alt="Google Colab có thay thế được RunPod không? - 14:10 – 15:09" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-17" data-global-idx="16" data-title="Google Colab có thay thế được RunPod không?" data-tag="14:10 – 15:09" data-caption="Thông báo thực tế trên Colab khi GPU mong muốn tạm hết tài nguyên: &#x27;The selected GPU type was not available. You are now connected to a T4.&#x27;" data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=850s" data-ts="14:10 – 15:09" onclick="openLightbox(16)" />
+              </div>
+              <p class="img-caption" id="cap-sec-17">Thông báo thực tế trên Colab khi GPU mong muốn tạm hết tài nguyên: &#x27;The selected GPU type was not available. You are now connected to a T4.&#x27;</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-18" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">18</span>
+                <span class="badge badge-emerald">ĐẶC QUYỀN THÊM</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 46s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=909s" target="_blank" rel="noopener" title="Mở video gốc tại 15:09">▶ Xem YouTube (15:09 – 15:55) ↗</a>
+              </div>
+              <h2 class="sec-title">Tín dụng Google Cloud Developer hàng tháng trong Google AI Studio</h2>
+              <p class="sec-subtitle">$10/tháng trên Pro, $40/tháng trên Ultra — cộng dồn với hạn sử dụng 12 tháng</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Ngoài Colab Compute Units, thuê bao Google AI cá nhân còn được tặng <strong>tín dụng Google Cloud Developer hàng tháng</strong>: <strong>$10/tháng</strong> với gói Google AI Pro và <strong>$40/tháng</strong> với gói Ultra.</li>
+<li>Mỗi khoản cấp có hạn dùng <strong>12 tháng</strong> và có thể cộng dồn (tác giả phát hiện đang có sẵn $120 trong Google AI Studio).</li>
+<li><strong>Cách nhận:</strong> mở <strong>Google AI Studio</strong> (<code>aistudio.google.com</code>) → vào mục Billing → bấm <strong>Claim</strong> để dùng cho Gemini API hoặc các dịch vụ Google Cloud (kể cả thử nghiệm mô hình mới như Neon).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 15:09 – 15:55)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=917s" target="_blank" rel="noopener" title="Mở YouTube tại 15:17">[15:17]</a><span class="sub-txt">Đó là tín dụng lập trình viên Google Cloud hàng tháng. Trên gói Google AI Pro, bạn nhận $10 mỗi tháng. Trên gói $100 (Ultra), bạn thực tế nhận tới $40 mỗi tháng. Và mỗi đợt cấp có thời hạn đầy đủ 12 tháng. Bạn có thể dùng số tín dụng này bằng cách vào Google AI Studio, mục Billing rồi bấm Claim. Nếu bạn xây ứng dụng bằng Gemini API hoặc Google Cloud thì đây lại là thêm một khoản giá trị bị bỏ quên trong tài khoản — tháng trước tôi mới phát hiện mình có sẵn $120 trong Google AI Studio, nó cộng dồn lên khá nhanh đấy.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=945s" target="_blank" rel="noopener" title="Mở YouTube tại 15:45">[15:45]</a><span class="sub-txt">Vì thế tôi rất khuyên bạn ghé xem Google AI Studio — hình như họ vừa thêm Neon và các mô hình khác vào đó nữa. Bạn có thể xem người khác đang xây app gì để lấy thêm ý tưởng. Tôi biết giá mua phần cứng hiện giờ thực sự rất chát. Nên trước khi bỏ hàng nghìn đô nâng cấp máy, hãy kiểm tra GPU bạn đang trả tiền sẵn trong gói Google trước nhé. Tôi có để link cài đặt Colab MCP trong phần mô tả video, cùng toàn bộ các quy tắc...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Điều kiện kích hoạt thực tế (Google AI Studio docs):</strong> chỉ áp dụng cho tài khoản cá nhân <code>@gmail.com</code> (không áp dụng cho Google AI Plus hay Google Workspace). Để kích hoạt thanh toán API, Google yêu cầu thiết lập tài khoản <strong>Prepay billing</strong> và nạp tối thiểu <strong>$5</strong> làm số dư trả trước — tín dụng khuyến mãi $10/$40/tháng sẽ luôn được trừ <em>trước</em> tiền mặt bạn nạp.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-18" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">15:09 – 15:55</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-18')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-18" src="frames/scene_18.webp" alt="Tín dụng Google Cloud Developer hàng tháng trong Google AI Studio - 15:09 – 15:55" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-18" data-global-idx="17" data-title="Tín dụng Google Cloud Developer hàng tháng trong Google AI Studio" data-tag="15:09 – 15:55" data-caption="Trang Google Developer Program Benefits hiển thị nhiều thẻ tín dụng &#x27;$40 monthly Gen AI &amp; Cloud credits&#x27; cộng dồn kèm nút liên kết Google Cloud Billing." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=909s" data-ts="15:09 – 15:55" onclick="openLightbox(17)" />
+              </div>
+              <p class="img-caption" id="cap-sec-18">Trang Google Developer Program Benefits hiển thị nhiều thẻ tín dụng &#x27;$40 monthly Gen AI &amp; Cloud credits&#x27; cộng dồn kèm nút liên kết Google Cloud Billing.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-19" data-priority="optional">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">19</span>
+                <span class="badge badge-slate">TỔNG KẾT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 41s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=955s" target="_blank" rel="noopener" title="Mở video gốc tại 15:55">▶ Xem YouTube (15:55 – 17:36) ↗</a>
+              </div>
+              <h2 class="sec-title">Bộ Free GPU Starter Kit &amp; lời khuyên trước khi nâng cấp phần cứng</h2>
+              <p class="sec-subtitle">Tổng hợp đường dẫn, quy tắc mẫu và prompt cho cả 4 demo trong phần mô tả video</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Tài liệu miễn phí dưới mô tả video tổng hợp đủ: (1) link thiết lập <code>colab-mcp</code>, (2) quy tắc <em>Protect 8 GB Mac</em>, (3) prompt Prediction Market Lab, (4) Private AI Ollama + SSH, (5) ComfyUI + FLUX.1 Schnell, và (6) Hindenburg Blender 4 giai đoạn.</li>
+<li>Trước khi chi hàng nghìn đô nâng cấp RAM/GPU cho máy cục bộ, hãy thử đẩy các tác vụ nặng theo đợt lên Colab GPU sẵn có trong gói Google AI.</li>
+<li>Phần cuối kênh giới thiệu các video sắp tới về pipeline 3D Blender MCP, hướng dẫn Antigravity và setup VS Code cho Claude Code.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 15:55 – 17:36)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=973s" target="_blank" rel="noopener" title="Mở YouTube tại 16:13">[16:13]</a><span class="sub-txt">...mà tôi đã dùng, như quy tắc bảo vệ Mac 8 GB trong Blender, cùng các prompt cho cả 4 demo (thị trường dự đoán, AI riêng tư, ComfyUI và Hindenburg) gom trong một tài liệu miễn phí đính kèm dưới phần mô tả. Nếu bạn xem xong và thấy hào hứng muốn dùng GPU này cho dự án của mình, hoặc thấy nó giúp tiết kiệm tiền, hãy bấm thích và bình luận xem bạn định thử làm gì đầu tiên với GPU này. Và nhớ đăng ký kênh nếu...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=1003s" target="_blank" rel="noopener" title="Mở YouTube tại 16:43">[16:43]</a><span class="sub-txt">...muốn xem thêm nội dung kiểu này. Tôi chắc chắn sẽ tiếp tục phát triển quy trình Blender 3D và rất hào hứng làm riêng một video chuyên sâu về nó — giờ đây gần như có thể tạo bất cứ thứ gì với AI qua Blender MCP, không hề nói quá đâu. Sắp tới cũng sẽ có video hướng dẫn Antigravity nữa. Tôi cũng vừa làm xong một video thiết lập Claude Code trong VS Code; nếu chưa cài đặt agent cho VS Code thì bạn xem thử nhé. Nhớ dạo quanh...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=1033s" target="_blank" rel="noopener" title="Mở YouTube tại 17:13">[17:13]</a><span class="sub-txt">...kênh để lấy thêm nhiều kiến thức miễn phí và để lại bình luận nếu bạn có bất kỳ câu hỏi nào — tôi cố gắng đọc hết và hỗ trợ mọi người. Cảm ơn rất nhiều vì đã xem, hãy đi dùng ngay GPU trên Google Colab đi nào, hẹn gặp lại ở video tiếp theo. Chào nhé.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-19" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">15:55 – 17:36</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-19')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-19" src="frames/scene_19.webp" alt="Bộ Free GPU Starter Kit &amp; lời khuyên trước khi nâng cấp phần cứng - 15:55 – 17:36" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-19" data-global-idx="18" data-title="Bộ Free GPU Starter Kit &amp; lời khuyên trước khi nâng cấp phần cứng" data-tag="15:55 – 17:36" data-caption="Slide Free GPU Starter Kit tổng hợp 6 tài nguyên miễn phí đính kèm dưới video: link Colab MCP, quy tắc Protect 8 GB Mac và prompt của 4 demo." data-yt="https://www.youtube.com/watch?v=zgUVAMLCWGk&amp;t=955s" data-ts="15:55 – 17:36" onclick="openLightbox(18)" />
+              </div>
+              <p class="img-caption" id="cap-sec-19">Slide Free GPU Starter Kit tổng hợp 6 tài nguyên miễn phí đính kèm dưới video: link Colab MCP, quy tắc Protect 8 GB Mac và prompt của 4 demo.</p>
+              
+            </div>
+          </div>
+</article>
+    
+    
+        <section class="references-card" id="references">
+          <h2>Tài liệu &amp; liên kết đối chiếu</h2>
+          <ol class="references-list">
+            <li>Video gốc: The Most Underrated Feature of Your Gemini Plan — <em>Travis Automates (YouTube)</em> <a href="https://www.youtube.com/watch?v=zgUVAMLCWGk" target="_blank" rel="noopener">Xem trên YouTube ↗</a></li>
+<li>Google Colab MCP Server (Official GitHub) — <em>Google Colab</em> <a href="https://github.com/googlecolab/colab-mcp" target="_blank" rel="noopener">Mở GitHub ↗</a></li>
+<li>Google Colab &amp; FAQ (hạn mức, idle timeout, chạy nền) — <em>Google Research</em> <a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener">Đọc FAQ ↗</a></li>
+<li>Google AI Plans &amp; Benefits — <em>Google One</em> <a href="https://one.google.com/about/google-ai-plans/" target="_blank" rel="noopener">Xem gói Google AI ↗</a></li>
+<li>Google AI Studio (nhận tín dụng Cloud $10 / $40) — <em>Google</em> <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Mở AI Studio ↗</a></li>
+<li>Free Google Colab GPU Cheat Sheet, Agent Rules &amp; Demo Prompts — <em>Travis Raymond</em> <a href="https://www.travisraymond.ai/resources/colab-gpu-cheat-sheet" target="_blank" rel="noopener">Mở tài liệu ↗</a></li>
+          </ol>
+        </section>
+    <p class="footer-note">Tài liệu học ngoại tuyến biên soạn từ phụ đề gốc (en-orig), khung hình 1080p từ video YouTube của kênh Travis Automates (10/12/2026), kèm ghi chú kiểm chứng thực tế từ tài liệu chính thức Google Colab / colab-mcp / Google AI Studio.</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-controls">
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(-1)">← Trước</button>
+        <span class="lb-title" id="lb-title"></span>
+        <a class="lb-yt" id="lb-yt" href="#" target="_blank" rel="noopener">▶ Xem trên YouTube</a>
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(1)">Sau →</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p class="lightbox-cap" id="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.lesson-card'));
+    const frameImgs = Array.from(document.querySelectorAll('.frame-img'));
+    const navBarEl = document.querySelector('.nav-bar');
+    const searchInput = document.getElementById('guideSearch');
+    const clearBtn = document.getElementById('btnClearSearch');
+    const filterCountEl = document.getElementById('filterCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const chapterJumpEl = document.getElementById('chapterJump');
+
+    function syncNavHeight() {
+      if (!navBarEl) return;
+      const pos = window.getComputedStyle(navBarEl).position;
+      const h = (pos === 'sticky' || pos === 'fixed')
+        ? Math.ceil(navBarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty('--nav-h', h + 'px');
+    }
+    syncNavHeight();
+    if (navBarEl && 'ResizeObserver' in window) {
+      new ResizeObserver(syncNavHeight).observe(navBarEl);
+    }
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavHeight);
+    }
+
+    let lbVisibleList = frameImgs.slice();
+    let lbIndex = 0;
+    let activeFilter = 'all';
+
+    function normVi(s) {
+      return (s || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase();
+    }
+
+    const cardIndex = cards.map(card => {
+      const id = card.id;
+      const summaryBox = card.querySelector('.box-summary');
+      const notesBox = card.querySelector('.box-notes');
+      const capEl = card.querySelector('.img-caption');
+      const detailsEl = card.querySelector('.transcript-box');
+      const transBody = card.querySelector('.transcript-body, .bilingual-body');
+      const vocabBox = card.querySelector('.vocab-box');
+
+      // Build searchable text outside transcript separately so we know when to auto-open
+      const outerParts = [];
+      if (summaryBox) {
+        const titleEl = summaryBox.querySelector('.sec-title');
+        const subEl = summaryBox.querySelector('.sec-subtitle');
+        const badgeEl = summaryBox.querySelector('.badge');
+        const sumList = summaryBox.querySelector('.summary-list');
+        if (titleEl) outerParts.push(titleEl.textContent);
+        if (subEl) outerParts.push(subEl.textContent);
+        if (badgeEl) outerParts.push(badgeEl.textContent);
+        if (sumList) outerParts.push(sumList.textContent);
+      }
+      if (vocabBox) outerParts.push(vocabBox.textContent);
+      if (notesBox) outerParts.push(notesBox.textContent);
+      if (capEl) outerParts.push(capEl.textContent);
+
+      const transText = normVi(transBody ? transBody.textContent : '');
+      const outerText = normVi(outerParts.join(' '));
+      return {
+        card,
+        id,
+        prio: card.dataset.priority || 'skim',
+        detailsEl,
+        outerText,
+        transText,
+        fullText: outerText + ' ' + transText,
+      };
+    });
+
+    function applyFilters() {
+      const q = normVi((searchInput ? searchInput.value : '').trim());
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+
+      let shown = 0;
+      const visibleIds = new Set();
+
+      cardIndex.forEach(item => {
+        const prioOk = activeFilter === 'all' || item.prio === activeFilter;
+        const textOk = !q || item.fullText.includes(q);
+        const visible = prioOk && textOk;
+        item.card.classList.toggle('is-hidden', !visible);
+
+        if (item.detailsEl) {
+          if (visible && q && item.transText.includes(q) && !item.outerText.includes(q)) {
+            if (!item.detailsEl.open) {
+              item.detailsEl.open = true;
+              item.detailsEl.dataset.autoOpened = '1';
+            }
+          } else if (!q && item.detailsEl.dataset.autoOpened === '1') {
+            item.detailsEl.open = false;
+            delete item.detailsEl.dataset.autoOpened;
+          }
+        }
+
+        if (visible) {
+          shown += 1;
+          visibleIds.add(item.id);
+        }
+      });
+
+      if (filterCountEl) {
+        filterCountEl.textContent = shown + '/' + cardIndex.length + ' thẻ';
+      }
+      if (emptyStateEl) {
+        emptyStateEl.classList.toggle('visible', shown === 0);
+      }
+      lbVisibleList = frameImgs.filter(img => {
+        const sid = img.dataset.secId || img.id.replace(/^img-/, '');
+        return visibleIds.has(sid);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        }
+      });
+    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+    if (chapterJumpEl) {
+      chapterJumpEl.addEventListener('change', () => {
+        const val = chapterJumpEl.value || '';
+        if (!val.startsWith('#')) return;
+        const target = document.getElementById(val.slice(1));
+        if (!target) {
+          chapterJumpEl.value = '';
+          return;
+        }
+        if (target.classList.contains('is-hidden')) {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          applyFilters();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        chapterJumpEl.value = '';
+      });
+    }
+
+    function renderLightbox() {
+      if (!lbVisibleList.length) return;
+      const img = lbVisibleList[lbIndex];
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-img').alt = img.alt;
+      const slideTag = img.dataset.tag ? (' · ' + img.dataset.tag) : '';
+      document.getElementById('lb-title').textContent = (lbIndex + 1) + '/' + lbVisibleList.length + ' · ' + (img.dataset.title || '') + slideTag;
+      const ytBtn = document.getElementById('lb-yt');
+      ytBtn.href = img.dataset.yt || '#';
+      ytBtn.textContent = '▶ YouTube (' + (img.dataset.ts || '') + ')';
+      document.getElementById('lb-cap').textContent = img.dataset.caption || '';
+    }
+
+    function openLightbox(globalIdx) {
+      const targetImg = frameImgs[globalIdx];
+      if (!targetImg) return;
+      const vIdx = lbVisibleList.indexOf(targetImg);
+      if (vIdx >= 0) {
+        lbIndex = vIdx;
+      } else {
+        lbVisibleList = frameImgs.slice();
+        lbIndex = Math.max(0, Math.min(globalIdx, lbVisibleList.length - 1));
+      }
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setCardSlide(secId, slideIdx) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const slides = Array.from(frame.querySelectorAll('.viewer-slide'));
+      if (!slides.length) return;
+      const next = (slideIdx + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const thumbs = Array.from(frame.querySelectorAll('.viewer-thumb'));
+      thumbs.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const activeImg = slides[next];
+      const tagEl = frame.querySelector('.plane-tag');
+      if (tagEl && activeImg.dataset.tag) tagEl.textContent = activeImg.dataset.tag;
+      const capEl = frame.querySelector('.img-caption');
+      if (capEl) capEl.textContent = activeImg.dataset.caption || '';
+      const cntEl = frame.querySelector('.viewer-counter');
+      if (cntEl) cntEl.textContent = (next + 1) + '/' + slides.length;
+      frame.dataset.activeSlide = String(next);
+    }
+
+    function stepCardSlide(secId, delta) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const cur = Number(frame.dataset.activeSlide) || 0;
+      setCardSlide(secId, cur + delta);
+    }
+
+    function openActiveCardLightbox(secId) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const activeImg = frame.querySelector('.viewer-slide.is-active') || frame.querySelector('.frame-img');
+      if (!activeImg) return;
+      const globalIdx = Number(activeImg.dataset.globalIdx);
+      openLightbox(Number.isFinite(globalIdx) ? globalIdx : 0);
+    }
+
+    function stepLightbox(delta) {
+      if (!lbVisibleList.length) return;
+      lbIndex = (lbIndex + delta + lbVisibleList.length) % lbVisibleList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function toggleAllTranscripts() {
+      const boxes = Array.from(document.querySelectorAll('.transcript-box'));
+      const anyClosed = boxes.some(b => !b.open);
+      boxes.forEach(b => {
+        b.open = anyClosed;
+        delete b.dataset.autoOpened;
+      });
+      const btn = document.getElementById('btnToggleAllSubs');
+      if (btn) btn.textContent = anyClosed ? '📕 Thu gọn tất cả phụ đề' : '📖 Mở tất cả phụ đề';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      const isLbOpen = lb.classList.contains('open');
+      if (isLbOpen) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && searchInput && (document.activeElement === searchInput || searchInput.value)) {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.blur();
+      }
+    });
+
+    applyFilters();
+
+    // ===== English Study Mode: Master Audio Engine, Bilingual Subtitles, Flashcards =====
+    (function initEnglishStudy() {
+      const audio = document.getElementById('masterAudio');
+      const players = Array.from(document.querySelectorAll('.audio-player'));
+      const speedSelect = document.getElementById('globalSpeed');
+      const subModeBtns = Array.from(document.querySelectorAll('.sub-mode-btn'));
+      const fab = document.getElementById('floatingAudioBar');
+      const fabLabel = document.getElementById('fabLabel');
+      const fabPauseBtn = document.getElementById('fabPauseBtn');
+      const fabStopBtn = document.getElementById('fabStopBtn');
+
+      let activePlayer = null;
+      let activeButton = null;
+      let activeButtonOrigHtml = '';
+      let activeKind = ''; // 'card' | 'sentence' | 'clip'
+      let activeLabel = '';
+      let activeRangeStart = 0;
+      let activeRangeEnd = Infinity;
+      let activeLoop = false;
+      let rafId = null;
+      let playNonce = 0;
+      let pendingSeekTarget = null;
+      const loopSet = new Set();
+
+      function fmtRel(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function setPlayerUI(pl, playing) {
+        if (!pl) return;
+        const btn = pl.querySelector('.ap-play');
+        if (btn) {
+          btn.classList.toggle('is-playing', playing);
+          btn.textContent = playing ? '⏸ Dừng' : '▶ Nghe đoạn';
+        }
+      }
+
+      function clearActiveButton() {
+        if (activeButton) {
+          activeButton.classList.remove('is-playing');
+          if (activeButtonOrigHtml) activeButton.textContent = activeButtonOrigHtml;
+          activeButton = null;
+          activeButtonOrigHtml = '';
+        }
+      }
+
+      function clearSpeakingHighlight() {
+        document.querySelectorAll('.sub-line-bi.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      }
+
+      function updateFab(visible, paused) {
+        if (!fab) return;
+        fab.classList.toggle('is-visible', !!visible);
+        if (fabLabel && activeLabel) fabLabel.textContent = activeLabel;
+        if (fabPauseBtn) fabPauseBtn.textContent = paused ? '▶ Tiếp' : '⏸ Tạm dừng';
+      }
+
+      function stopMonitor() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncCardProgress() {
+        if (!activePlayer || !audio) return;
+        const pStart = Number(activePlayer.dataset.start) || 0;
+        const pEnd = Number(activePlayer.dataset.end) || pStart;
+        const dur = Math.max(0.1, pEnd - pStart);
+        const cur = audio.currentTime;
+        const rel = Math.max(0, Math.min(dur, cur - pStart));
+        const fill = activePlayer.querySelector('.ap-progress-fill');
+        if (fill) fill.style.width = ((rel / dur) * 100).toFixed(1) + '%';
+        const timeEl = activePlayer.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = fmtRel(rel) + ' / ' + fmtRel(dur);
+
+        const card = document.getElementById(activePlayer.dataset.cardId);
+        if (card) {
+          const lines = Array.from(card.querySelectorAll('.sub-line-bi'));
+          let matched = null;
+          for (let i = 0; i < lines.length; i++) {
+            const s = Number(lines[i].dataset.start ?? lines[i].dataset.sec) || 0;
+            const e = Number(lines[i].dataset.end) || Infinity;
+            if (cur >= s - 0.05 && cur <= e + 0.05) {
+              matched = lines[i];
+              break;
+            }
+          }
+          lines.forEach(l => l.classList.toggle('is-speaking', l === matched));
+        }
+      }
+
+      function stopAudio(hideBar = true) {
+        playNonce += 1;
+        pendingSeekTarget = null;
+        stopMonitor();
+        if (audio) audio.pause();
+        if (activePlayer) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+        if (hideBar) {
+          updateFab(false, true);
+          activeKind = '';
+        } else {
+          updateFab(true, true);
+        }
+      }
+
+      function tickMonitor() {
+        if (!audio || audio.paused) {
+          rafId = null;
+          return;
+        }
+        if (audio.seeking) {
+          rafId = requestAnimationFrame(tickMonitor);
+          return;
+        }
+        const cur = audio.currentTime;
+        if (pendingSeekTarget !== null) {
+          if (Math.abs(cur - pendingSeekTarget) <= 1.5) {
+            pendingSeekTarget = null;
+          } else {
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+        }
+        if (activeKind === 'card' && activePlayer) {
+          syncCardProgress();
+        } else if (activeKind === 'sentence' && activePlayer) {
+          syncCardProgress();
+        }
+        if (cur >= activeRangeEnd - 0.02) {
+          if (activeKind === 'card' && activeLoop) {
+            pendingSeekTarget = activeRangeStart;
+            audio.currentTime = activeRangeStart;
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+          const finishedPl = activePlayer;
+          const wasCard = activeKind === 'card';
+          stopAudio(true);
+          if (wasCard && finishedPl) {
+            const fill = finishedPl.querySelector('.ap-progress-fill');
+            if (fill) fill.style.width = '100%';
+          }
+          return;
+        }
+        rafId = requestAnimationFrame(tickMonitor);
+      }
+
+      function startPlayback(opts) {
+        if (!audio) return;
+        const {
+          start,
+          end,
+          kind,
+          label,
+          player = null,
+          button = null,
+          stopText = '⏹ Dừng',
+          toggleIfSame = true,
+        } = opts;
+
+        // Clicking the exact same active button/player toggles immediate stop
+        if (toggleIfSame && !audio.paused) {
+          if ((button && button === activeButton) || (!button && player && player === activePlayer && activeKind === 'card')) {
+            stopAudio(true);
+            return;
+          }
+        }
+
+        // Clean up previous state
+        playNonce += 1;
+        const myNonce = playNonce;
+        stopMonitor();
+        if (activePlayer && activePlayer !== player) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+
+        activePlayer = player;
+        activeKind = kind;
+        activeLabel = label || '';
+        activeRangeStart = Math.max(0, Number(start) || 0);
+        activeRangeEnd = (Number(end) > activeRangeStart) ? Number(end) : (audio.duration || Infinity);
+        activeLoop = !!(kind === 'card' && player && loopSet.has(player.dataset.cardId));
+        pendingSeekTarget = activeRangeStart;
+
+        if (button) {
+          activeButton = button;
+          activeButtonOrigHtml = button.textContent || '';
+          button.classList.add('is-playing');
+          button.textContent = stopText;
+        }
+
+        if (player && kind === 'card') {
+          setPlayerUI(player, true);
+        } else if (player) {
+          setPlayerUI(player, false);
+        }
+
+        if (speedSelect) {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        }
+        updateFab(true, false);
+
+        const applySeekAndStart = () => {
+          if (myNonce !== playNonce) return;
+          if (Number(end) <= activeRangeStart && Number.isFinite(audio.duration) && audio.duration > activeRangeStart) {
+            activeRangeEnd = audio.duration;
+          }
+          if (Math.abs(audio.currentTime - activeRangeStart) > 0.12) {
+            try {
+              audio.currentTime = activeRangeStart;
+            } catch (_) {}
+          } else {
+            pendingSeekTarget = null;
+          }
+          stopMonitor();
+          rafId = requestAnimationFrame(tickMonitor);
+        };
+
+        audio.addEventListener('seeked', () => {
+          if (myNonce !== playNonce) return;
+          pendingSeekTarget = null;
+        }, { once: true });
+
+        // Call audio.play() synchronously inside user gesture so iOS Safari unlocks playback
+        if (audio.readyState >= 1) {
+          try {
+            audio.currentTime = activeRangeStart;
+          } catch (_) {}
+          audio.play().then(() => {
+            applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) stopAudio(true);
+          });
+        } else {
+          const onReady = () => {
+            audio.removeEventListener('loadedmetadata', onReady);
+            audio.removeEventListener('canplay', onReady);
+            applySeekAndStart();
+          };
+          audio.addEventListener('loadedmetadata', onReady, { once: true });
+          audio.addEventListener('canplay', onReady, { once: true });
+          audio.play().then(() => {
+            if (audio.readyState >= 1) applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) {
+              audio.removeEventListener('loadedmetadata', onReady);
+              audio.removeEventListener('canplay', onReady);
+              stopAudio(true);
+            }
+          });
+        }
+      }
+
+      if (fabPauseBtn && audio) {
+        fabPauseBtn.addEventListener('click', () => {
+          if (!audio.paused) {
+            audio.pause();
+            stopMonitor();
+            if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, false);
+            updateFab(true, true);
+          } else if (activeKind) {
+            audio.play().then(() => {
+              if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, true);
+              updateFab(true, false);
+              stopMonitor();
+              rafId = requestAnimationFrame(tickMonitor);
+            }).catch(() => {});
+          }
+        });
+      }
+      if (fabStopBtn) {
+        fabStopBtn.addEventListener('click', () => stopAudio(true));
+      }
+
+      players.forEach(pl => {
+        const cardId = pl.dataset.cardId;
+        const pStart = Number(pl.dataset.start) || 0;
+        const pEnd = Number(pl.dataset.end) || pStart;
+        const dur = Math.max(0, pEnd - pStart);
+        const timeEl = pl.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = '00:00 / ' + fmtRel(dur);
+
+        const playBtn = pl.querySelector('.ap-play');
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            const shortTitle = cardEl?.querySelector('.sec-title')?.textContent?.trim() || ('Thẻ ' + num);
+            const resumeStart = (activePlayer === pl && activeKind === 'card' && audio.currentTime >= pStart && audio.currentTime < pEnd - 0.15)
+              ? audio.currentTime
+              : pStart;
+            startPlayback({
+              start: resumeStart,
+              end: pEnd,
+              kind: 'card',
+              label: (num ? 'Thẻ ' + num + ' · ' : '') + shortTitle,
+              player: pl,
+            });
+          });
+        }
+        const loopBtn = pl.querySelector('.ap-loop');
+        if (loopBtn) {
+          loopBtn.addEventListener('click', () => {
+            if (loopSet.has(cardId)) {
+              loopSet.delete(cardId);
+              loopBtn.classList.remove('active');
+              if (activePlayer === pl) activeLoop = false;
+            } else {
+              loopSet.add(cardId);
+              loopBtn.classList.add('active');
+              if (activePlayer === pl) activeLoop = true;
+            }
+          });
+        }
+        const progWrap = pl.querySelector('.ap-progress-wrap');
+        if (progWrap) {
+          progWrap.addEventListener('click', (e) => {
+            const rect = progWrap.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const target = pStart + ratio * dur;
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            startPlayback({
+              start: target,
+              end: pEnd,
+              kind: 'card',
+              label: 'Thẻ ' + num + ' · ' + fmtRel(target),
+              player: pl,
+              toggleIfSame: false,
+            });
+          });
+        }
+      });
+
+      if (speedSelect && audio) {
+        speedSelect.addEventListener('change', () => {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        });
+      }
+
+      if (audio) {
+        audio.addEventListener('ended', () => stopAudio(true));
+      }
+
+      // Single-sentence play buttons (auto-stop at sentence end, click again to stop)
+      document.querySelectorAll('.sub-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const line = btn.closest('.sub-line-bi');
+          const start = Number(btn.dataset.start ?? btn.dataset.sec) || 0;
+          const end = Number(btn.dataset.end) || (start + 8);
+          const card = btn.closest('.lesson-card');
+          const pl = card ? card.querySelector('.audio-player') : null;
+          const tsLbl = btn.dataset.ts || fmtRel(start);
+          const enPreview = line?.querySelector('.sub-en')?.textContent?.trim() || ('Câu ' + tsLbl);
+          startPlayback({
+            start,
+            end,
+            kind: 'sentence',
+            label: '🔊 ' + enPreview.slice(0, 42),
+            player: pl,
+            button: btn,
+            stopText: '⏹ ' + tsLbl,
+          });
+        });
+      });
+
+      // Exact phrase / sentence clip buttons (on vocab cards, glossary, flashcards)
+      document.addEventListener('click', (e) => {
+        const vbtn = e.target.closest('.vocab-play-btn, .vocab-sent-btn');
+        if (!vbtn) return;
+        e.stopPropagation();
+        const isSent = vbtn.classList.contains('vocab-sent-btn');
+        const start = Number(vbtn.dataset.start ?? vbtn.dataset.sec) || 0;
+        const end = Number(vbtn.dataset.end) || (start + (isSent ? 6 : 2));
+        const label = vbtn.dataset.label || (isSent ? 'Nghe cả câu' : 'Nghe cụm từ');
+        startPlayback({
+          start,
+          end,
+          kind: 'clip',
+          label: (isSent ? '💬 ' : '🔊 ') + label,
+          player: null,
+          button: vbtn,
+          stopText: isSent ? '⏹ Dừng câu' : '⏹ Dừng',
+        });
+      });
+
+      // Subtitle mode switching (Song ngữ / Chỉ EN / Nghe chay)
+      function setSubMode(mode) {
+        document.body.classList.remove('submode-en', 'submode-blind');
+        if (mode === 'en') document.body.classList.add('submode-en');
+        if (mode === 'blind') document.body.classList.add('submode-blind');
+        subModeBtns.forEach(b => b.classList.toggle('active', b.dataset.submode === mode));
+        document.querySelectorAll('.sub-line-bi.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+      }
+      subModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => setSubMode(btn.dataset.submode || 'both'));
+      });
+
+      // Click blurred line to reveal/hide in active recall modes
+      document.querySelectorAll('.sub-line-bi').forEach(line => {
+        line.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          if (document.body.classList.contains('submode-en') || document.body.classList.contains('submode-blind')) {
+            line.classList.toggle('is-revealed');
+          }
+        });
+      });
+
+      // Vocab Studio Tabs
+      const studioTabs = Array.from(document.querySelectorAll('.studio-tab'));
+      const studioPanels = Array.from(document.querySelectorAll('.studio-panel'));
+      studioTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.panel;
+          studioTabs.forEach(t => t.classList.toggle('active', t === tab));
+          studioPanels.forEach(p => p.classList.toggle('is-hidden', p.id !== target));
+        });
+      });
+
+      // Master Glossary Search
+      const gSearch = document.getElementById('glossarySearch');
+      const gRows = Array.from(document.querySelectorAll('.glossary-table tbody tr'));
+      if (gSearch) {
+        gSearch.addEventListener('input', () => {
+          const q = normVi(gSearch.value.trim());
+          gRows.forEach(tr => {
+            const ok = !q || normVi(tr.textContent).includes(q);
+            tr.classList.toggle('is-hidden', !ok);
+          });
+        });
+      }
+
+      // Interactive Flashcards
+      const fcDataEl = document.getElementById('vocabFlashcardData');
+      const fcCard = document.getElementById('fcCard');
+      if (!fcDataEl || !fcCard) return;
+
+      let allVocab = [];
+      try { allVocab = JSON.parse(fcDataEl.textContent || '[]'); } catch (_) { allVocab = []; }
+      if (!allVocab.length) return;
+
+      const storeKey = 'yt_vocab_known_' + (fcDataEl.dataset.videoId || 'default');
+      let knownSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+        if (Array.isArray(saved)) knownSet = new Set(saved);
+      } catch (_) {}
+
+      let fcFilter = 'all';
+      let deck = allVocab.slice();
+      let idx = 0;
+
+      const fcTerm = document.getElementById('fcTerm');
+      const fcPos = document.getElementById('fcPos');
+      const fcIpa = document.getElementById('fcIpa');
+      const fcHint = document.getElementById('fcHint');
+      const fcAudioFront = document.getElementById('fcAudioFront');
+      const fcSentFront = document.getElementById('fcSentFront');
+      const fcVi = document.getElementById('fcVi');
+      const fcNuance = document.getElementById('fcNuance');
+      const fcEx = document.getElementById('fcEx');
+      const fcJump = document.getElementById('fcJump');
+      const fcCounter = document.getElementById('fcCounter');
+      const fcProgress = document.getElementById('fcProgress');
+      const fcKnownBtn = document.getElementById('fcKnownBtn');
+
+      function saveKnown() {
+        try { localStorage.setItem(storeKey, JSON.stringify(Array.from(knownSet))); } catch (_) {}
+      }
+
+      function rebuildDeck(keepShuffle) {
+        const base = fcFilter === 'unknown'
+          ? allVocab.filter(v => !knownSet.has(v.id))
+          : allVocab.slice();
+        if (keepShuffle) {
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = base[i]; base[i] = base[j]; base[j] = tmp;
+          }
+        }
+        deck = base;
+        idx = 0;
+        renderCard();
+      }
+
+      function renderCard() {
+        stopAudio(true);
+        const knownCount = allVocab.filter(v => knownSet.has(v.id)).length;
+        if (fcProgress) fcProgress.textContent = knownCount + '/' + allVocab.length + ' đã thuộc';
+        fcCard.classList.remove('is-flipped');
+
+        if (!deck.length) {
+          if (fcTerm) fcTerm.textContent = '🎉 Đã thuộc hết các thẻ!';
+          if (fcPos) fcPos.textContent = 'DONE';
+          if (fcIpa) fcIpa.textContent = '';
+          if (fcHint) fcHint.textContent = 'Chuyển sang “Tất cả” để ôn lại toàn bộ từ vựng.';
+          if (fcCounter) fcCounter.textContent = '0/0';
+          if (fcKnownBtn) fcKnownBtn.classList.remove('active');
+          return;
+        }
+        const item = deck[idx];
+        if (fcTerm) fcTerm.textContent = item.term || '';
+        if (fcPos) fcPos.textContent = item.pos || 'phrase';
+        if (fcIpa) fcIpa.textContent = item.ipa || '';
+        if (fcHint) fcHint.textContent = item.card_title ? ('Ngữ cảnh: ' + item.card_title + ' (' + (item.ts || '') + ')') : '';
+        if (fcAudioFront) {
+          const pStart = Number(item.phrase_start ?? item.sec) || 0;
+          const pEnd = Number(item.phrase_end) || (pStart + 2);
+          fcAudioFront.dataset.start = String(pStart);
+          fcAudioFront.dataset.end = String(pEnd);
+          fcAudioFront.dataset.sec = String(pStart);
+          fcAudioFront.dataset.cardId = item.card_id || '';
+          fcAudioFront.dataset.label = item.term || '';
+          fcAudioFront.textContent = '🔊 Nghe cụm từ';
+        }
+        if (fcSentFront) {
+          const sStart = Number(item.sent_start ?? item.sec) || 0;
+          const sEnd = Number(item.sent_end) || (sStart + 8);
+          fcSentFront.dataset.start = String(sStart);
+          fcSentFront.dataset.end = String(sEnd);
+          fcSentFront.dataset.sec = String(sStart);
+          fcSentFront.dataset.cardId = item.card_id || '';
+          fcSentFront.dataset.label = item.term || '';
+          fcSentFront.textContent = '💬 Nghe cả câu';
+        }
+        if (fcVi) fcVi.textContent = item.vi || '';
+        if (fcNuance) fcNuance.textContent = item.nuance || '';
+        if (fcEx) fcEx.textContent = item.example_en || '';
+        if (fcJump) {
+          fcJump.href = '#' + (item.card_id || '');
+          fcJump.textContent = '↗ Xem thẻ ' + (item.card_num || '');
+        }
+        if (fcCounter) fcCounter.textContent = (idx + 1) + '/' + deck.length;
+        if (fcKnownBtn) {
+          const isK = knownSet.has(item.id);
+          fcKnownBtn.classList.toggle('active', isK);
+          fcKnownBtn.textContent = isK ? '✓ Đã thuộc' : '○ Đánh dấu đã thuộc';
+        }
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcFlipBtn')?.addEventListener('click', () => {
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcPrevBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx - 1 + deck.length) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcNextBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx + 1) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcShuffleBtn')?.addEventListener('click', () => rebuildDeck(true));
+      fcKnownBtn?.addEventListener('click', () => {
+        if (!deck.length) return;
+        const item = deck[idx];
+        if (knownSet.has(item.id)) knownSet.delete(item.id);
+        else knownSet.add(item.id);
+        saveKnown();
+        if (fcFilter === 'unknown' && knownSet.has(item.id)) {
+          deck.splice(idx, 1);
+          if (idx >= deck.length) idx = 0;
+        }
+        renderCard();
+      });
+      document.querySelectorAll('.fc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fcFilter = btn.dataset.fcFilter || 'all';
+          document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          rebuildDeck(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('open')) return;
+        const rect = fcCard.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (e.code === 'Space' && inView) {
+          e.preventDefault();
+          stopAudio(true);
+          fcCard.classList.toggle('is-flipped');
+        }
+      });
+
+      renderCard();
+    })();
+</script>
+</body>
+</html>

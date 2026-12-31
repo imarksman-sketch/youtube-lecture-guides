@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lecture Guides" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="data:," />
+  <title>Antigravity Mobile trên Android và iOS: Điều phối AI Agent từ điện thoại</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-blue-bg: #eff6ff;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --yt-red: #dc2626;
+      --yt-red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --slate: #334155;
+      --slate-bg: #e2e8f0;
+      --viewer-bg: #0b0e14;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .box-notes code {
+      background: rgba(4, 120, 87, 0.1);
+      border-color: rgba(4, 120, 87, 0.22);
+      color: #064e3b;
+    }
+    .tldr-box code, .ch-summary code {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 24px 24px 20px;
+      border-bottom: 3px solid #ef4444;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.8vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .topbar .meta { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-back-lib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-back-lib:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-yt-main {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-yt-main:hover { background: #dc2626; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-print {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #fde047; }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+    .nav-tools {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 150px;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: #e2e8f0; color: #0f172a; }
+    .filter-group { display: inline-flex; gap: 6px; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .filter-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #f8fafc;
+    }
+    .filter-btn[data-filter="must"].active {
+      background: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chapter-select {
+      max-width: 215px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .chapter-select:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .empty-state.visible { display: block; }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .triage-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dc2626;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .triage-card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .tldr-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .triage-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .triage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .triage-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .triage-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .col-ch-time { white-space: nowrap; width: 125px; }
+    .mono-ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12.5px; }
+    .sub-dur { font-size: 11.5px; color: var(--text-muted); }
+    .ch-summary { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+    .col-ch-prio { white-space: nowrap; width: 115px; }
+    .prio-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .prio-must { background: #dcfce7; color: #166534; }
+    .prio-skim { background: #fef3c7; color: #92400e; }
+    .prio-opt { background: #f1f5f9; color: #475569; }
+    .col-ch-act { white-space: nowrap; width: 175px; }
+    .tbl-btn {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-right: 4px;
+    }
+    .tbl-jump { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid #bfdbfe; }
+    .tbl-jump:hover { background: #dbeafe; }
+    .tbl-yt { background: var(--yt-red-bg); color: var(--yt-red); border: 1px solid #fecaca; }
+    .tbl-yt:hover { background: #fee2e2; }
+    .tbl-muted { font-size: 11.5px; color: #94a3b8; margin-right: 6px; }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 1.08fr);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .lesson-card.is-hidden { display: none; }
+    .col-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+    .box-summary { padding: 20px 22px 18px; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-slate { background: var(--slate-bg); color: var(--slate); }
+    .dur-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .yt-pill {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yt-red);
+      background: var(--yt-red-bg);
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-pill:hover { background: #fee2e2; }
+    .sec-title { margin: 0 0 2px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+    .sec-subtitle { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 6px;
+    }
+    .notes-label { color: var(--accent-emerald); margin-top: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-blue { background: var(--accent-blue); }
+    .dot-emerald { background: var(--accent-emerald); }
+    .dot-slate { background: #475569; }
+    .summary-list {
+      margin: 0 0 14px;
+      padding: 12px 14px 12px 28px;
+      background: var(--accent-blue-bg);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+    .summary-list li + li { margin-top: 6px; }
+    .transcript-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .transcript-toggle {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+    }
+    .transcript-toggle::-webkit-details-marker { display: none; }
+    .transcript-toggle:hover { background: #f1f5f9; }
+    .toggle-left { display: inline-flex; align-items: center; gap: 7px; }
+    .toggle-hint { font-size: 12px; font-weight: 600; color: var(--accent-blue); }
+    .transcript-box[open] .toggle-hint { display: none; }
+    .transcript-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 420px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-size: 13.7px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .sub-ts {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      text-decoration: none;
+    }
+    .sub-ts:hover { background: #dbeafe; text-decoration: underline; }
+    .box-notes {
+      padding: 14px 22px 16px;
+      background: var(--accent-emerald-bg);
+      border-top: 1px solid var(--accent-emerald-border);
+    }
+    .notes-list { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: #064e3b; }
+    .notes-list li + li { margin-top: 6px; }
+    .col-media {
+      background: var(--viewer-bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+    .viewer-frame { width: 100%; display: flex; flex-direction: column; gap: 10px; position: sticky; top: calc(var(--nav-h, 56px) + 14px); }
+    .viewer-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plane-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .zoom-btn {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .frame-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+    }
+    .viewer-slide { display: none; }
+    .viewer-slide.is-active { display: block; }
+    .viewer-topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .viewer-nav-group { display: inline-flex; align-items: center; gap: 4px; }
+    .viewer-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .viewer-nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .viewer-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 3px;
+    }
+    .viewer-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      scrollbar-width: thin;
+    }
+    .viewer-thumb {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      color: #cbd5e1;
+      max-width: 118px;
+    }
+    .viewer-thumb:hover { background: rgba(255, 255, 255, 0.14); }
+    .viewer-thumb.is-active {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+    }
+    .viewer-thumb img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .viewer-thumb span {
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
+    }
+    .img-caption { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; text-align: center; }
+    .references-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .references-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .references-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-muted); }
+    .references-list li + li { margin-top: 6px; }
+    .references-list a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    .footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    /* ===== English Study Mode Styles ===== */
+    .mode-pill-group {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .sub-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-right: 1px solid #e2e8f0;
+    }
+    .sub-mode-btn:last-child { border-right: none; }
+    .sub-mode-btn.active { background: #4338ca; color: #fff; }
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .speed-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .audio-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin: 12px 0 8px;
+    }
+    .ap-play {
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+    .ap-play:hover { background: #2563eb; }
+    .ap-play.is-playing { background: #ef4444; }
+    .ap-progress-wrap {
+      flex: 1 1 120px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .ap-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #facc15;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .ap-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .ap-loop {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-loop.active {
+      background: #facc15;
+      border-color: #facc15;
+      color: #0f172a;
+    }
+    .vocab-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+    }
+    .vocab-label {
+      color: #4338ca;
+      margin-bottom: 8px;
+    }
+    .dot-indigo { background: #4338ca; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .vocab-item {
+      background: #fff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .vocab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .vocab-term { font-weight: 800; color: #1e1b4b; font-size: 13.5px; }
+    .vocab-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #64748b; }
+    .vocab-pos {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .vocab-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .vocab-play-btn {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-play-btn:hover { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .vocab-vi { color: #0f172a; font-weight: 600; }
+    .vocab-nuance { color: #475569; font-size: 12.2px; margin-top: 2px; }
+    .bilingual-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .bilingual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #eef2ff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #312e81;
+    }
+    .bilingual-body {
+      padding: 6px 10px 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line-bi {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sub-line-bi:last-child { border-bottom: none; }
+    .sub-line-bi.is-speaking {
+      background: #dbeafe;
+      box-shadow: inset 3px 0 0 #1d4ed8;
+    }
+    .sub-line-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-top: 2px;
+    }
+    .sub-play-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-play-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sub-yt-mini {
+      font-size: 11px;
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 700;
+      padding-left: 4px;
+    }
+    .sub-en {
+      font-size: 13.6px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.48;
+    }
+    .sub-vi {
+      font-size: 12.8px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    mark.vocab-hl {
+      background: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    body.submode-en .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(5px);
+      opacity: 0.45;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-en,
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(6px);
+      opacity: 0.38;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-en .sub-line-bi,
+    body.submode-blind .sub-line-bi { cursor: pointer; }
+    .sub-reveal-hint {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    /* Vocab Studio (Flashcards + Master Glossary) */
+    .vocab-studio {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .vocab-studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vocab-studio-head h2 { margin: 4px 0 0; font-size: 21px; font-weight: 800; }
+    .studio-tabs { display: flex; gap: 6px; }
+    .studio-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab.active { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .studio-panel.is-hidden { display: none; }
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .fc-progress {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .fc-card {
+      position: relative;
+      min-height: 250px;
+      border-radius: 14px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.08);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #a7f3d0;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .fc-term { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #1e1b4b; margin: 8px 0 4px; }
+    .fc-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .fc-hint { font-size: 13px; color: #64748b; max-width: 540px; margin-top: 6px; font-style: italic; }
+    .fc-vi-main { font-size: 20px; font-weight: 800; color: #064e3b; margin-bottom: 6px; }
+    .fc-nuance { font-size: 13.8px; color: #334155; margin-bottom: 8px; }
+    .fc-ex {
+      font-size: 13px;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.8);
+      border-left: 3px solid #047857;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      width: 100%;
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .fc-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fc-btn:hover { background: #f1f5f9; }
+    .fc-btn-primary { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .fc-btn-primary:hover { background: #3730a3; }
+    .fc-btn-known.active { background: #047857; border-color: #047857; color: #fff; }
+    .fc-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 72px; text-align: center; }
+    .glossary-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .glossary-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+    .glossary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .glossary-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .glossary-table tr:last-child td { border-bottom: none; }
+    .glossary-table tr.is-hidden { display: none; }
+    .vocab-play-btn.is-playing, .sub-play-btn.is-playing {
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+    }
+    .vocab-sent-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-sent-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .vocab-sent-btn.is-playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .fc-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+    }
+    .fc-audio-btn {
+      margin-left: 0 !important;
+      font-size: 12.5px !important;
+      padding: 5px 13px !important;
+      border-radius: 8px !important;
+    }
+    .floating-audio-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px 8px 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(8px);
+      max-width: min(92vw, 440px);
+    }
+    .floating-audio-bar.is-visible { display: flex; }
+    .fab-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .fab-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fab-pause { background: #3b82f6; color: #fff; }
+    .fab-pause:hover { background: #2563eb; }
+    .fab-stop { background: #ef4444; color: #fff; }
+    .fab-stop:hover { background: #dc2626; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1120px; width: 100%; text-align: center; }
+    .lightbox-inner img { max-height: 78vh; max-width: 100%; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-title { color: #f8fafc; font-size: 14px; font-weight: 700; }
+    .lb-yt {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lightbox-cap { color: #cbd5e1; font-size: 13.5px; margin-top: 10px; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .lesson-card { grid-template-columns: 1fr; }
+      .col-text { border-right: none; border-bottom: 1px solid var(--border); }
+      .viewer-frame { position: static; }
+      .filter-count { margin-left: 0; }
+    }
+    @media (max-width: 768px) {
+      .search-input, .chapter-select, .speed-select, .glossary-search { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: max(18px, env(safe-area-inset-top)) 14px 16px; }
+      .topbar-actions { width: 100%; gap: 8px; }
+      .btn-back-lib, .btn-yt-main, .btn-secondary, .btn-print { padding: 8px 11px; font-size: 13px; }
+      .nav-bar { position: static; padding: 10px 12px 8px; }
+      .container { margin: 14px auto 40px; padding: 0 10px; gap: 16px; }
+      .triage-card, .vocab-studio, .references-card { padding: 16px 14px; }
+      .box-summary { padding: 14px 14px 12px; }
+      .box-notes { padding: 12px 14px; }
+      .col-media { padding: 12px; }
+      .sec-title { font-size: 17px; }
+      .yt-pill { margin-left: 0; }
+      .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .ap-play, .ap-loop, .viewer-nav-btn, .zoom-btn { min-height: 32px; padding: 4px 9px; }
+      .floating-audio-bar { left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: none; justify-content: space-between; }
+      .fab-label { max-width: 48vw; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; font-size: 11.5px; }
+      .nav-bar, .topbar-actions, .btn-back-lib, .zoom-btn, .lightbox, .toggle-hint, .empty-state, .audio-player, .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .fc-toolbar, .fc-stage, .fc-controls, .studio-tabs, .glossary-search, .sub-reveal-hint, .floating-audio-bar, .viewer-nav-group, .viewer-thumbs { display: none !important; }
+      .studio-panel.is-hidden { display: block !important; }
+      body.submode-en .sub-vi, body.submode-blind .sub-en, body.submode-blind .sub-vi { filter: none !important; opacity: 1 !important; }
+      .bilingual-body { max-height: none; overflow: visible; }
+      .viewer-frame { position: static; }
+      .topbar { padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0; padding: 0; gap: 14px; }
+      .triage-card, .lesson-card, .references-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .lesson-card { grid-template-columns: 1.15fr 1.05fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .lesson-card.is-hidden { display: grid !important; }
+      .transcript-body { max-height: none; overflow: visible; }
+    }
+</style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="kicker">Google Antigravity · Video ra mắt chính thức (12/2026)</span>
+        <h1>Antigravity Mobile trên Android và iOS: Điều phối AI Agent từ điện thoại</h1>
+        <p class="meta">Google Antigravity · Thời lượng: 01:21 · Đầy đủ toàn bộ video ra mắt (00:00 – 01:21), kèm đối chiếu tài liệu chính thức trên antigravity.google</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-back-lib" href="../index.html">← Thư viện</a>
+        <a class="btn-yt-main" href="https://www.youtube.com/watch?v=v0kLMAiyvWk" target="_blank" rel="noopener">▶ Mở video gốc YouTube</a>
+        <button type="button" class="btn-secondary" id="btnToggleAllSubs" onclick="toggleAllTranscripts()">📖 Mở tất cả phụ đề</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Điều hướng &amp; lọc bài giảng">
+    <div class="nav-tools">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="guideSearch" class="search-input" type="search" placeholder="Tìm tiêu đề, ý chính, từ vựng, phụ đề... (nhấn /)" autocomplete="off" />
+        <button type="button" id="btnClearSearch" class="search-clear" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Lọc mức độ ưu tiên">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả (10)</button>
+        <button type="button" class="filter-btn" data-filter="must">★ Rất đáng xem (8)</button>
+      </div>
+      
+      <select id="chapterJump" class="chapter-select" aria-label="Nhảy nhanh tới chương hoặc mục"><option value="">📑 Nhảy nhanh (5 chương)...</option><option value="#triage">★ Bản đồ lọc nhanh</option><option value="#sec-01">01. Ra mắt app native Android &amp; iOS (00:00)</option><option value="#sec-03">02. Dashboard hợp nhất &amp; Push notification gỡ kẹt (00:20)</option><option value="#sec-06">03. Remote Agent không cần laptop &amp; kết nối Google Workspace (00:33)</option><option value="#sec-08">04. Ghép nối desktop/CLI, GitHub, checklist &amp; code diff (00:47)</option><option value="#sec-10">05. Tích hợp Google Cloud &amp; triển khai trực tiếp (01:02)</option></select>
+      <span class="filter-count" id="filterCount">10/10 thẻ</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+        <section class="triage-card" id="triage">
+          <div class="triage-head">
+            <div>
+              <span class="triage-kicker">BẢN ĐỒ LỌC NHANH · ĐỌC TRONG 1 PHÚT</span>
+              <h2>Video này có đáng xem không? Nên nhảy thẳng tới đoạn nào?</h2>
+            </div>
+          </div>
+          <div class='tldr-box'><div class='tldr-row'><strong>Đánh giá nhanh:</strong> <strong>Rất đáng xem (1 phút 21 giây)</strong> nếu bạn đang dùng Google Antigravity trên máy tính/CLI và muốn theo dõi, gỡ kẹt hoặc khởi chạy AI coding agent khi rời bàn làm việc. Video trình diễn gọn gàng gần như toàn bộ trải nghiệm lõi của app native trên <strong>Android &amp; iOS</strong>: dashboard hợp nhất, push notification tương tác, chạy <em>remote agent</em> không cần laptop, kết nối Gmail/Docs/Sheets &amp; GitHub, xem checklist/code diff tô màu cú pháp, duyệt lệnh terminal và deploy thẳng lên <strong>Google Cloud Run</strong>.</div><div class='tldr-row'><strong>Nên xem nếu:</strong> Người dùng Antigravity (App/CLI) trên macOS, Windows hoặc Linux thường xuyên chạy tác vụ nền dài hơi; lập trình viên muốn xem nhanh bản build, duyệt PR/diff và phê duyệt lệnh terminal ngay trên iPhone, iPad hoặc điện thoại Android/màn hình gập.</div><div class='tldr-row'><strong>Có thể lướt/bỏ qua:</strong> Vì video chỉ dài 81 giây, bạn có thể xem trọn một lần không cần tua. Lưu ý đây là video giới thiệu (<em>launch promo</em>), không đi sâu vào cấu hình chi tiết — hãy xem thêm mục <em>Ghi chú đối chiếu</em> trong từng thẻ bên dưới để nắm yêu cầu OS (<code>Android 14+</code>, <code>iOS 26 / iPadOS 26+</code>), cách ghép nối WebRTC/QR, giới hạn khu vực (<code>EEA</code>, <code>UK</code>, <code>CH</code>) và các rủi ro/đánh đổi khi duyệt lệnh trên màn hình nhỏ.</div></div>
+          
+            <div class="triage-table-wrap">
+              <table class="triage-table">
+                <thead>
+                  <tr>
+                    <th>Mốc giờ</th>
+                    <th>Chương &amp; Nội dung chính</th>
+                    <th>Mức độ</th>
+                    <th>Đi tới</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+              <td class="col-ch-time"><span class="mono-ts">00:00 – 00:20</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Ra mắt app native Android &amp; iOS</strong><div class="ch-summary">Giới thiệu Google Antigravity Mobile được xây dựng gốc (<em>native</em>) cho cả Android và iOS để xây dựng và quản lý AI agent mọi lúc mọi nơi.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-01">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=0s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:20 – 00:33</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Dashboard hợp nhất &amp; Push notification gỡ kẹt</strong><div class="ch-summary">Mở thẳng vào bảng điều khiển (<code>Pinned</code>, <code>Unread</code>, <code>Running</code>, <code>Idle</code>) và nhận thông báo đẩy để trả lời câu hỏi, gỡ kẹt agent kịp thời.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-03">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=20s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:33 – 00:47</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Remote Agent không cần laptop &amp; kết nối Google Workspace</strong><div class="ch-summary">Khởi chạy <em>remote agent</em> trực tiếp trên cloud với lệnh <code>/browser</code>, chọn model <code>Neon High</code>, xem bản dựng trực tiếp và kết nối Gmail/Docs/Sheets.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-06">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=33s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:47 – 01:02</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Ghép nối desktop/CLI, GitHub, checklist &amp; code diff</strong><div class="ch-summary">Kết nối kho GitHub, theo dõi checklist tiến độ, soi <em>code diff</em> tô màu cú pháp, chọn model <code>Carbon Medium</code>, bình luận inline và duyệt/từ chối lệnh terminal.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-08">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=47s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:02 – 01:21</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Tích hợp Google Cloud &amp; triển khai trực tiếp</strong><div class="ch-summary">Triển khai (deploy), quản lý và mở rộng quy mô (scale) trực tiếp lên Google Cloud từ ứng dụng di động.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-10">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=62s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+        </section>
+    <div class="empty-state" id="emptyState">Không tìm thấy thẻ nào khớp với từ khóa hoặc bộ lọc hiện tại.</div>
+    <article class="lesson-card" id="sec-01" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">01</span>
+                <span class="badge badge-slate">Mở đầu</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 9s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=0s" target="_blank" rel="noopener" title="Mở video gốc tại 00:00">▶ Xem YouTube (00:00 – 00:09) ↗</a>
+              </div>
+              <h2 class="sec-title">Giới thiệu nhanh: Thông báo Antigravity ngay trên màn hình khóa</h2>
+              <p class="sec-subtitle">Cảnh mở đầu nhấn mạnh trải nghiệm điều phối agent gọn nhẹ, phản hồi tức thì như một ứng dụng di động hằng ngày.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Video mở bằng cảnh thông báo (<em>lock-screen notification</em>) báo trạng thái tác vụ agent trực tiếp trên điện thoại.</li>
+<li>Định vị sản phẩm rõ ràng: Antigravity không còn giới hạn trên laptop hay IDE mà mở rộng thành <em>mission control</em> bỏ túi.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:00 – 00:09)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=0s" target="_blank" rel="noopener" title="Mở YouTube tại 00:00">[00:00]</a><span class="sub-txt"><em>[Nhạc nền mở đầu — chưa có lời thoại trong đoạn 00:00 – 00:09]</em></span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-01" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Intro · Lock Screen</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-01')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-01" src="frames/scene_01.webp" alt="Giới thiệu nhanh: Thông báo Antigravity ngay trên màn hình khóa - Intro · Lock Screen" class="frame-img viewer-slide is-active" data-sec-id="sec-01" data-global-idx="0" data-title="Giới thiệu nhanh: Thông báo Antigravity ngay trên màn hình khóa" data-tag="Intro · Lock Screen" data-caption="Khung hình mở đầu (00:05): Điện thoại hiển thị thông báo của Google Antigravity ngay trên màn hình khóa trước khi vào đoạn giới thiệu sản phẩm." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=0s" data-ts="00:00 – 00:09" onclick="openLightbox(0)" />
+              </div>
+              <p class="img-caption" id="cap-sec-01">Khung hình mở đầu (00:05): Điện thoại hiển thị thông báo của Google Antigravity ngay trên màn hình khóa trước khi vào đoạn giới thiệu sản phẩm.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-02" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">02</span>
+                <span class="badge badge-blue">Ra mắt Mobile</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 11s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=9s" target="_blank" rel="noopener" title="Mở video gốc tại 00:09">▶ Xem YouTube (00:09 – 00:20) ↗</a>
+              </div>
+              <h2 class="sec-title">Google Antigravity có mặt dưới dạng app native cho Android &amp; iOS</h2>
+              <p class="sec-subtitle">Raunak (Staff Software Engineer, Google Antigravity) giới thiệu ứng dụng được xây dựng mới hoàn toàn từ đầu cho di động.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Được xây dựng gốc (<em>built from the ground up</em>) cho cả <strong>Android</strong> và <strong>iOS</strong>, không phải bản web gói lại (<em>web wrapper</em>).</li>
+<li>Thiết kế xoay quanh tiêu chí <strong>rõ ràng trong nháy mắt</strong> (<em>clear at a glance</em>) và tối ưu cho các quyết định nhanh bằng một tay.</li>
+<li>Hỗ trợ từ điện thoại thường đến thiết bị màn hình gập và máy tính bảng (<em>adaptive layout</em>).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 00:09 – 00:20)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=9s" target="_blank" rel="noopener" title="Mở YouTube tại 00:09">[00:09]</a><span class="sub-txt"><strong>Google Antigravity</strong> nay đã có mặt dưới dạng một ứng dụng di động gốc (<em>native mobile app</em>), được xây dựng từ đầu cho Android và iOS để bạn có thể phát triển và quản lý các agent của mình từ bất kỳ đâu.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=17s" target="_blank" rel="noopener" title="Mở YouTube tại 00:17">[00:17]</a><span class="sub-txt">Mọi thứ đều rõ ràng ngay khi nhìn thoáng qua và được thiết kế để đưa ra quyết định nhanh chóng.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Đối chiếu tài liệu chính thức (<code>antigravity.google/docs/mobile</code>):</strong> Bản Android trên Google Play yêu cầu <strong>Android 14 (API 34)+</strong> (hỗ trợ điện thoại, màn hình gập, tablet với bố cục Material 3 hai cột). Bản iOS/iPadOS trên Apple App Store yêu cầu <strong>iOS 26 / iPadOS 26+</strong> (iPhone, iPhone Duo, iPad). <em>Lưu ý khu vực:</em> ứng dụng di động hiện tạm chưa phát hành tại <code>EEA</code>, <code>UK</code> và <code>CH</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-02" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Ra mắt · Native App</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-02')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-02" src="frames/scene_02.webp" alt="Google Antigravity có mặt dưới dạng app native cho Android &amp; iOS - Ra mắt · Native App" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-02" data-global-idx="1" data-title="Google Antigravity có mặt dưới dạng app native cho Android &amp; iOS" data-tag="Ra mắt · Native App" data-caption="Raunak (Staff Software Engineer, Google Antigravity) cầm thiết bị di động ngoài trời — nhấn mạnh khả năng theo dõi agent khi rời khỏi bàn làm việc." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=9s" data-ts="00:09 – 00:20" onclick="openLightbox(1)" />
+              </div>
+              <p class="img-caption" id="cap-sec-02">Raunak (Staff Software Engineer, Google Antigravity) cầm thiết bị di động ngoài trời — nhấn mạnh khả năng theo dõi agent khi rời khỏi bàn làm việc.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-03" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">03</span>
+                <span class="badge badge-indigo">Dashboard</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 6s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=20s" target="_blank" rel="noopener" title="Mở video gốc tại 00:20">▶ Xem YouTube (00:20 – 00:26) ↗</a>
+              </div>
+              <h2 class="sec-title">Dashboard mở thẳng vào trạng thái Pinned, Unread, Running &amp; Idle</h2>
+              <p class="sec-subtitle">Gom toàn bộ các luồng agent cục bộ (local) và đám mây (remote) vào một màn hình duy nhất dễ quét.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Mở ứng dụng là thấy ngay: tác vụ đang chạy (<code>Running</code>), đã xong/chờ (<code>Idle</code>), chưa đọc (<code>Unread</code>) và đã ghim (<code>Pinned</code>).</li>
+<li>Gắn nhãn trực quan môi trường chạy (ví dụ biểu tượng đám mây <code>Remote</code>) và kho mã nguồn đi kèm (<code>rroy1590/trade-desk</code>, <code>rroy1590/rpaste</code>).</li>
+<li>Nút lọc (<em>filter</em>), tìm kiếm và cài đặt bố trí sát cạnh dưới giúp thao tác thuận tiện bằng ngón cái.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:20 – 00:26)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=20s" target="_blank" rel="noopener" title="Mở YouTube tại 00:20">[00:20]</a><span class="sub-txt">Bạn mở thẳng vào một bảng điều khiển (<em>dashboard</em>) hiển thị tác vụ nào đang chạy, tác vụ nào đã hoàn tất và tác vụ nào đang cần bạn phản hồi.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li>Ghi chú nhỏ dưới khung hình video: <em>&ldquo;Sequences shortened throughout. Check responses. Compatibility and availability varies.&rdquo;</em> — thời gian phản hồi thực tế của agent trong video đã được cắt ngắn để minh họa.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-03" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">UI · Dashboard Remote</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-03')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-03" src="frames/scene_03.webp" alt="Dashboard mở thẳng vào trạng thái Pinned, Unread, Running &amp; Idle - UI · Dashboard Remote" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-03" data-global-idx="2" data-title="Dashboard mở thẳng vào trạng thái Pinned, Unread, Running &amp; Idle" data-tag="UI · Dashboard Remote" data-caption="Giao diện Dashboard trên máy Android màn hình gập: phân nhóm rõ Pinned, Unread (Connect Gmail Account), Running (rroy1590/trade-desk) và Idle (rroy1590/rpaste), kèm nút tìm kiếm và cài đặt ở góc dưới." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=20s" data-ts="00:20 – 00:26" onclick="openLightbox(2)" />
+              </div>
+              <p class="img-caption" id="cap-sec-03">Giao diện Dashboard trên máy Android màn hình gập: phân nhóm rõ Pinned, Unread (Connect Gmail Account), Running (rroy1590/trade-desk) và Idle (rroy1590/rpaste), kèm nút tìm kiếm và cài đặt ở góc dưới.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-04" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">04</span>
+                <span class="badge badge-amber">Thông báo</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 3s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=26s" target="_blank" rel="noopener" title="Mở video gốc tại 00:26">▶ Xem YouTube (00:26 – 00:29) ↗</a>
+              </div>
+              <h2 class="sec-title">Push notification báo ngay khi agent hoàn tất hoặc cần bạn duyệt</h2>
+              <p class="sec-subtitle">Không cần mở app kiểm tra thủ công — hệ thống chủ động nhắc việc đúng thời điểm.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Thông báo đẩy (<em>push notification</em>) tách bạch hai trạng thái chính: tác vụ <strong>cần bạn can thiệp</strong> (<em>Needs you</em>) và tác vụ <strong>đã hoàn tất</strong> (<em>Finished</em>).</li>
+<li>Hiển thị thẳng tên luồng công việc (ví dụ <code>Google Cloud Deployment Assistance</code>) để quyết định xem ngay hay để sau.</li>
+<li>Trên Android hỗ trợ thêm trả lời nhanh trong thông báo, <em>Android Bubbles</em> và lối tắt trong <em>Quick Settings</em> (theo tài liệu chính thức).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:26 – 00:29)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=26s" target="_blank" rel="noopener" title="Mở YouTube tại 00:26">[00:26]</a><span class="sub-txt">Và thông báo đẩy (<em>push notifications</em>) đảm bảo bạn có thể điều hướng và gỡ kẹt cho các agent dù đang ở bất kỳ đâu.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Đánh đổi/Lưu ý:</strong> Cần cấp quyền thông báo ngay khi thiết lập (<em>onboarding</em>) và tránh bật quá nhiều luồng song song thiếu phân loại nếu bạn không muốn bị làm phiền liên tục trên điện thoại cá nhân.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-04" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Alert · Push Notification</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-04')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-04" src="frames/scene_04.webp" alt="Push notification báo ngay khi agent hoàn tất hoặc cần bạn duyệt - Alert · Push Notification" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-04" data-global-idx="3" data-title="Push notification báo ngay khi agent hoàn tất hoặc cần bạn duyệt" data-tag="Alert · Push Notification" data-caption="Thông báo đẩy trên màn hình khóa (00:27): &quot;Google Cloud Deployment As... · Antigravity: Your agent run is ready to re...&quot;" data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=26s" data-ts="00:26 – 00:29" onclick="openLightbox(3)" />
+              </div>
+              <p class="img-caption" id="cap-sec-04">Thông báo đẩy trên màn hình khóa (00:27): &quot;Google Cloud Deployment As... · Antigravity: Your agent run is ready to re...&quot;</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-05" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">05</span>
+                <span class="badge badge-teal">Tương tác</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 4s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=29s" target="_blank" rel="noopener" title="Mở video gốc tại 00:29">▶ Xem YouTube (00:29 – 00:33) ↗</a>
+              </div>
+              <h2 class="sec-title">Trả lời câu hỏi trắc nghiệm để gỡ kẹt agent chỉ bằng một chạm</h2>
+              <p class="sec-subtitle">Chạm vào thông báo là mở ngay thẻ quyết định (action card) mà không phải gõ lại cả đoạn prompt dài.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Khi agent gặp điểm cần xác nhận (như quyền truy cập repo <em>private</em> <code>rroy1590/trade-desk</code>), app hiển thị câu hỏi trắc nghiệm rõ ràng kèm tùy chọn <strong>(Recommended)</strong>.</li>
+<li>Có sẵn nút <code>Submit</code> / <code>Skip</code>, ô điều hướng <code>Steer or ask</code> và biểu tượng <strong>nhập giọng nói (voice)</strong> ngay góc dưới phải.</li>
+<li>Thống nhất một giao diện duy nhất dù agent đang chạy ở máy cục bộ (<em>local</em>) hay từ xa (<em>remote</em>).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:29 – 00:33)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=30s" target="_blank" rel="noopener" title="Mở YouTube tại 00:30">[00:30]</a><span class="sub-txt">Dù công việc của bạn chạy cục bộ (<em>locally</em>) hay từ xa (<em>remotely</em>), tất cả đều nằm gọn trong một nơi duy nhất.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-05" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">UX · Decision Card</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-05')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-05" src="frames/scene_05.webp" alt="Trả lời câu hỏi trắc nghiệm để gỡ kẹt agent chỉ bằng một chạm - UX · Decision Card" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-05" data-global-idx="4" data-title="Trả lời câu hỏi trắc nghiệm để gỡ kẹt agent chỉ bằng một chạm" data-tag="UX · Decision Card" data-caption="Thread &quot;Trading Bot Rules and Failures&quot; hỏi cách gắn repo private rroy1590/trade-desk với các lựa chọn (Recommended), nút Skip / Submit, nhập giọng nói và ô Steer or ask." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=29s" data-ts="00:29 – 00:33" onclick="openLightbox(4)" />
+              </div>
+              <p class="img-caption" id="cap-sec-05">Thread &quot;Trading Bot Rules and Failures&quot; hỏi cách gắn repo private rroy1590/trade-desk với các lựa chọn (Recommended), nút Skip / Submit, nhập giọng nói và ô Steer or ask.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-06" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">06</span>
+                <span class="badge badge-emerald">Remote Agent</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 6s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=33s" target="_blank" rel="noopener" title="Mở video gốc tại 00:33">▶ Xem YouTube (00:33 – 00:39) ↗</a>
+              </div>
+              <h2 class="sec-title">Khởi chạy Remote Agent với /browser &amp; chọn model Neon High</h2>
+              <p class="sec-subtitle">Chạy tác vụ ngay trên môi trường đám mây do Google quản lý kể cả khi máy tính cá nhân đang tắt.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Khởi tạo nhanh luồng <strong>Remote Agent</strong> không cần mở laptop hay cấu hình máy chủ riêng.</li>
+<li>Gọi được ngay slash command như <code>/browser</code> để agent tự tìm kiếm, thao tác web và trả kết quả về app.</li>
+<li>Cho phép chọn trực tiếp model/mức suy luận ngay dưới ô nhập (trong khung hình đang dùng <code>Neon High</code>) và hỗ trợ nhập liệu bằng giọng nói.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:33 – 00:39)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=34s" target="_blank" rel="noopener" title="Mở YouTube tại 00:34">[00:34]</a><span class="sub-txt">Khởi chạy các <em>remote agent</em> mà không cần đến laptop. Xem trước bản chạy trực tiếp của ứng dụng (<em>live app previews</em>) ngay bên trong app...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>So sánh nhanh từ docs (<code>remote-agents</code> vs <code>remote-control</code>):</strong> <em>Remote Agents</em> chạy trong sandbox đám mây cách ly của Google (tiện khi tắt máy/đi xa nhưng tốn quota gói &amp; bị giới hạn bởi tài nguyên cloud/kết nối repo). Ngược lại, <em>Remote Control</em> điều khiển trực tiếp máy Mac/PC/CLI cục bộ của bạn (giữ nguyên môi trường/file nội bộ nhưng bắt buộc máy chủ phải bật và online).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-06" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Cloud · Remote Agent</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-06')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-06" src="frames/scene_06.webp" alt="Khởi chạy Remote Agent với /browser &amp; chọn model Neon High - Cloud · Remote Agent" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-06" data-global-idx="5" data-title="Khởi chạy Remote Agent với /browser &amp; chọn model Neon High" data-tag="Cloud · Remote Agent" data-caption="Màn hình tạo phiên mới (00:34): chọn môi trường Remote, No project, nhập lệnh &quot;/browser search for best toddler Christmas gifts.&quot; với model Neon High." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=33s" data-ts="00:33 – 00:39" onclick="openLightbox(5)" />
+              </div>
+              <p class="img-caption" id="cap-sec-06">Màn hình tạo phiên mới (00:34): chọn môi trường Remote, No project, nhập lệnh &quot;/browser search for best toddler Christmas gifts.&quot; với model Neon High.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-07" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">07</span>
+                <span class="badge badge-blue">Tích hợp Workspace</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 5s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=39s" target="_blank" rel="noopener" title="Mở video gốc tại 00:39">▶ Xem YouTube (00:39 – 00:44) ↗</a>
+              </div>
+              <h2 class="sec-title">Kết nối Gmail, Docs, Sheets để xử lý công việc hằng ngày</h2>
+              <p class="sec-subtitle">Không chỉ viết code — agent di động có thể tra cứu hộp thư và làm việc với plugin Google Workspace.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Tích hợp trực tiếp các plugin phổ biến như <strong>Gmail</strong>, <strong>Google Docs</strong> và <strong>Google Sheets</strong>.</li>
+<li>Có thể kiểm tra email khẩn, đọc thread, soạn nháp (<em>drafts</em>) hoặc quản lý nhãn (<em>labels</em>) ngay trong hội thoại với agent.</li>
+<li>Minh họa rõ cơ chế hiển thị bước suy luận/công cụ đang gọi (<code>Used Lookup skill, Gmail...</code> và <code>Thinking...</code>).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:39 – 00:44)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=40s" target="_blank" rel="noopener" title="Mở YouTube tại 00:40">[00:40]</a><span class="sub-txt">...và kết nối các công cụ như Gmail, Docs và Sheets. Hoặc ghép nối với ứng dụng desktop hoặc CLI của Antigravity...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Lưu ý tài khoản &amp; bảo mật:</strong> Đăng nhập được bằng tài khoản Google cá nhân hoặc Google Workspace đủ điều kiện (cần quản trị viên bật tính năng). Khi cấp quyền Gmail/Docs/Sheets cho agent, nên rà kỹ trang <code>Customizations</code> để chỉ gắn đúng tài khoản công việc cần thiết, tránh nhầm lẫn giữa tài khoản cá nhân và công việc.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-07" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Plugin · Google Workspace</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-07')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-07" src="frames/scene_07.webp" alt="Kết nối Gmail, Docs, Sheets để xử lý công việc hằng ngày - Plugin · Google Workspace" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-07" data-global-idx="6" data-title="Kết nối Gmail, Docs, Sheets để xử lý công việc hằng ngày" data-tag="Plugin · Google Workspace" data-caption="Thread &quot;Connect Gmail Account&quot; (00:43): xác nhận Gmail đã kết nối (Used Lookup skill, Gmail, and 1 more) và hỏi nhanh &quot;Any urgent emails today?&quot;." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=39s" data-ts="00:39 – 00:44" onclick="openLightbox(6)" />
+              </div>
+              <p class="img-caption" id="cap-sec-07">Thread &quot;Connect Gmail Account&quot; (00:43): xác nhận Gmail đã kết nối (Used Lookup skill, Gmail, and 1 more) và hỏi nhanh &quot;Any urgent emails today?&quot;.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-08" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">08</span>
+                <span class="badge badge-indigo">Ghép nối &amp; Checklist</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 12s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=44s" target="_blank" rel="noopener" title="Mở video gốc tại 00:44">▶ Xem YouTube (00:44 – 00:56) ↗</a>
+              </div>
+              <h2 class="sec-title">Ghép nối Desktop/CLI, kết nối GitHub &amp; theo dõi checklist từng bước</h2>
+              <p class="sec-subtitle">Theo dõi các tác vụ build/deploy nặng từ máy cá nhân hoặc repo GitHub bằng thanh tiến độ trực quan.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Ghép nối với <strong>Antigravity desktop app</strong> hoặc <strong>CLI</strong> để điều khiển các bản build nặng chạy trên máy trạm (<em>workstation</em>).</li>
+<li>Kết nối kho mã nguồn <strong>GitHub</strong> và theo dõi tiến trình thông qua bảng <strong>checklist</strong> thu gọn/mở rộng (ví dụ <code>2/4</code> bước trong <code>Deploy rpaste to Cloud Run</code>).</li>
+<li>Luôn có nút <strong>Dừng khẩn cấp (Stop)</strong> màu đỏ ngay góc dưới phải để ngắt agent nếu phát hiện đi sai hướng.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 00:44 – 00:56)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=45s" target="_blank" rel="noopener" title="Mở YouTube tại 00:45">[00:45]</a><span class="sub-txt">...để điều phối các bản build nặng hơn. Với ứng dụng di động, bạn có thể phát triển và kiểm thử ngay trong lòng bàn tay.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=51s" target="_blank" rel="noopener" title="Mở YouTube tại 00:51">[00:51]</a><span class="sub-txt">Kết nối kho GitHub, theo dõi tiến độ bằng các danh sách kiểm tra (<em>checklists</em>) dễ theo dõi...</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Cơ chế ghép nối từ docs (<code>remote-control</code>):</strong> Kết nối máy trạm cục bộ (macOS, Windows, Linux hoặc Googlebook) với điện thoại qua <strong>WebRTC mã hóa</strong> bằng trình quét <strong>mã QR</strong> tích hợp sẵn. Mặc định, quyền truy cập Remote Control được khóa bằng sinh trắc học/mã khóa màn hình (Face ID, Touch ID hoặc vân tay Android) trong mục <em>Require authentication</em>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-08" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Workflow · Checklist 2/4</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-08')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-08" src="frames/scene_08.webp" alt="Ghép nối Desktop/CLI, kết nối GitHub &amp; theo dõi checklist từng bước - Workflow · Checklist 2/4" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-08" data-global-idx="7" data-title="Ghép nối Desktop/CLI, kết nối GitHub &amp; theo dõi checklist từng bước" data-tag="Workflow · Checklist 2/4" data-caption="Giao diện iPhone (00:55): agent báo đã cài dependency (better-sqlite3) và build xong bản production, đang chạy checklist &quot;Deploy rpaste to Cloud Run&quot; ở bước 2/4 kèm nút dừng đỏ." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=44s" data-ts="00:44 – 00:56" onclick="openLightbox(7)" />
+              </div>
+              <p class="img-caption" id="cap-sec-08">Giao diện iPhone (00:55): agent báo đã cài dependency (better-sqlite3) và build xong bản production, đang chạy checklist &quot;Deploy rpaste to Cloud Run&quot; ở bước 2/4 kèm nút dừng đỏ.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-09" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">09</span>
+                <span class="badge badge-red">Code Review</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 6s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=56s" target="_blank" rel="noopener" title="Mở video gốc tại 00:56">▶ Xem YouTube (00:56 – 01:02) ↗</a>
+              </div>
+              <h2 class="sec-title">Soi code diff tô màu cú pháp, bình luận inline &amp; duyệt lệnh terminal</h2>
+              <p class="sec-subtitle">Kiểm soát chất lượng mã nguồn và rào chắn an toàn trước khi agent thực thi lệnh nguy hiểm.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Xem <strong>code diff</strong> có tô màu cú pháp (<em>syntax-highlighted</em>) ngay trên màn hình iPhone/Android (ví dụ trích đoạn <code>sentinel_adapter.py</code> và <code>RiskManager.update_equity</code>).</li>
+<li>Ghi chú và <strong>bình luận nội tuyến (inline comments)</strong> trực tiếp lên kế hoạch (<em>plan</em>) hoặc bản review của agent trước khi chạy.</li>
+<li><strong>Phê duyệt hoặc từ chối lệnh terminal</strong> (<em>approve/deny terminal commands</em>) từ xa trước khi agent được phép thực thi.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:56 – 01:02)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=56s" target="_blank" rel="noopener" title="Mở YouTube tại 00:56">[00:56]</a><span class="sub-txt">...kiểm tra sự khác biệt mã nguồn (<em>code diffs</em>) có tô màu cú pháp, để lại bình luận nội tuyến trên kế hoạch của bạn, và phê duyệt hoặc từ chối lệnh terminal từ bất cứ đâu.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Đánh đổi/Rủi ro bảo mật:</strong> Màn hình điện thoại nhỏ dễ khiến bạn bấm <em>Approve</em> vội vàng cho lệnh terminal hoặc bản diff dài mà bỏ sót tác dụng phụ (như xóa file, ghi đè biến môi trường hay đẩy nhầm nhánh). Khuyến nghị chỉ duyệt nhanh các lệnh đọc/kiểm thử an toàn trên điện thoại; với thay đổi lớn hoặc lệnh phá hủy (<code>rm</code>, force-push, migrate DB), nên đợi mở màn hình lớn để rà soát kỹ.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-09" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Review · Carbon Medium</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-09')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-09" src="frames/scene_09.webp" alt="Soi code diff tô màu cú pháp, bình luận inline &amp; duyệt lệnh terminal - Review · Carbon Medium" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-09" data-global-idx="8" data-title="Soi code diff tô màu cú pháp, bình luận inline &amp; duyệt lệnh terminal" data-tag="Review · Carbon Medium" data-caption="Thread &quot;Thorough Code Review&quot; trên iPhone (00:58): trích dẫn mã lỗi tô màu cú pháp, bình luận inline (Why Tests Missed It...), chọn model Carbon Medium và bàn phím trả lời nhanh." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=56s" data-ts="00:56 – 01:02" onclick="openLightbox(8)" />
+              </div>
+              <p class="img-caption" id="cap-sec-09">Thread &quot;Thorough Code Review&quot; trên iPhone (00:58): trích dẫn mã lỗi tô màu cú pháp, bình luận inline (Why Tests Missed It...), chọn model Carbon Medium và bàn phím trả lời nhanh.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-10" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">10</span>
+                <span class="badge badge-emerald">Google Cloud</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 19s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=62s" target="_blank" rel="noopener" title="Mở video gốc tại 01:02">▶ Xem YouTube (01:02 – 01:21) ↗</a>
+              </div>
+              <h2 class="sec-title">Triển khai, quản lý &amp; mở rộng quy mô trực tiếp trên Google Cloud</h2>
+              <p class="sec-subtitle">Khép kín vòng đời phát triển từ prompt → review → deploy Cloud Run ngay trong túi quần.</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Tích hợp trực tiếp với <strong>Google Cloud</strong> (trong demo là triển khai repo <code>rroy1590/rpaste</code> lên <strong>Cloud Run</strong>).</li>
+<li>Hỗ trợ trọn vòng đời: kiểm tra thông tin xác thực (<em>credentials</em>), triển khai (<em>deploy</em>), quản lý dịch vụ và mở rộng quy mô (<em>scale</em>).</li>
+<li>Kết lại thông điệp chính: tiếp tục xây dựng và giữ toàn quyền kiểm soát agent dù bạn đang ở ngoài đường hay di chuyển.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 01:02 – 01:21)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=62s" target="_blank" rel="noopener" title="Mở YouTube tại 01:02">[01:02]</a><span class="sub-txt">Và với tích hợp Google Cloud của chúng tôi, giờ bạn có thể triển khai (<em>deploy</em>), quản lý và mở rộng quy mô (<em>scale</em>) trực tiếp ngay từ Antigravity.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=68s" target="_blank" rel="noopener" title="Mở YouTube tại 01:08">[01:08]</a><span class="sub-txt">Bạn có thể tiếp tục xây dựng mọi lúc mọi nơi với toàn quyền kiểm soát ngay trong túi của mình. Hãy tải xuống ứng dụng di động Google Antigravity ngay hôm nay.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm soát chi phí &amp; quyền hạn:</strong> Khi kích hoạt tác vụ <em>deploy/scale</em> từ điện thoại, hãy đảm bảo dự án Google Cloud đã đặt hạn mức ngân sách (<em>budget alert</em>) và dùng quyền IAM tối thiểu cần thiết để tránh phát sinh chi phí hoặc thay đổi cấu hình production ngoài ý muốn.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-10" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Deploy · Cloud Run</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-10')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-10" src="frames/scene_10.webp" alt="Triển khai, quản lý &amp; mở rộng quy mô trực tiếp trên Google Cloud - Deploy · Cloud Run" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-10" data-global-idx="9" data-title="Triển khai, quản lý &amp; mở rộng quy mô trực tiếp trên Google Cloud" data-tag="Deploy · Cloud Run" data-caption="Thread &quot;Google Cloud Deployment Assistance&quot; (01:06): người dùng gửi &quot;Deploy this to Google cloud&quot;, agent lập tức chạy bước &quot;Checking Google Cloud credentials...&quot; cho repo rroy1590/rpaste." data-yt="https://www.youtube.com/watch?v=v0kLMAiyvWk&amp;t=62s" data-ts="01:02 – 01:21" onclick="openLightbox(9)" />
+              </div>
+              <p class="img-caption" id="cap-sec-10">Thread &quot;Google Cloud Deployment Assistance&quot; (01:06): người dùng gửi &quot;Deploy this to Google cloud&quot;, agent lập tức chạy bước &quot;Checking Google Cloud credentials...&quot; cho repo rroy1590/rpaste.</p>
+              
+            </div>
+          </div>
+</article>
+    
+    
+        <section class="references-card" id="references">
+          <h2>Tài liệu &amp; liên kết đối chiếu</h2>
+          <ol class="references-list">
+            <li>Video gốc: Antigravity Mobile available on Android and iOS — <em>Google Antigravity (YouTube)</em> <a href="https://www.youtube.com/watch?v=v0kLMAiyvWk" target="_blank" rel="noopener">Xem trên YouTube ↗</a></li>
+<li>Tài liệu chính thức: Antigravity Mobile (yêu cầu OS, cài đặt &amp; tính năng) — <em>antigravity.google</em> <a href="https://antigravity.google/docs/mobile" target="_blank" rel="noopener">Mở Docs Mobile ↗</a></li>
+<li>Tài liệu chính thức: Remote Control (ghép nối WebRTC, QR &amp; khóa sinh trắc học) — <em>antigravity.google</em> <a href="https://antigravity.google/docs/remote-control" target="_blank" rel="noopener">Mở Docs Remote Control ↗</a></li>
+<li>Tài liệu chính thức: Remote Agents (môi trường cloud do Google quản lý) — <em>antigravity.google</em> <a href="https://antigravity.google/docs/remote-agents" target="_blank" rel="noopener">Mở Docs Remote Agents ↗</a></li>
+<li>Trang chủ Google Antigravity — <em>Google Antigravity</em> <a href="https://antigravity.google/" target="_blank" rel="noopener">Mở trang chủ ↗</a></li>
+<li>Kênh YouTube Google Antigravity — <em>YouTube</em> <a href="https://youtube.com/@googleantigravity" target="_blank" rel="noopener">Mở kênh ↗</a></li>
+<li>Google Antigravity trên X — <em>X (Twitter)</em> <a href="https://x.com/antigravity" target="_blank" rel="noopener">Mở X ↗</a></li>
+<li>Google Antigravity trên LinkedIn — <em>LinkedIn</em> <a href="https://www.linkedin.com/showcase/google-antigravity/" target="_blank" rel="noopener">Mở LinkedIn ↗</a></li>
+          </ol>
+        </section>
+    <p class="footer-note">Tài liệu học ngoại tuyến biên soạn từ phụ đề gốc (en-orig), 10 khung hình 1080p trích xuất trực tiếp từ video ngày 21/12/2026 của Google Antigravity, đã hiệu chỉnh lỗi nhận diện giọng nói tự động (Galena Gravity → Google Antigravity) và bổ sung đối chiếu từ tài liệu chính thức antigravity.google/docs/mobile, remote-control và remote-agents.</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-controls">
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(-1)">← Trước</button>
+        <span class="lb-title" id="lb-title"></span>
+        <a class="lb-yt" id="lb-yt" href="#" target="_blank" rel="noopener">▶ Xem trên YouTube</a>
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(1)">Sau →</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p class="lightbox-cap" id="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.lesson-card'));
+    const frameImgs = Array.from(document.querySelectorAll('.frame-img'));
+    const navBarEl = document.querySelector('.nav-bar');
+    const searchInput = document.getElementById('guideSearch');
+    const clearBtn = document.getElementById('btnClearSearch');
+    const filterCountEl = document.getElementById('filterCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const chapterJumpEl = document.getElementById('chapterJump');
+
+    function syncNavHeight() {
+      if (!navBarEl) return;
+      const pos = window.getComputedStyle(navBarEl).position;
+      const h = (pos === 'sticky' || pos === 'fixed')
+        ? Math.ceil(navBarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty('--nav-h', h + 'px');
+    }
+    syncNavHeight();
+    if (navBarEl && 'ResizeObserver' in window) {
+      new ResizeObserver(syncNavHeight).observe(navBarEl);
+    }
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavHeight);
+    }
+
+    let lbVisibleList = frameImgs.slice();
+    let lbIndex = 0;
+    let activeFilter = 'all';
+
+    function normVi(s) {
+      return (s || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase();
+    }
+
+    const cardIndex = cards.map(card => {
+      const id = card.id;
+      const summaryBox = card.querySelector('.box-summary');
+      const notesBox = card.querySelector('.box-notes');
+      const capEl = card.querySelector('.img-caption');
+      const detailsEl = card.querySelector('.transcript-box');
+      const transBody = card.querySelector('.transcript-body, .bilingual-body');
+      const vocabBox = card.querySelector('.vocab-box');
+
+      // Build searchable text outside transcript separately so we know when to auto-open
+      const outerParts = [];
+      if (summaryBox) {
+        const titleEl = summaryBox.querySelector('.sec-title');
+        const subEl = summaryBox.querySelector('.sec-subtitle');
+        const badgeEl = summaryBox.querySelector('.badge');
+        const sumList = summaryBox.querySelector('.summary-list');
+        if (titleEl) outerParts.push(titleEl.textContent);
+        if (subEl) outerParts.push(subEl.textContent);
+        if (badgeEl) outerParts.push(badgeEl.textContent);
+        if (sumList) outerParts.push(sumList.textContent);
+      }
+      if (vocabBox) outerParts.push(vocabBox.textContent);
+      if (notesBox) outerParts.push(notesBox.textContent);
+      if (capEl) outerParts.push(capEl.textContent);
+
+      const transText = normVi(transBody ? transBody.textContent : '');
+      const outerText = normVi(outerParts.join(' '));
+      return {
+        card,
+        id,
+        prio: card.dataset.priority || 'skim',
+        detailsEl,
+        outerText,
+        transText,
+        fullText: outerText + ' ' + transText,
+      };
+    });
+
+    function applyFilters() {
+      const q = normVi((searchInput ? searchInput.value : '').trim());
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+
+      let shown = 0;
+      const visibleIds = new Set();
+
+      cardIndex.forEach(item => {
+        const prioOk = activeFilter === 'all' || item.prio === activeFilter;
+        const textOk = !q || item.fullText.includes(q);
+        const visible = prioOk && textOk;
+        item.card.classList.toggle('is-hidden', !visible);
+
+        if (item.detailsEl) {
+          if (visible && q && item.transText.includes(q) && !item.outerText.includes(q)) {
+            if (!item.detailsEl.open) {
+              item.detailsEl.open = true;
+              item.detailsEl.dataset.autoOpened = '1';
+            }
+          } else if (!q && item.detailsEl.dataset.autoOpened === '1') {
+            item.detailsEl.open = false;
+            delete item.detailsEl.dataset.autoOpened;
+          }
+        }
+
+        if (visible) {
+          shown += 1;
+          visibleIds.add(item.id);
+        }
+      });
+
+      if (filterCountEl) {
+        filterCountEl.textContent = shown + '/' + cardIndex.length + ' thẻ';
+      }
+      if (emptyStateEl) {
+        emptyStateEl.classList.toggle('visible', shown === 0);
+      }
+      lbVisibleList = frameImgs.filter(img => {
+        const sid = img.dataset.secId || img.id.replace(/^img-/, '');
+        return visibleIds.has(sid);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        }
+      });
+    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+    if (chapterJumpEl) {
+      chapterJumpEl.addEventListener('change', () => {
+        const val = chapterJumpEl.value || '';
+        if (!val.startsWith('#')) return;
+        const target = document.getElementById(val.slice(1));
+        if (!target) {
+          chapterJumpEl.value = '';
+          return;
+        }
+        if (target.classList.contains('is-hidden')) {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          applyFilters();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        chapterJumpEl.value = '';
+      });
+    }
+
+    function renderLightbox() {
+      if (!lbVisibleList.length) return;
+      const img = lbVisibleList[lbIndex];
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-img').alt = img.alt;
+      const slideTag = img.dataset.tag ? (' · ' + img.dataset.tag) : '';
+      document.getElementById('lb-title').textContent = (lbIndex + 1) + '/' + lbVisibleList.length + ' · ' + (img.dataset.title || '') + slideTag;
+      const ytBtn = document.getElementById('lb-yt');
+      ytBtn.href = img.dataset.yt || '#';
+      ytBtn.textContent = '▶ YouTube (' + (img.dataset.ts || '') + ')';
+      document.getElementById('lb-cap').textContent = img.dataset.caption || '';
+    }
+
+    function openLightbox(globalIdx) {
+      const targetImg = frameImgs[globalIdx];
+      if (!targetImg) return;
+      const vIdx = lbVisibleList.indexOf(targetImg);
+      if (vIdx >= 0) {
+        lbIndex = vIdx;
+      } else {
+        lbVisibleList = frameImgs.slice();
+        lbIndex = Math.max(0, Math.min(globalIdx, lbVisibleList.length - 1));
+      }
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setCardSlide(secId, slideIdx) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const slides = Array.from(frame.querySelectorAll('.viewer-slide'));
+      if (!slides.length) return;
+      const next = (slideIdx + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const thumbs = Array.from(frame.querySelectorAll('.viewer-thumb'));
+      thumbs.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const activeImg = slides[next];
+      const tagEl = frame.querySelector('.plane-tag');
+      if (tagEl && activeImg.dataset.tag) tagEl.textContent = activeImg.dataset.tag;
+      const capEl = frame.querySelector('.img-caption');
+      if (capEl) capEl.textContent = activeImg.dataset.caption || '';
+      const cntEl = frame.querySelector('.viewer-counter');
+      if (cntEl) cntEl.textContent = (next + 1) + '/' + slides.length;
+      frame.dataset.activeSlide = String(next);
+    }
+
+    function stepCardSlide(secId, delta) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const cur = Number(frame.dataset.activeSlide) || 0;
+      setCardSlide(secId, cur + delta);
+    }
+
+    function openActiveCardLightbox(secId) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const activeImg = frame.querySelector('.viewer-slide.is-active') || frame.querySelector('.frame-img');
+      if (!activeImg) return;
+      const globalIdx = Number(activeImg.dataset.globalIdx);
+      openLightbox(Number.isFinite(globalIdx) ? globalIdx : 0);
+    }
+
+    function stepLightbox(delta) {
+      if (!lbVisibleList.length) return;
+      lbIndex = (lbIndex + delta + lbVisibleList.length) % lbVisibleList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function toggleAllTranscripts() {
+      const boxes = Array.from(document.querySelectorAll('.transcript-box'));
+      const anyClosed = boxes.some(b => !b.open);
+      boxes.forEach(b => {
+        b.open = anyClosed;
+        delete b.dataset.autoOpened;
+      });
+      const btn = document.getElementById('btnToggleAllSubs');
+      if (btn) btn.textContent = anyClosed ? '📕 Thu gọn tất cả phụ đề' : '📖 Mở tất cả phụ đề';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      const isLbOpen = lb.classList.contains('open');
+      if (isLbOpen) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && searchInput && (document.activeElement === searchInput || searchInput.value)) {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.blur();
+      }
+    });
+
+    applyFilters();
+
+    // ===== English Study Mode: Master Audio Engine, Bilingual Subtitles, Flashcards =====
+    (function initEnglishStudy() {
+      const audio = document.getElementById('masterAudio');
+      const players = Array.from(document.querySelectorAll('.audio-player'));
+      const speedSelect = document.getElementById('globalSpeed');
+      const subModeBtns = Array.from(document.querySelectorAll('.sub-mode-btn'));
+      const fab = document.getElementById('floatingAudioBar');
+      const fabLabel = document.getElementById('fabLabel');
+      const fabPauseBtn = document.getElementById('fabPauseBtn');
+      const fabStopBtn = document.getElementById('fabStopBtn');
+
+      let activePlayer = null;
+      let activeButton = null;
+      let activeButtonOrigHtml = '';
+      let activeKind = ''; // 'card' | 'sentence' | 'clip'
+      let activeLabel = '';
+      let activeRangeStart = 0;
+      let activeRangeEnd = Infinity;
+      let activeLoop = false;
+      let rafId = null;
+      let playNonce = 0;
+      let pendingSeekTarget = null;
+      const loopSet = new Set();
+
+      function fmtRel(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function setPlayerUI(pl, playing) {
+        if (!pl) return;
+        const btn = pl.querySelector('.ap-play');
+        if (btn) {
+          btn.classList.toggle('is-playing', playing);
+          btn.textContent = playing ? '⏸ Dừng' : '▶ Nghe đoạn';
+        }
+      }
+
+      function clearActiveButton() {
+        if (activeButton) {
+          activeButton.classList.remove('is-playing');
+          if (activeButtonOrigHtml) activeButton.textContent = activeButtonOrigHtml;
+          activeButton = null;
+          activeButtonOrigHtml = '';
+        }
+      }
+
+      function clearSpeakingHighlight() {
+        document.querySelectorAll('.sub-line-bi.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      }
+
+      function updateFab(visible, paused) {
+        if (!fab) return;
+        fab.classList.toggle('is-visible', !!visible);
+        if (fabLabel && activeLabel) fabLabel.textContent = activeLabel;
+        if (fabPauseBtn) fabPauseBtn.textContent = paused ? '▶ Tiếp' : '⏸ Tạm dừng';
+      }
+
+      function stopMonitor() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncCardProgress() {
+        if (!activePlayer || !audio) return;
+        const pStart = Number(activePlayer.dataset.start) || 0;
+        const pEnd = Number(activePlayer.dataset.end) || pStart;
+        const dur = Math.max(0.1, pEnd - pStart);
+        const cur = audio.currentTime;
+        const rel = Math.max(0, Math.min(dur, cur - pStart));
+        const fill = activePlayer.querySelector('.ap-progress-fill');
+        if (fill) fill.style.width = ((rel / dur) * 100).toFixed(1) + '%';
+        const timeEl = activePlayer.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = fmtRel(rel) + ' / ' + fmtRel(dur);
+
+        const card = document.getElementById(activePlayer.dataset.cardId);
+        if (card) {
+          const lines = Array.from(card.querySelectorAll('.sub-line-bi'));
+          let matched = null;
+          for (let i = 0; i < lines.length; i++) {
+            const s = Number(lines[i].dataset.start ?? lines[i].dataset.sec) || 0;
+            const e = Number(lines[i].dataset.end) || Infinity;
+            if (cur >= s - 0.05 && cur <= e + 0.05) {
+              matched = lines[i];
+              break;
+            }
+          }
+          lines.forEach(l => l.classList.toggle('is-speaking', l === matched));
+        }
+      }
+
+      function stopAudio(hideBar = true) {
+        playNonce += 1;
+        pendingSeekTarget = null;
+        stopMonitor();
+        if (audio) audio.pause();
+        if (activePlayer) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+        if (hideBar) {
+          updateFab(false, true);
+          activeKind = '';
+        } else {
+          updateFab(true, true);
+        }
+      }
+
+      function tickMonitor() {
+        if (!audio || audio.paused) {
+          rafId = null;
+          return;
+        }
+        if (audio.seeking) {
+          rafId = requestAnimationFrame(tickMonitor);
+          return;
+        }
+        const cur = audio.currentTime;
+        if (pendingSeekTarget !== null) {
+          if (Math.abs(cur - pendingSeekTarget) <= 1.5) {
+            pendingSeekTarget = null;
+          } else {
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+        }
+        if (activeKind === 'card' && activePlayer) {
+          syncCardProgress();
+        } else if (activeKind === 'sentence' && activePlayer) {
+          syncCardProgress();
+        }
+        if (cur >= activeRangeEnd - 0.02) {
+          if (activeKind === 'card' && activeLoop) {
+            pendingSeekTarget = activeRangeStart;
+            audio.currentTime = activeRangeStart;
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+          const finishedPl = activePlayer;
+          const wasCard = activeKind === 'card';
+          stopAudio(true);
+          if (wasCard && finishedPl) {
+            const fill = finishedPl.querySelector('.ap-progress-fill');
+            if (fill) fill.style.width = '100%';
+          }
+          return;
+        }
+        rafId = requestAnimationFrame(tickMonitor);
+      }
+
+      function startPlayback(opts) {
+        if (!audio) return;
+        const {
+          start,
+          end,
+          kind,
+          label,
+          player = null,
+          button = null,
+          stopText = '⏹ Dừng',
+          toggleIfSame = true,
+        } = opts;
+
+        // Clicking the exact same active button/player toggles immediate stop
+        if (toggleIfSame && !audio.paused) {
+          if ((button && button === activeButton) || (!button && player && player === activePlayer && activeKind === 'card')) {
+            stopAudio(true);
+            return;
+          }
+        }
+
+        // Clean up previous state
+        playNonce += 1;
+        const myNonce = playNonce;
+        stopMonitor();
+        if (activePlayer && activePlayer !== player) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+
+        activePlayer = player;
+        activeKind = kind;
+        activeLabel = label || '';
+        activeRangeStart = Math.max(0, Number(start) || 0);
+        activeRangeEnd = (Number(end) > activeRangeStart) ? Number(end) : (audio.duration || Infinity);
+        activeLoop = !!(kind === 'card' && player && loopSet.has(player.dataset.cardId));
+        pendingSeekTarget = activeRangeStart;
+
+        if (button) {
+          activeButton = button;
+          activeButtonOrigHtml = button.textContent || '';
+          button.classList.add('is-playing');
+          button.textContent = stopText;
+        }
+
+        if (player && kind === 'card') {
+          setPlayerUI(player, true);
+        } else if (player) {
+          setPlayerUI(player, false);
+        }
+
+        if (speedSelect) {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        }
+        updateFab(true, false);
+
+        const applySeekAndStart = () => {
+          if (myNonce !== playNonce) return;
+          if (Number(end) <= activeRangeStart && Number.isFinite(audio.duration) && audio.duration > activeRangeStart) {
+            activeRangeEnd = audio.duration;
+          }
+          if (Math.abs(audio.currentTime - activeRangeStart) > 0.12) {
+            try {
+              audio.currentTime = activeRangeStart;
+            } catch (_) {}
+          } else {
+            pendingSeekTarget = null;
+          }
+          stopMonitor();
+          rafId = requestAnimationFrame(tickMonitor);
+        };
+
+        audio.addEventListener('seeked', () => {
+          if (myNonce !== playNonce) return;
+          pendingSeekTarget = null;
+        }, { once: true });
+
+        // Call audio.play() synchronously inside user gesture so iOS Safari unlocks playback
+        if (audio.readyState >= 1) {
+          try {
+            audio.currentTime = activeRangeStart;
+          } catch (_) {}
+          audio.play().then(() => {
+            applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) stopAudio(true);
+          });
+        } else {
+          const onReady = () => {
+            audio.removeEventListener('loadedmetadata', onReady);
+            audio.removeEventListener('canplay', onReady);
+            applySeekAndStart();
+          };
+          audio.addEventListener('loadedmetadata', onReady, { once: true });
+          audio.addEventListener('canplay', onReady, { once: true });
+          audio.play().then(() => {
+            if (audio.readyState >= 1) applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) {
+              audio.removeEventListener('loadedmetadata', onReady);
+              audio.removeEventListener('canplay', onReady);
+              stopAudio(true);
+            }
+          });
+        }
+      }
+
+      if (fabPauseBtn && audio) {
+        fabPauseBtn.addEventListener('click', () => {
+          if (!audio.paused) {
+            audio.pause();
+            stopMonitor();
+            if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, false);
+            updateFab(true, true);
+          } else if (activeKind) {
+            audio.play().then(() => {
+              if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, true);
+              updateFab(true, false);
+              stopMonitor();
+              rafId = requestAnimationFrame(tickMonitor);
+            }).catch(() => {});
+          }
+        });
+      }
+      if (fabStopBtn) {
+        fabStopBtn.addEventListener('click', () => stopAudio(true));
+      }
+
+      players.forEach(pl => {
+        const cardId = pl.dataset.cardId;
+        const pStart = Number(pl.dataset.start) || 0;
+        const pEnd = Number(pl.dataset.end) || pStart;
+        const dur = Math.max(0, pEnd - pStart);
+        const timeEl = pl.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = '00:00 / ' + fmtRel(dur);
+
+        const playBtn = pl.querySelector('.ap-play');
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            const shortTitle = cardEl?.querySelector('.sec-title')?.textContent?.trim() || ('Thẻ ' + num);
+            const resumeStart = (activePlayer === pl && activeKind === 'card' && audio.currentTime >= pStart && audio.currentTime < pEnd - 0.15)
+              ? audio.currentTime
+              : pStart;
+            startPlayback({
+              start: resumeStart,
+              end: pEnd,
+              kind: 'card',
+              label: (num ? 'Thẻ ' + num + ' · ' : '') + shortTitle,
+              player: pl,
+            });
+          });
+        }
+        const loopBtn = pl.querySelector('.ap-loop');
+        if (loopBtn) {
+          loopBtn.addEventListener('click', () => {
+            if (loopSet.has(cardId)) {
+              loopSet.delete(cardId);
+              loopBtn.classList.remove('active');
+              if (activePlayer === pl) activeLoop = false;
+            } else {
+              loopSet.add(cardId);
+              loopBtn.classList.add('active');
+              if (activePlayer === pl) activeLoop = true;
+            }
+          });
+        }
+        const progWrap = pl.querySelector('.ap-progress-wrap');
+        if (progWrap) {
+          progWrap.addEventListener('click', (e) => {
+            const rect = progWrap.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const target = pStart + ratio * dur;
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            startPlayback({
+              start: target,
+              end: pEnd,
+              kind: 'card',
+              label: 'Thẻ ' + num + ' · ' + fmtRel(target),
+              player: pl,
+              toggleIfSame: false,
+            });
+          });
+        }
+      });
+
+      if (speedSelect && audio) {
+        speedSelect.addEventListener('change', () => {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        });
+      }
+
+      if (audio) {
+        audio.addEventListener('ended', () => stopAudio(true));
+      }
+
+      // Single-sentence play buttons (auto-stop at sentence end, click again to stop)
+      document.querySelectorAll('.sub-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const line = btn.closest('.sub-line-bi');
+          const start = Number(btn.dataset.start ?? btn.dataset.sec) || 0;
+          const end = Number(btn.dataset.end) || (start + 8);
+          const card = btn.closest('.lesson-card');
+          const pl = card ? card.querySelector('.audio-player') : null;
+          const tsLbl = btn.dataset.ts || fmtRel(start);
+          const enPreview = line?.querySelector('.sub-en')?.textContent?.trim() || ('Câu ' + tsLbl);
+          startPlayback({
+            start,
+            end,
+            kind: 'sentence',
+            label: '🔊 ' + enPreview.slice(0, 42),
+            player: pl,
+            button: btn,
+            stopText: '⏹ ' + tsLbl,
+          });
+        });
+      });
+
+      // Exact phrase / sentence clip buttons (on vocab cards, glossary, flashcards)
+      document.addEventListener('click', (e) => {
+        const vbtn = e.target.closest('.vocab-play-btn, .vocab-sent-btn');
+        if (!vbtn) return;
+        e.stopPropagation();
+        const isSent = vbtn.classList.contains('vocab-sent-btn');
+        const start = Number(vbtn.dataset.start ?? vbtn.dataset.sec) || 0;
+        const end = Number(vbtn.dataset.end) || (start + (isSent ? 6 : 2));
+        const label = vbtn.dataset.label || (isSent ? 'Nghe cả câu' : 'Nghe cụm từ');
+        startPlayback({
+          start,
+          end,
+          kind: 'clip',
+          label: (isSent ? '💬 ' : '🔊 ') + label,
+          player: null,
+          button: vbtn,
+          stopText: isSent ? '⏹ Dừng câu' : '⏹ Dừng',
+        });
+      });
+
+      // Subtitle mode switching (Song ngữ / Chỉ EN / Nghe chay)
+      function setSubMode(mode) {
+        document.body.classList.remove('submode-en', 'submode-blind');
+        if (mode === 'en') document.body.classList.add('submode-en');
+        if (mode === 'blind') document.body.classList.add('submode-blind');
+        subModeBtns.forEach(b => b.classList.toggle('active', b.dataset.submode === mode));
+        document.querySelectorAll('.sub-line-bi.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+      }
+      subModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => setSubMode(btn.dataset.submode || 'both'));
+      });
+
+      // Click blurred line to reveal/hide in active recall modes
+      document.querySelectorAll('.sub-line-bi').forEach(line => {
+        line.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          if (document.body.classList.contains('submode-en') || document.body.classList.contains('submode-blind')) {
+            line.classList.toggle('is-revealed');
+          }
+        });
+      });
+
+      // Vocab Studio Tabs
+      const studioTabs = Array.from(document.querySelectorAll('.studio-tab'));
+      const studioPanels = Array.from(document.querySelectorAll('.studio-panel'));
+      studioTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.panel;
+          studioTabs.forEach(t => t.classList.toggle('active', t === tab));
+          studioPanels.forEach(p => p.classList.toggle('is-hidden', p.id !== target));
+        });
+      });
+
+      // Master Glossary Search
+      const gSearch = document.getElementById('glossarySearch');
+      const gRows = Array.from(document.querySelectorAll('.glossary-table tbody tr'));
+      if (gSearch) {
+        gSearch.addEventListener('input', () => {
+          const q = normVi(gSearch.value.trim());
+          gRows.forEach(tr => {
+            const ok = !q || normVi(tr.textContent).includes(q);
+            tr.classList.toggle('is-hidden', !ok);
+          });
+        });
+      }
+
+      // Interactive Flashcards
+      const fcDataEl = document.getElementById('vocabFlashcardData');
+      const fcCard = document.getElementById('fcCard');
+      if (!fcDataEl || !fcCard) return;
+
+      let allVocab = [];
+      try { allVocab = JSON.parse(fcDataEl.textContent || '[]'); } catch (_) { allVocab = []; }
+      if (!allVocab.length) return;
+
+      const storeKey = 'yt_vocab_known_' + (fcDataEl.dataset.videoId || 'default');
+      let knownSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+        if (Array.isArray(saved)) knownSet = new Set(saved);
+      } catch (_) {}
+
+      let fcFilter = 'all';
+      let deck = allVocab.slice();
+      let idx = 0;
+
+      const fcTerm = document.getElementById('fcTerm');
+      const fcPos = document.getElementById('fcPos');
+      const fcIpa = document.getElementById('fcIpa');
+      const fcHint = document.getElementById('fcHint');
+      const fcAudioFront = document.getElementById('fcAudioFront');
+      const fcSentFront = document.getElementById('fcSentFront');
+      const fcVi = document.getElementById('fcVi');
+      const fcNuance = document.getElementById('fcNuance');
+      const fcEx = document.getElementById('fcEx');
+      const fcJump = document.getElementById('fcJump');
+      const fcCounter = document.getElementById('fcCounter');
+      const fcProgress = document.getElementById('fcProgress');
+      const fcKnownBtn = document.getElementById('fcKnownBtn');
+
+      function saveKnown() {
+        try { localStorage.setItem(storeKey, JSON.stringify(Array.from(knownSet))); } catch (_) {}
+      }
+
+      function rebuildDeck(keepShuffle) {
+        const base = fcFilter === 'unknown'
+          ? allVocab.filter(v => !knownSet.has(v.id))
+          : allVocab.slice();
+        if (keepShuffle) {
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = base[i]; base[i] = base[j]; base[j] = tmp;
+          }
+        }
+        deck = base;
+        idx = 0;
+        renderCard();
+      }
+
+      function renderCard() {
+        stopAudio(true);
+        const knownCount = allVocab.filter(v => knownSet.has(v.id)).length;
+        if (fcProgress) fcProgress.textContent = knownCount + '/' + allVocab.length + ' đã thuộc';
+        fcCard.classList.remove('is-flipped');
+
+        if (!deck.length) {
+          if (fcTerm) fcTerm.textContent = '🎉 Đã thuộc hết các thẻ!';
+          if (fcPos) fcPos.textContent = 'DONE';
+          if (fcIpa) fcIpa.textContent = '';
+          if (fcHint) fcHint.textContent = 'Chuyển sang “Tất cả” để ôn lại toàn bộ từ vựng.';
+          if (fcCounter) fcCounter.textContent = '0/0';
+          if (fcKnownBtn) fcKnownBtn.classList.remove('active');
+          return;
+        }
+        const item = deck[idx];
+        if (fcTerm) fcTerm.textContent = item.term || '';
+        if (fcPos) fcPos.textContent = item.pos || 'phrase';
+        if (fcIpa) fcIpa.textContent = item.ipa || '';
+        if (fcHint) fcHint.textContent = item.card_title ? ('Ngữ cảnh: ' + item.card_title + ' (' + (item.ts || '') + ')') : '';
+        if (fcAudioFront) {
+          const pStart = Number(item.phrase_start ?? item.sec) || 0;
+          const pEnd = Number(item.phrase_end) || (pStart + 2);
+          fcAudioFront.dataset.start = String(pStart);
+          fcAudioFront.dataset.end = String(pEnd);
+          fcAudioFront.dataset.sec = String(pStart);
+          fcAudioFront.dataset.cardId = item.card_id || '';
+          fcAudioFront.dataset.label = item.term || '';
+          fcAudioFront.textContent = '🔊 Nghe cụm từ';
+        }
+        if (fcSentFront) {
+          const sStart = Number(item.sent_start ?? item.sec) || 0;
+          const sEnd = Number(item.sent_end) || (sStart + 8);
+          fcSentFront.dataset.start = String(sStart);
+          fcSentFront.dataset.end = String(sEnd);
+          fcSentFront.dataset.sec = String(sStart);
+          fcSentFront.dataset.cardId = item.card_id || '';
+          fcSentFront.dataset.label = item.term || '';
+          fcSentFront.textContent = '💬 Nghe cả câu';
+        }
+        if (fcVi) fcVi.textContent = item.vi || '';
+        if (fcNuance) fcNuance.textContent = item.nuance || '';
+        if (fcEx) fcEx.textContent = item.example_en || '';
+        if (fcJump) {
+          fcJump.href = '#' + (item.card_id || '');
+          fcJump.textContent = '↗ Xem thẻ ' + (item.card_num || '');
+        }
+        if (fcCounter) fcCounter.textContent = (idx + 1) + '/' + deck.length;
+        if (fcKnownBtn) {
+          const isK = knownSet.has(item.id);
+          fcKnownBtn.classList.toggle('active', isK);
+          fcKnownBtn.textContent = isK ? '✓ Đã thuộc' : '○ Đánh dấu đã thuộc';
+        }
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcFlipBtn')?.addEventListener('click', () => {
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcPrevBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx - 1 + deck.length) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcNextBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx + 1) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcShuffleBtn')?.addEventListener('click', () => rebuildDeck(true));
+      fcKnownBtn?.addEventListener('click', () => {
+        if (!deck.length) return;
+        const item = deck[idx];
+        if (knownSet.has(item.id)) knownSet.delete(item.id);
+        else knownSet.add(item.id);
+        saveKnown();
+        if (fcFilter === 'unknown' && knownSet.has(item.id)) {
+          deck.splice(idx, 1);
+          if (idx >= deck.length) idx = 0;
+        }
+        renderCard();
+      });
+      document.querySelectorAll('.fc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fcFilter = btn.dataset.fcFilter || 'all';
+          document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          rebuildDeck(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('open')) return;
+        const rect = fcCard.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (e.code === 'Space' && inView) {
+          e.preventDefault();
+          stopAudio(true);
+          fcCard.classList.toggle('is-flipped');
+        }
+      });
+
+      renderCard();
+    })();
+</script>
+</body>
+</html>

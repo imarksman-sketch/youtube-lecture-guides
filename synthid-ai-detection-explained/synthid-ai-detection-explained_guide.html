@@ -1,0 +1,3451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lecture Guides" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="data:," />
+  <title>Cách thực sự phát hiện nội dung do AI tạo (Giải thích SynthID)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-blue-bg: #eff6ff;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --yt-red: #dc2626;
+      --yt-red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --slate: #334155;
+      --slate-bg: #e2e8f0;
+      --viewer-bg: #0b0e14;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .box-notes code {
+      background: rgba(4, 120, 87, 0.1);
+      border-color: rgba(4, 120, 87, 0.22);
+      color: #064e3b;
+    }
+    .tldr-box code, .ch-summary code {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 24px 24px 20px;
+      border-bottom: 3px solid #ef4444;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.8vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .topbar .meta { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-back-lib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-back-lib:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-yt-main {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-yt-main:hover { background: #dc2626; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-print {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #fde047; }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+    .nav-tools {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 150px;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: #e2e8f0; color: #0f172a; }
+    .filter-group { display: inline-flex; gap: 6px; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .filter-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #f8fafc;
+    }
+    .filter-btn[data-filter="must"].active {
+      background: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chapter-select {
+      max-width: 215px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .chapter-select:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .empty-state.visible { display: block; }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .triage-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dc2626;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .triage-card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .tldr-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .triage-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .triage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .triage-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .triage-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .col-ch-time { white-space: nowrap; width: 125px; }
+    .mono-ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12.5px; }
+    .sub-dur { font-size: 11.5px; color: var(--text-muted); }
+    .ch-summary { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+    .col-ch-prio { white-space: nowrap; width: 115px; }
+    .prio-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .prio-must { background: #dcfce7; color: #166534; }
+    .prio-skim { background: #fef3c7; color: #92400e; }
+    .prio-opt { background: #f1f5f9; color: #475569; }
+    .col-ch-act { white-space: nowrap; width: 175px; }
+    .tbl-btn {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-right: 4px;
+    }
+    .tbl-jump { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid #bfdbfe; }
+    .tbl-jump:hover { background: #dbeafe; }
+    .tbl-yt { background: var(--yt-red-bg); color: var(--yt-red); border: 1px solid #fecaca; }
+    .tbl-yt:hover { background: #fee2e2; }
+    .tbl-muted { font-size: 11.5px; color: #94a3b8; margin-right: 6px; }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 1.08fr);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .lesson-card.is-hidden { display: none; }
+    .col-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+    .box-summary { padding: 20px 22px 18px; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-slate { background: var(--slate-bg); color: var(--slate); }
+    .dur-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .yt-pill {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yt-red);
+      background: var(--yt-red-bg);
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-pill:hover { background: #fee2e2; }
+    .sec-title { margin: 0 0 2px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+    .sec-subtitle { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 6px;
+    }
+    .notes-label { color: var(--accent-emerald); margin-top: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-blue { background: var(--accent-blue); }
+    .dot-emerald { background: var(--accent-emerald); }
+    .dot-slate { background: #475569; }
+    .summary-list {
+      margin: 0 0 14px;
+      padding: 12px 14px 12px 28px;
+      background: var(--accent-blue-bg);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+    .summary-list li + li { margin-top: 6px; }
+    .transcript-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .transcript-toggle {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+    }
+    .transcript-toggle::-webkit-details-marker { display: none; }
+    .transcript-toggle:hover { background: #f1f5f9; }
+    .toggle-left { display: inline-flex; align-items: center; gap: 7px; }
+    .toggle-hint { font-size: 12px; font-weight: 600; color: var(--accent-blue); }
+    .transcript-box[open] .toggle-hint { display: none; }
+    .transcript-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 420px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-size: 13.7px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .sub-ts {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      text-decoration: none;
+    }
+    .sub-ts:hover { background: #dbeafe; text-decoration: underline; }
+    .box-notes {
+      padding: 14px 22px 16px;
+      background: var(--accent-emerald-bg);
+      border-top: 1px solid var(--accent-emerald-border);
+    }
+    .notes-list { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: #064e3b; }
+    .notes-list li + li { margin-top: 6px; }
+    .col-media {
+      background: var(--viewer-bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+    .viewer-frame { width: 100%; display: flex; flex-direction: column; gap: 10px; position: sticky; top: calc(var(--nav-h, 56px) + 14px); }
+    .viewer-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plane-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .zoom-btn {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .frame-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+    }
+    .viewer-slide { display: none; }
+    .viewer-slide.is-active { display: block; }
+    .viewer-topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .viewer-nav-group { display: inline-flex; align-items: center; gap: 4px; }
+    .viewer-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .viewer-nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .viewer-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 3px;
+    }
+    .viewer-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      scrollbar-width: thin;
+    }
+    .viewer-thumb {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      color: #cbd5e1;
+      max-width: 118px;
+    }
+    .viewer-thumb:hover { background: rgba(255, 255, 255, 0.14); }
+    .viewer-thumb.is-active {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+    }
+    .viewer-thumb img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .viewer-thumb span {
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
+    }
+    .img-caption { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; text-align: center; }
+    .references-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .references-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .references-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-muted); }
+    .references-list li + li { margin-top: 6px; }
+    .references-list a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    .footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    /* ===== English Study Mode Styles ===== */
+    .mode-pill-group {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .sub-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-right: 1px solid #e2e8f0;
+    }
+    .sub-mode-btn:last-child { border-right: none; }
+    .sub-mode-btn.active { background: #4338ca; color: #fff; }
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .speed-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .audio-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin: 12px 0 8px;
+    }
+    .ap-play {
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+    .ap-play:hover { background: #2563eb; }
+    .ap-play.is-playing { background: #ef4444; }
+    .ap-progress-wrap {
+      flex: 1 1 120px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .ap-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #facc15;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .ap-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .ap-loop {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-loop.active {
+      background: #facc15;
+      border-color: #facc15;
+      color: #0f172a;
+    }
+    .vocab-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+    }
+    .vocab-label {
+      color: #4338ca;
+      margin-bottom: 8px;
+    }
+    .dot-indigo { background: #4338ca; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .vocab-item {
+      background: #fff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .vocab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .vocab-term { font-weight: 800; color: #1e1b4b; font-size: 13.5px; }
+    .vocab-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #64748b; }
+    .vocab-pos {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .vocab-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .vocab-play-btn {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-play-btn:hover { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .vocab-vi { color: #0f172a; font-weight: 600; }
+    .vocab-nuance { color: #475569; font-size: 12.2px; margin-top: 2px; }
+    .bilingual-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .bilingual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #eef2ff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #312e81;
+    }
+    .bilingual-body {
+      padding: 6px 10px 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line-bi {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sub-line-bi:last-child { border-bottom: none; }
+    .sub-line-bi.is-speaking {
+      background: #dbeafe;
+      box-shadow: inset 3px 0 0 #1d4ed8;
+    }
+    .sub-line-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-top: 2px;
+    }
+    .sub-play-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-play-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sub-yt-mini {
+      font-size: 11px;
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 700;
+      padding-left: 4px;
+    }
+    .sub-en {
+      font-size: 13.6px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.48;
+    }
+    .sub-vi {
+      font-size: 12.8px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    mark.vocab-hl {
+      background: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    body.submode-en .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(5px);
+      opacity: 0.45;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-en,
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(6px);
+      opacity: 0.38;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-en .sub-line-bi,
+    body.submode-blind .sub-line-bi { cursor: pointer; }
+    .sub-reveal-hint {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    /* Vocab Studio (Flashcards + Master Glossary) */
+    .vocab-studio {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .vocab-studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vocab-studio-head h2 { margin: 4px 0 0; font-size: 21px; font-weight: 800; }
+    .studio-tabs { display: flex; gap: 6px; }
+    .studio-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab.active { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .studio-panel.is-hidden { display: none; }
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .fc-progress {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .fc-card {
+      position: relative;
+      min-height: 250px;
+      border-radius: 14px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.08);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #a7f3d0;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .fc-term { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #1e1b4b; margin: 8px 0 4px; }
+    .fc-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .fc-hint { font-size: 13px; color: #64748b; max-width: 540px; margin-top: 6px; font-style: italic; }
+    .fc-vi-main { font-size: 20px; font-weight: 800; color: #064e3b; margin-bottom: 6px; }
+    .fc-nuance { font-size: 13.8px; color: #334155; margin-bottom: 8px; }
+    .fc-ex {
+      font-size: 13px;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.8);
+      border-left: 3px solid #047857;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      width: 100%;
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .fc-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fc-btn:hover { background: #f1f5f9; }
+    .fc-btn-primary { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .fc-btn-primary:hover { background: #3730a3; }
+    .fc-btn-known.active { background: #047857; border-color: #047857; color: #fff; }
+    .fc-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 72px; text-align: center; }
+    .glossary-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .glossary-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+    .glossary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .glossary-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .glossary-table tr:last-child td { border-bottom: none; }
+    .glossary-table tr.is-hidden { display: none; }
+    .vocab-play-btn.is-playing, .sub-play-btn.is-playing {
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+    }
+    .vocab-sent-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-sent-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .vocab-sent-btn.is-playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .fc-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+    }
+    .fc-audio-btn {
+      margin-left: 0 !important;
+      font-size: 12.5px !important;
+      padding: 5px 13px !important;
+      border-radius: 8px !important;
+    }
+    .floating-audio-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px 8px 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(8px);
+      max-width: min(92vw, 440px);
+    }
+    .floating-audio-bar.is-visible { display: flex; }
+    .fab-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .fab-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fab-pause { background: #3b82f6; color: #fff; }
+    .fab-pause:hover { background: #2563eb; }
+    .fab-stop { background: #ef4444; color: #fff; }
+    .fab-stop:hover { background: #dc2626; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1120px; width: 100%; text-align: center; }
+    .lightbox-inner img { max-height: 78vh; max-width: 100%; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-title { color: #f8fafc; font-size: 14px; font-weight: 700; }
+    .lb-yt {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lightbox-cap { color: #cbd5e1; font-size: 13.5px; margin-top: 10px; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .lesson-card { grid-template-columns: 1fr; }
+      .col-text { border-right: none; border-bottom: 1px solid var(--border); }
+      .viewer-frame { position: static; }
+      .filter-count { margin-left: 0; }
+    }
+    @media (max-width: 768px) {
+      .search-input, .chapter-select, .speed-select, .glossary-search { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: max(18px, env(safe-area-inset-top)) 14px 16px; }
+      .topbar-actions { width: 100%; gap: 8px; }
+      .btn-back-lib, .btn-yt-main, .btn-secondary, .btn-print { padding: 8px 11px; font-size: 13px; }
+      .nav-bar { position: static; padding: 10px 12px 8px; }
+      .container { margin: 14px auto 40px; padding: 0 10px; gap: 16px; }
+      .triage-card, .vocab-studio, .references-card { padding: 16px 14px; }
+      .box-summary { padding: 14px 14px 12px; }
+      .box-notes { padding: 12px 14px; }
+      .col-media { padding: 12px; }
+      .sec-title { font-size: 17px; }
+      .yt-pill { margin-left: 0; }
+      .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .ap-play, .ap-loop, .viewer-nav-btn, .zoom-btn { min-height: 32px; padding: 4px 9px; }
+      .floating-audio-bar { left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: none; justify-content: space-between; }
+      .fab-label { max-width: 48vw; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; font-size: 11.5px; }
+      .nav-bar, .topbar-actions, .btn-back-lib, .zoom-btn, .lightbox, .toggle-hint, .empty-state, .audio-player, .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .fc-toolbar, .fc-stage, .fc-controls, .studio-tabs, .glossary-search, .sub-reveal-hint, .floating-audio-bar, .viewer-nav-group, .viewer-thumbs { display: none !important; }
+      .studio-panel.is-hidden { display: block !important; }
+      body.submode-en .sub-vi, body.submode-blind .sub-en, body.submode-blind .sub-vi { filter: none !important; opacity: 1 !important; }
+      .bilingual-body { max-height: none; overflow: visible; }
+      .viewer-frame { position: static; }
+      .topbar { padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0; padding: 0; gap: 14px; }
+      .triage-card, .lesson-card, .references-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .lesson-card { grid-template-columns: 1.15fr 1.05fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .lesson-card.is-hidden { display: grid !important; }
+      .transcript-body { max-height: none; overflow: visible; }
+    }
+</style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="kicker">Google Cloud Tech · Thủy vân AI (SynthID)</span>
+        <h1>Cách thực sự phát hiện nội dung do AI tạo (Giải thích SynthID)</h1>
+        <p class="meta">Google Cloud Tech · Thời lượng: 16:32 · Đầy đủ toàn bộ video (00:00 – 16:32) · 15 chương gốc · 4 loại dữ liệu (Ảnh, Âm thanh, Video, Văn bản)</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-back-lib" href="../index.html">← Thư viện</a>
+        <a class="btn-yt-main" href="https://www.youtube.com/watch?v=JG828EQl9gg" target="_blank" rel="noopener">▶ Mở video gốc YouTube</a>
+        <button type="button" class="btn-secondary" id="btnToggleAllSubs" onclick="toggleAllTranscripts()">📖 Mở tất cả phụ đề</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Điều hướng &amp; lọc bài giảng">
+    <div class="nav-tools">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="guideSearch" class="search-input" type="search" placeholder="Tìm tiêu đề, ý chính, từ vựng, phụ đề... (nhấn /)" autocomplete="off" />
+        <button type="button" id="btnClearSearch" class="search-clear" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Lọc mức độ ưu tiên">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả (19)</button>
+        <button type="button" class="filter-btn" data-filter="must">★ Rất đáng xem (11)</button>
+      </div>
+      
+      <select id="chapterJump" class="chapter-select" aria-label="Nhảy nhanh tới chương hoặc mục"><option value="">📑 Nhảy nhanh (15 chương)...</option><option value="#triage">★ Bản đồ lọc nhanh</option><option value="#sec-01">01. DSLR thật vs. AI: bài kiểm tra thủy vân ẩn (00:00)</option><option value="#sec-03">02. Vì sao cắt xén &amp; bộ lọc không xóa được SynthID ảnh (01:17)</option><option value="#sec-05">03. Dấu hiệu thị giác nhận biết ảnh AI (02:36)</option><option value="#sec-06">04. Giấu dấu vân tay số nơi tai người không nghe thấy (03:35)</option><option value="#sec-07">05. Vì sao giọng AI không cần thở (và dấu hiệu âm thanh/nhạc) (04:16)</option><option value="#sec-09">06. Vì sao gắn thủy vân cho video là cơn ác mộng (06:09)</option><option value="#sec-11">07. Bắt deepfake 2 giây chèn trong bản tin thật (07:52)</option><option value="#sec-12">08. Quy tắc 10 giây và các dấu hiệu video AI (08:24)</option><option value="#sec-14">09. Gắn thủy vân văn bản thuần túy bằng toán học (10:13)</option><option value="#sec-16">10. Vì sao chỉnh sửa làm yếu thủy vân văn bản (13:15)</option><option value="#sec-17">11. Dấu gạch ngang dài (em dash) &amp; dấu hiệu văn viết AI (14:32)</option><option value="#sec-18">12. Tiết lộ đáp án: bức ảnh nào là AI? (14:52)</option><option value="#sec-19">13. Giới hạn: những gì SynthID không nhìn thấy (15:16)</option><option value="#sec-19">14. Kiểm tra ảnh, video &amp; âm thanh miễn phí (15:33)</option><option value="#sec-19">15. Tích hợp phát hiện ảnh SynthID vào ứng dụng (15:59)</option></select>
+      <span class="filter-count" id="filterCount">19/19 thẻ</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+        <section class="triage-card" id="triage">
+          <div class="triage-head">
+            <div>
+              <span class="triage-kicker">BẢN ĐỒ LỌC NHANH · ĐỌC TRONG 1 PHÚT</span>
+              <h2>Video này có đáng xem không? Nên nhảy thẳng tới đoạn nào?</h2>
+            </div>
+          </div>
+          <div class='tldr-box'><div class='tldr-row'><strong>Đánh giá nhanh:</strong> <strong>Rất đáng xem</strong> để hiểu rõ cơ chế <strong>SynthID</strong> của Google DeepMind hoạt động thế nào trên cả <strong>4 định dạng dữ liệu</strong> (ảnh, âm thanh, video, văn bản) và lý do chúng tồn tại bền vững trước cắt xén, bộ lọc hay nén file. Điểm sáng nhất là cách giải thích trực quan về <strong>nhiễu vi mô điểm ảnh</strong>, <strong>che lấp tâm lý âm học</strong>, <strong>thủy vân không-thời gian cho video</strong> và <strong><code>g-values</code> trong văn bản</strong>.</div><div class='tldr-row'><strong>Nên xem nếu:</strong> Người dùng AI/công nghệ muốn hiểu bản chất cách phát hiện nội dung AI đáng tin cậy; nhà sáng tạo nội dung và người kiểm chứng thông tin cần phân biệt media thật–giả; lập trình viên quan tâm đến công cụ miễn phí <code>synthid.com</code>, API phát hiện ảnh SynthID và mã nguồn mở SynthID-Text.</div><div class='tldr-row'><strong>Có thể lướt/bỏ qua:</strong> Có thể lướt nhanh thử thách hai bức ảnh mở đầu (<code>00:00–00:59</code>), các mẹo nhận diện bằng mắt/tai (dễ lỗi thời theo thế hệ mô hình: <code>02:36–03:35</code>, <code>04:16–06:09</code>, <code>08:24–10:13</code>) và 4 dấu hiệu văn viết AI quen thuộc (<code>14:32–15:16</code>). Nếu ít thời gian, hãy xem thẳng các chương gắn nhãn <strong>Rất đáng xem</strong>.</div></div>
+          
+            <div class="triage-table-wrap">
+              <table class="triage-table">
+                <thead>
+                  <tr>
+                    <th>Mốc giờ</th>
+                    <th>Chương &amp; Nội dung chính</th>
+                    <th>Mức độ</th>
+                    <th>Đi tới</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+              <td class="col-ch-time"><span class="mono-ts">00:00 – 01:17</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>DSLR thật vs. AI: bài kiểm tra thủy vân ẩn</strong><div class="ch-summary">Thử thách phân biệt 2 bức ảnh đầu video và giới thiệu SynthID: hai mô hình AI chơi trò trốn tìm để nhúng dấu vân tay số vô hình ngay khi tạo nội dung.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-01">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=0s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:17 – 02:36</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Vì sao cắt xén &amp; bộ lọc không xóa được SynthID ảnh</strong><div class="ch-summary">Cơ chế nhiễu vi mô điểm ảnh (pixel perturbations) không thể thấy bằng mắt thường nhưng nổi bật với mạng nơ-ron, bền trước crop, filter, đổi độ phân giải và nén JPEG.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-03">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=77s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">02:36 – 03:35</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Dấu hiệu thị giác nhận biết ảnh AI</strong><div class="ch-summary">Nhận diện lỗi bất đối xứng, vân không chủ đích trên ảnh Nano Banana và tông ám vàng đặc trưng của nhiều ảnh sinh bởi AI.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-05">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=156s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">03:35 – 04:16</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Giấu dấu vân tay số nơi tai người không nghe thấy</strong><div class="ch-summary">Tai người cực nhạy với lệch pha nhưng SynthID chèn mẫu thủy vân vào dải tần bị che lấp bởi âm thanh lớn hơn xung quanh.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-06">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=215s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">04:16 – 06:09</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Vì sao giọng AI không cần thở (và dấu hiệu âm thanh/nhạc)</strong><div class="ch-summary">Giọng AI thiếu nhịp thở tự nhiên, lệch cảm xúc, thiếu tạp âm nền; nhạc AI bị vang đục (muddy reverb) và nhạc cụ dính chùm trên cùng một spectrogram.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-07">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=256s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">06:09 – 07:52</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Vì sao gắn thủy vân cho video là cơn ác mộng</strong><div class="ch-summary">Mạng không-thời gian (spatio-temporal) đồng bộ thủy vân theo vector chuyển động, gắn tách biệt trên cả hình lẫn tiếng và huấn luyện đối kháng với nén mạng xã hội.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-09">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=369s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">07:52 – 08:24</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Bắt deepfake 2 giây chèn trong bản tin thật</strong><div class="ch-summary">Ví dụ giả mạo biên tập viên tin tức Pooja Shali; trình phát hiện SynthID hoạt động dọc timeline như máy đo EKG để chỉ rõ khoảnh khắc chuyển từ thật sang AI.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-11">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=472s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">08:24 – 10:13</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Quy tắc 10 giây và các dấu hiệu video AI</strong><div class="ch-summary">Kiểm tra ngữ cảnh, độ nhấp nháy vân tóc/vải, phản xạ giác mạc lệch nhau giữa hai mắt, tay xuyên vật thể, video quay ban đêm và độ dài tròn 10 giây.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-12">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=504s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">10:13 – 13:15</span><br><span class="sub-dur">~3 phút</span></td>
+              <td class="col-ch-title"><strong>Gắn thủy vân văn bản thuần túy bằng toán học</strong><div class="ch-summary">Dùng chuỗi số giả ngẫu nhiên (<code>g-values</code>) từ ngữ cảnh liền trước + khóa mật mã bí mật để tinh chỉnh xác suất chọn token kế tiếp mà không đổi nghĩa.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-14">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=613s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">13:15 – 14:32</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Vì sao chỉnh sửa làm yếu thủy vân văn bản</strong><div class="ch-summary">Văn bản là dữ liệu rời rạc entropy thấp (~200 từ ≈ 250 token), nhạy cảm nhất với chỉnh sửa; mã nguồn (code) thậm chí entropy thấp hơn nên thường không gắn thủy vân.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-16">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=795s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">14:32 – 14:52</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Dấu gạch ngang dài (em dash) &amp; dấu hiệu văn viết AI</strong><div class="ch-summary">4 mẹo nhận diện nhanh bằng mắt thường: dấu gạch ngang dài (em dash), liệt kê cụm 3, cấu trúc 'không phải X mà là Y' và lạm dụng emoji.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-opt">Tùy chọn</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-17">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=872s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">14:52 – 15:16</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Tiết lộ đáp án: bức ảnh nào là AI?</strong><div class="ch-summary">Ảnh bên trái tạo bằng Nano Banana, ảnh bên phải chụp bằng DSLR; vì sao thủy vân có độ đặc hiệu cao hơn hẳn mẹo nhận diện thủ công.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-opt">Tùy chọn</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-18">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=892s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">15:16 – 15:33</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Giới hạn: những gì SynthID không nhìn thấy</strong><div class="ch-summary">SynthID chỉ phát hiện được nội dung từ các mô hình có nhúng thủy vân lúc khởi tạo; không phát hiện được ảnh/video từ mô hình mã nguồn mở không gắn thủy vân.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-19">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=916s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">15:33 – 15:59</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Kiểm tra ảnh, video &amp; âm thanh miễn phí</strong><div class="ch-summary">Có thể kiểm tra miễn phí tại <code>synthid.com</code> hoặc hỏi trực tiếp Gemini (hỗ trợ cả một số công cụ đối tác như tạo ảnh OpenAI).</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-19">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=933s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">15:59 – 16:32</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Tích hợp phát hiện ảnh SynthID vào ứng dụng</strong><div class="ch-summary">Gemini Platform API cung cấp SynthID API cho phát hiện ảnh (early preview) cùng tài liệu hướng dẫn và kho GitHub tham khảo.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-19">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=959s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+        </section>
+    <div class="empty-state" id="emptyState">Không tìm thấy thẻ nào khớp với từ khóa hoặc bộ lọc hiện tại.</div>
+    <article class="lesson-card" id="sec-01" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">01</span>
+                <span class="badge badge-slate">MỞ ĐẦU</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 59s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=0s" target="_blank" rel="noopener" title="Mở video gốc tại 00:00">▶ Xem YouTube (00:00 – 00:59) ↗</a>
+              </div>
+              <h2 class="sec-title">Thử thách DSLR thật vs. AI &amp; bài toán phát hiện hiện đại</h2>
+              <p class="sec-subtitle">Vì sao không thể chỉ trông chờ vào lỗi &#x27;dư ngón tay&#x27; như vài năm trước</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Mở đầu đặt câu hỏi trực quan: một trong hai ảnh là ảnh chụp <strong>DSLR thật</strong>, ảnh còn lại do <strong>AI tạo sinh (generative AI)</strong> thực hiện.</li>
+<li>Những lỗi cổ điển như <strong>thừa ngón tay (extra fingers)</strong> hay hiệu ứng <strong>thung lũng kỳ lạ (uncanny valley)</strong> ngày càng khó thấy khi mô hình AI tiến bộ nhanh.</li>
+<li>Phát hiện AI hiện đại bắt đầu ngay <strong>tại thời điểm mô hình sinh nội dung</strong> thông qua <strong>thủy vân ẩn (invisible watermarking)</strong>.</li>
+<li>Video phân tích cách <strong>SynthID</strong> (công cụ miễn phí của Google DeepMind) vận hành trên 4 định dạng chính: <strong>ảnh, âm thanh, văn bản và video</strong>, kèm mẹo nhận biết bằng mắt và tai.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 00:00 – 00:59)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=0s" target="_blank" rel="noopener" title="Mở YouTube tại 00:00">[00:00]</a><span class="sub-txt">Hãy nhìn hai bức ảnh trên màn hình. Một bức được tạo bằng AI tạo sinh (generative AI). Bức còn lại được chụp bằng máy ảnh DSLR. Bạn có đoán ra bức nào là bức nào không? Chúng tôi sẽ tiết lộ đáp án ở cuối video, nhưng có lẽ lúc đó bạn chẳng cần đến chúng tôi nữa. Vài năm trước, bạn có thể soi lỗi thừa ngón tay hoặc những chi tiết lệch lạc kiểu thung lũng kỳ lạ (uncanny valley) để nhận ra ảnh AI.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=20s" target="_blank" rel="noopener" title="Mở YouTube tại 00:20">[00:20]</a><span class="sub-txt">Gần đây các mô hình đã giỏi hơn rất nhiều. Vậy làm thế nào chúng ta thực sự phát hiện được hình ảnh, âm thanh hay văn bản có phải do AI tạo ra hay không? Công nghệ phát hiện AI hiện đại bắt đầu từ rất lâu trước khi bạn nhìn thấy bức ảnh. Nó thực sự diễn ra ngay tại khoảnh khắc mô hình tạo nội dung thông qua thủy vân ẩn (invisible watermarking).</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=40s" target="_blank" rel="noopener" title="Mở YouTube tại 00:40">[00:40]</a><span class="sub-txt">Hôm nay, chúng tôi sẽ mổ xẻ cách SynthID — mô hình gắn thủy vân miễn phí của Google DeepMind — hoạt động trên cả bốn định dạng lớn: hình ảnh, âm thanh, văn bản và video. Chúng tôi cũng sẽ chia sẻ vài mẹo giúp bạn dùng chính mắt và tai của mình để nhận diện nội dung do AI tạo ra.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-01" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">00:00 – 00:59</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-01')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-01" src="frames/scene_01.webp" alt="Thử thách DSLR thật vs. AI &amp; bài toán phát hiện hiện đại - 00:00 – 00:59" class="frame-img viewer-slide is-active" data-sec-id="sec-01" data-global-idx="0" data-title="Thử thách DSLR thật vs. AI &amp; bài toán phát hiện hiện đại" data-tag="00:00 – 00:59" data-caption="Hai bức ảnh cung điện bên mặt hồ đặt cạnh nhau ở mở đầu video: một chụp bằng máy ảnh DSLR, một do AI tạo (đáp án được tiết lộ ở cuối video)." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=0s" data-ts="00:00 – 00:59" onclick="openLightbox(0)" />
+              </div>
+              <p class="img-caption" id="cap-sec-01">Hai bức ảnh cung điện bên mặt hồ đặt cạnh nhau ở mở đầu video: một chụp bằng máy ảnh DSLR, một do AI tạo (đáp án được tiết lộ ở cuối video).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-02" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">02</span>
+                <span class="badge badge-blue">KIẾN TRÚC LÕI</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 18s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=59s" target="_blank" rel="noopener" title="Mở video gốc tại 00:59">▶ Xem YouTube (00:59 – 01:17) ↗</a>
+              </div>
+              <h2 class="sec-title">SynthID là gì? Trò &#x27;trốn tìm&#x27; giữa hai mô hình AI</h2>
+              <p class="sec-subtitle">Một mô hình giấu mẫu toán học, một mô hình rèn luyện để phát hiện dù bị biến dạng</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>SynthID</strong> đóng vai trò như một <strong>dấu vân tay số vô hình (invisible digital fingerprint)</strong> gắn trực tiếp vào nội dung.</li>
+<li>Được thiết kế qua <strong>hai mô hình AI</strong> phối hợp kiểu trò chơi <strong>trốn tìm (hide and seek)</strong>: mô hình 1 dệt mẫu toán học ẩn vào tệp, mô hình 2 cố gắng tìm lại mẫu đó.</li>
+<li>Quá trình đồng huấn luyện giúp dấu vân tay vẫn tồn tại ngay cả khi tệp bị <strong>nén, chỉnh sửa hoặc làm biến dạng</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:59 – 01:17)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=59s" target="_blank" rel="noopener" title="Mở YouTube tại 00:59">[00:59]</a><span class="sub-txt">SynthID là một dấu vân tay số vô hình do hai mô hình AI cùng chơi trò trốn tìm tạo ra. Một mô hình dệt một mẫu toán học ẩn vào bên trong tệp. Trong khi mô hình thứ hai cố gắng bắt lấy mẫu đó. Ngay cả khi ai đó nén, chỉnh sửa hoặc làm biến dạng tệp.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Bản chất kỹ thuật:</strong> Cách ví von trò 'trốn tìm' mô tả mô hình <strong>huấn luyện đối kháng (adversarial training)</strong> giữa bộ mã hóa (encoder/embedder) và bộ phát hiện (detector), trong đó các phép biến đổi như cắt xén, làm mờ, nén lossy được đưa thẳng vào vòng lặp huấn luyện để ép dấu vân tay sống sót.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-02" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">00:59 – 01:17</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-02')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-02" src="frames/scene_02.webp" alt="SynthID là gì? Trò &#x27;trốn tìm&#x27; giữa hai mô hình AI - 00:59 – 01:17" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-02" data-global-idx="1" data-title="SynthID là gì? Trò &#x27;trốn tìm&#x27; giữa hai mô hình AI" data-tag="00:59 – 01:17" data-caption="Minh họa hai mô hình của SynthID: Model 1 (nhúng dấu vân tay số) và Model 2 (kiểm tra &amp; phát hiện) phối hợp xuyên suốt quá trình nén, chỉnh sửa hay làm biến dạng tệp." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=59s" data-ts="00:59 – 01:17" onclick="openLightbox(1)" />
+              </div>
+              <p class="img-caption" id="cap-sec-02">Minh họa hai mô hình của SynthID: Model 1 (nhúng dấu vân tay số) và Model 2 (kiểm tra &amp; phát hiện) phối hợp xuyên suốt quá trình nén, chỉnh sửa hay làm biến dạng tệp.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-03" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">03</span>
+                <span class="badge badge-blue">HÌNH ẢNH</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 57s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=77s" target="_blank" rel="noopener" title="Mở video gốc tại 01:17">▶ Xem YouTube (01:17 – 02:14) ↗</a>
+              </div>
+              <h2 class="sec-title">SynthID cho Ảnh: Nhiễu vi mô điểm ảnh (pixel perturbations)</h2>
+              <p class="sec-subtitle">Lợi dụng điểm mù của thị giác người để giấu tín hiệu rõ rệt trước mạng nơ-ron</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Thủy vân truyền thống (logo đóng dấu) dễ dàng biến mất khi <strong>cắt ảnh (crop)</strong>, còn <strong>siêu dữ liệu (metadata)</strong> cũng rất dễ bị chỉnh sửa hoặc xóa sạch.</li>
+<li>Mắt người giỏi phát hiện thay đổi lớn nhưng kém nhạy với biến thiên sắc độ cực nhỏ (ví dụ một điểm ảnh xanh hơn 0,1% so với điểm bên cạnh).</li>
+<li>SynthID không thêm 'màu vô hình' mà khẽ dịch chuyển giá trị màu của các <strong>điểm ảnh sẵn có (pixel perturbations)</strong>.</li>
+<li>Những vi dịch chuyển này quá nhỏ để mắt người xử lý, nhưng lại <strong>nổi bật như biển hiệu đèn neon</strong> đối với mạng nơ-ron đã qua huấn luyện.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 01:17 – 02:14)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=77s" target="_blank" rel="noopener" title="Mở YouTube tại 01:17">[01:17]</a><span class="sub-txt">Hãy bắt đầu với hình ảnh. Thủy vân truyền thống vốn nhìn thấy được, giống như một logo đóng dấu đè lên ảnh. Nếu bạn cắt ảnh, logo sẽ mất. Không chỉ có thể cắt bỏ thủy vân, việc thao túng siêu dữ liệu (metadata) của ảnh cũng khá dễ dàng.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=92s" target="_blank" rel="noopener" title="Mở YouTube tại 01:32">[01:32]</a><span class="sub-txt">Smitha, chúng ta giải quyết việc này ra sao? Hãy nghĩ về cách máy tính xử lý dữ liệu điểm ảnh. Mắt bạn rất giỏi phát hiện thay đổi lớn. Nhưng lại rất tệ trong việc nhận ra biến thiên sắc độ li ti. Đúng vậy. Ví dụ một pixel chỉ hơi xanh hơn một phần nhỏ của phần trăm so với pixel kế bên, não chúng ta sẽ tự làm mịn nó đi.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=112s" target="_blank" rel="noopener" title="Mở YouTube tại 01:52">[01:52]</a><span class="sub-txt">Chính xác. Và đó chính là kẽ hở được khai thác. SynthID không thêm vào những màu sắc vô hình. Nó khẽ dịch chuyển giá trị màu của các điểm ảnh hiện có. Những thay đổi này gọi là nhiễu vi mô (perturbations). Về mặt toán học chúng quá nhỏ để mắt người xử lý, nhưng với một mạng nơ-ron đã huấn luyện, chúng nổi bật như một tấm biển đèn neon.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Phân biệt với siêu dữ liệu (EXIF/C2PA):</strong> Siêu dữ liệu gắn ở phần header tệp nên thường tự rớt mất khi chụp màn hình hoặc đăng lên mạng xã hội. Ngược lại, nhiễu vi mô nằm ngay trong ma trận điểm ảnh nên đi theo bức ảnh qua nhiều lớp chỉnh sửa.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-03" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">01:17 – 02:14</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-03')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-03" src="frames/scene_03.webp" alt="SynthID cho Ảnh: Nhiễu vi mô điểm ảnh (pixel perturbations) - 01:17 – 02:14" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-03" data-global-idx="2" data-title="SynthID cho Ảnh: Nhiễu vi mô điểm ảnh (pixel perturbations)" data-tag="01:17 – 02:14" data-caption="Minh họa phóng đại các nhiễu vi mô điểm ảnh (pixel perturbations) trên bức ảnh chú mèo đen: mắt người không nhận ra nhưng mạng nơ-ron thấy nổi bật như biển hiệu đèn neon." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=77s" data-ts="01:17 – 02:14" onclick="openLightbox(2)" />
+              </div>
+              <p class="img-caption" id="cap-sec-03">Minh họa phóng đại các nhiễu vi mô điểm ảnh (pixel perturbations) trên bức ảnh chú mèo đen: mắt người không nhận ra nhưng mạng nơ-ron thấy nổi bật như biển hiệu đèn neon.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-04" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">04</span>
+                <span class="badge badge-teal">ĐỘ BỀN ẢNH</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 22s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=134s" target="_blank" rel="noopener" title="Mở video gốc tại 02:14">▶ Xem YouTube (02:14 – 02:36) ↗</a>
+              </div>
+              <h2 class="sec-title">Ảnh qua cắt xén, bộ lọc, nén JPEG có mất SynthID không?</h2>
+              <p class="sec-subtitle">Chữ ký toán học được thiết kế để chịu được các thao tác hậu kỳ phổ biến</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Đội ngũ phát triển đặt câu hỏi thực tế: điều gì xảy ra nếu ai đó <strong>chụp màn hình (screenshot)</strong> hoặc chỉnh sửa ảnh?</li>
+<li>Kết quả thử nghiệm cho thấy ngay cả khi <strong>cắt ảnh (crop)</strong>, áp <strong>bộ lọc màu (filter)</strong>, chỉnh <strong>độ tương phản (contrast)</strong>, đổi <strong>độ phân giải (resolution)</strong> hay nén lại sang <strong>JPEG mất dữ liệu (lossy JPEG)</strong>...</li>
+<li>...chữ ký toán học nền bên trong vẫn được thiết kế để mạng nơ-ron có thể phát hiện ra.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 02:14 – 02:36)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=134s" target="_blank" rel="noopener" title="Mở YouTube tại 02:14">[02:14]</a><span class="sub-txt">Ồ, tuyệt quá. Nhưng điều gì xảy ra nếu ai đó chụp màn hình bức ảnh hoặc chỉnh sửa nó? Chúng tôi đã kiểm tra điều đó. Ngay cả khi bạn cắt ảnh, áp bộ lọc, chỉnh độ tương phản, thay đổi độ phân giải, hoặc nén lại sang định dạng JPEG mất dữ liệu (lossy JPEG).</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=150s" target="_blank" rel="noopener" title="Mở YouTube tại 02:30">[02:30]</a><span class="sub-txt">Chữ ký toán học ẩn bên dưới vẫn được thiết kế để mạng nơ-ron tiếp tục phát hiện ra. Thật tuyệt.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-04" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">02:14 – 02:36</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-04')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-04" src="frames/scene_04.webp" alt="Ảnh qua cắt xén, bộ lọc, nén JPEG có mất SynthID không? - 02:14 – 02:36" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-04" data-global-idx="3" data-title="Ảnh qua cắt xén, bộ lọc, nén JPEG có mất SynthID không?" data-tag="02:14 – 02:36" data-caption="5 phép biến đổi SynthID ảnh đã được kiểm thử: cắt xén (Crop), áp bộ lọc (Filter), chỉnh tương phản (Contrast), đổi độ phân giải (Resolution) và nén mất dữ liệu JPEG (Lossy JPEG)." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=134s" data-ts="02:14 – 02:36" onclick="openLightbox(3)" />
+              </div>
+              <p class="img-caption" id="cap-sec-04">5 phép biến đổi SynthID ảnh đã được kiểm thử: cắt xén (Crop), áp bộ lọc (Filter), chỉnh tương phản (Contrast), đổi độ phân giải (Resolution) và nén mất dữ liệu JPEG (Lossy JPEG).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-05" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">05</span>
+                <span class="badge badge-amber">MẸO MẮT THƯỜNG</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 59s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=156s" target="_blank" rel="noopener" title="Mở video gốc tại 02:36">▶ Xem YouTube (02:36 – 03:35) ↗</a>
+              </div>
+              <h2 class="sec-title">Dấu hiệu thị giác nhận biết ảnh nghệ thuật và ảnh chụp AI</h2>
+              <p class="sec-subtitle">Ví dụ từ Nano Banana: lỗi thiếu chủ đích và lớp màu ám vàng quen thuộc</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Con người vẽ tranh luôn có <strong>chủ đích trong từng nét cọ</strong>; còn mô hình tạo sinh chỉ <strong>xấp xỉ toán học</strong> dựa trên dữ liệu huấn luyện.</li>
+<li>Trên các bức ảnh nghệ thuật từ <strong>Nano Banana</strong>, hãy soi sự thiếu nhất quán ở <strong>họa tiết (patterns), chất liệu hạt (grains)</strong>, hoặc chi tiết mất đối xứng/thiếu chủ đích.</li>
+<li>Một lỗi phổ biến khác là <strong>lớp ám vàng (yellow cast)</strong> khiến mọi mảng trắng ngả màu be hoặc nâu — đến mức trở thành meme trên mạng.</li>
+<li>Dẫu vậy, các dấu hiệu này <strong>sẽ thay đổi liên tục</strong> khi mô hình AI ngày càng tốt hơn và người dùng viết prompt khéo hơn.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 02:36 – 03:35)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=156s" target="_blank" rel="noopener" title="Mở YouTube tại 02:36">[02:36]</a><span class="sub-txt">Ngoài việc dùng SynthID, đây là vài điều tôi cân nhắc khi thử xác định một bức ảnh có phải do AI tạo không. Bản thân tôi là một họa sĩ. Khi tôi vẽ tranh, mỗi nét cọ đều có chủ đích.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=167s" target="_blank" rel="noopener" title="Mở YouTube tại 02:47">[02:47]</a><span class="sub-txt">Còn các mô hình tạo sinh chỉ xấp xỉ mặt toán học xem một bức ảnh nên trông như thế nào dựa trên dữ liệu huấn luyện của chúng. Hãy xem vài ví dụ từ Nano Banana. Để nhận ra ảnh nghệ thuật do AI tạo, bạn có thể tìm những chỗ thiếu nhất quán nhỏ trong họa tiết và thớ hạt, hoặc chi tiết bất đối xứng và không được đặt có chủ đích.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=188s" target="_blank" rel="noopener" title="Mở YouTube tại 03:08">[03:08]</a><span class="sub-txt">Một lỗi khác của ảnh tạo sinh: chúng thường giống như phủ một bộ lọc hơi ngả vàng. Tất cả màu trắng chuyển thành màu be hoặc thậm chí nâu. Lớp ám vàng này thậm chí đã trở thành meme. Dẫu vậy, mô hình ngày càng giỏi hơn, và mọi người cũng viết prompt tốt hơn.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=207s" target="_blank" rel="noopener" title="Mở YouTube tại 03:27">[03:27]</a><span class="sub-txt">Những dấu hiệu tố cáo nội dung AI sẽ liên tục thay đổi theo thời gian. Luyện mắt là một kỹ năng phải cập nhật không ngừng.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-05" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">02:36 – 03:35</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-05')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-05" src="frames/scene_05.webp" alt="Dấu hiệu thị giác nhận biết ảnh nghệ thuật và ảnh chụp AI - 02:36 – 03:35" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-05" data-global-idx="4" data-title="Dấu hiệu thị giác nhận biết ảnh nghệ thuật và ảnh chụp AI" data-tag="02:36 – 03:35" data-caption="Lưới nhiều bức ảnh do AI tạo ra minh họa hiện tượng phủ lớp màu ám vàng (yellow cast), khiến các vùng trắng ngả sang màu be hoặc nâu." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=156s" data-ts="02:36 – 03:35" onclick="openLightbox(4)" />
+              </div>
+              <p class="img-caption" id="cap-sec-05">Lưới nhiều bức ảnh do AI tạo ra minh họa hiện tượng phủ lớp màu ám vàng (yellow cast), khiến các vùng trắng ngả sang màu be hoặc nâu.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-06" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">06</span>
+                <span class="badge badge-blue">ÂM THANH</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 41s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=215s" target="_blank" rel="noopener" title="Mở video gốc tại 03:35">▶ Xem YouTube (03:35 – 04:16) ↗</a>
+              </div>
+              <h2 class="sec-title">SynthID cho Âm thanh: Giấu vân tay ở dải tần bị che lấp</h2>
+              <p class="sec-subtitle">Tai người nhạy hơn mắt với lệch pha vi giây, nên phải khai thác quy luật che lấp âm học</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Đánh lừa <strong>tai người khó hơn mắt người</strong> vì thính giác rất nhạy, nhận ra ngay cả sự lệch pha không tự nhiên chỉ vài <strong>micro giây (microsecond)</strong> hoặc tạp âm nhỏ.</li>
+<li>Tương tự ảnh, máy tính phân tích âm thanh chi tiết hơn con người.</li>
+<li>SynthID nhúng mẫu thủy vân trực tiếp vào <strong>phân bố tần số (frequency distribution)</strong>.</li>
+<li>Nó đặt dấu vân tay tại các dải tần nơi thính giác con người bị <strong>che lấp (masked)</strong> bởi những âm thanh lớn hơn xung quanh.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 03:35 – 04:16)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=215s" target="_blank" rel="noopener" title="Mở YouTube tại 03:35">[03:35]</a><span class="sub-txt">Đánh lừa đôi mắt đã khó, nhưng đánh lừa đôi tai còn khó hơn nhiều. Tai người cực kỳ nhạy cảm với dù chỉ một micro giây lệch pha thiếu tự nhiên.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=227s" target="_blank" rel="noopener" title="Mở YouTube tại 03:47">[03:47]</a><span class="sub-txt">Đúng thế. Nếu bạn thêm nhiễu vào bản thu âm, người nghe phát hiện ra ngay lập tức. Vậy Google đã làm cách nào để gắn thủy vân âm thanh mà ta không hề nghe thấy gì? Cũng giống thủy vân hình ảnh, ta có thể khai thác việc máy tính có 'đôi tai' nhạy hơn con người.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=243s" target="_blank" rel="noopener" title="Mở YouTube tại 04:03">[04:03]</a><span class="sub-txt">SynthID nhúng mẫu thủy vân trực tiếp vào phân bố tần số. Nó đặt dấu ấn vào những dải tần mà thính giác người bị che lấp bởi các âm thanh lớn hơn ở xung quanh. Smitha, người nghe có thể nhận biết âm thanh AI chỉ bằng tai theo cách nào?</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Che lấp tâm lý âm học (psychoacoustic masking):</strong> Đây cũng là nguyên lý vật lý/thần kinh thính giác đứng sau các chuẩn nén âm thanh phổ biến (MP3, AAC): khi một âm thanh mạnh xuất hiện ở một dải tần, các tín hiệu yếu sát bên cạnh sẽ bị não bộ bỏ qua.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-06" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">03:35 – 04:16</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-06')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-06" src="frames/scene_06.webp" alt="SynthID cho Âm thanh: Giấu vân tay ở dải tần bị che lấp - 03:35 – 04:16" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-06" data-global-idx="5" data-title="SynthID cho Âm thanh: Giấu vân tay ở dải tần bị che lấp" data-tag="03:35 – 04:16" data-caption="Minh họa phân bố tần số âm thanh: SynthID nhúng dấu vân tay số trực tiếp vào các dải tần (màu xanh lá) bị che lấp bởi những âm thanh lớn hơn xung quanh." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=215s" data-ts="03:35 – 04:16" onclick="openLightbox(5)" />
+              </div>
+              <p class="img-caption" id="cap-sec-06">Minh họa phân bố tần số âm thanh: SynthID nhúng dấu vân tay số trực tiếp vào các dải tần (màu xanh lá) bị che lấp bởi những âm thanh lớn hơn xung quanh.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-07" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">07</span>
+                <span class="badge badge-amber">MẸO TAI NGHE</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 22s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=256s" target="_blank" rel="noopener" title="Mở video gốc tại 04:16">▶ Xem YouTube (04:16 – 05:38) ↗</a>
+              </div>
+              <h2 class="sec-title">Dấu hiệu nhận biết giọng nói AI: Không thở, lệch cảm xúc &amp; quá sạch</h2>
+              <p class="sec-subtitle">Ba chi tiết dễ kiểm tra nhất khi nghe một đoạn hội thoại hoặc lồng tiếng nghi giả</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Không cần lấy hơi:</strong> mô hình AI có thể đọc một đoạn độc thoại dài, phức tạp không hề có nhịp hít thở — hoặc chèn tiếng thở <strong>lạc lõng giữa từ/giữa câu</strong>.</li>
+<li><strong>Lệch cảm xúc (emotional mismatches):</strong> giọng mượt mà nhưng nhịp nghỉ và nhấn âm không khớp nội dung (ví dụ báo cháy khẩn cấp bằng giọng vui vẻ, đều đều).</li>
+<li><strong>Thiếu tạp âm nền (lack of background noise):</strong> bản thu thật khó sạch tuyệt đối; AI thường cô lập giọng trong 'chân không toán học', hoặc lặp lại tạp âm nền thành vòng lặp (loop).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 04:16 – 05:38)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=256s" target="_blank" rel="noopener" title="Mở YouTube tại 04:16">[04:16]</a><span class="sub-txt">Được rồi, câu hỏi hay đấy. Và nó thực sự tùy thuộc vào loại âm thanh bạn đang nghe. Với giọng nói tạo sinh, các mô hình AI không cần thở. Nên bạn biết phải làm gì không? Hãy lắng nghe những đoạn độc thoại dài, phức tạp được đọc mà không hề có một nhịp hít vào nào, hoặc tiếng lấy hơi đặt giữa âm tiết hay giữa câu.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=281s" target="_blank" rel="noopener" title="Mở YouTube tại 04:41">[04:41]</a><span class="sub-txt">[Giọng demo AI] 'Chào mừng đến tương lai của dịch vụ khách hàng. Cuộc gọi của bạn rất quan trọng với chúng tôi.' Bạn cũng có thể để ý sự lệch pha cảm xúc. Giọng tạo sinh nghe rất mượt, nhưng nhịp ngắt nghỉ và trọng âm không khớp cảm xúc.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=297s" target="_blank" rel="noopener" title="Mở YouTube tại 04:57">[04:57]</a><span class="sub-txt">Ví dụ, nói một chuyện khẩn cấp hoặc đáng sợ bằng nhịp điệu tươi vui, đều đặn. AI dự đoán âm thanh kế tiếp có xác suất cao nhất, nhưng không thực sự hiểu cảm xúc tương ứng. [Giọng demo AI] 'Tòa nhà đang cháy. Vui lòng sơ tán ngay lập tức.' Và cuối cùng là việc thiếu tạp âm nền. Đó cũng là điều nên chú ý.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=319s" target="_blank" rel="noopener" title="Mở YouTube tại 05:19">[05:19]</a><span class="sub-txt">Bạn không thể loại bỏ hoàn toàn tạp âm nền khi thu âm thực tế. Mô hình tạo sinh cô lập giọng nói trong một môi trường chân không toán học thuần túy. Còn khi có tạp âm nền, nó lại có thể nghe như một vòng lặp. Hợp lý đấy.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-07" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">04:16 – 05:38</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-07')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-07" src="frames/scene_07.webp" alt="Dấu hiệu nhận biết giọng nói AI: Không thở, lệch cảm xúc &amp; quá sạch - 04:16 – 05:38" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-07" data-global-idx="6" data-title="Dấu hiệu nhận biết giọng nói AI: Không thở, lệch cảm xúc &amp; quá sạch" data-tag="04:16 – 05:38" data-caption="So sánh sóng âm giữa giọng người thật (có khoảng nghỉ lấy hơi) và giọng AI (liền mạch không ngừng, đặt hơi thở bất thường hoặc lệch ngữ điệu cảm xúc)." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=256s" data-ts="04:16 – 05:38" onclick="openLightbox(6)" />
+              </div>
+              <p class="img-caption" id="cap-sec-07">So sánh sóng âm giữa giọng người thật (có khoảng nghỉ lấy hơi) và giọng AI (liền mạch không ngừng, đặt hơi thở bất thường hoặc lệch ngữ điệu cảm xúc).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-08" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">08</span>
+                <span class="badge badge-amber">NHẠC AI</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 31s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=338s" target="_blank" rel="noopener" title="Mở video gốc tại 05:38">▶ Xem YouTube (05:38 – 06:09) ↗</a>
+              </div>
+              <h2 class="sec-title">Dấu hiệu nhận biết âm nhạc tổng hợp bởi AI</h2>
+              <p class="sec-subtitle">Vang đục như nghe dưới nước và các nhạc cụ bị trộn nhòe trên cùng một spectrogram</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Âm vang đục (muddy reverb):</strong> giọng hát thường nghe hơi như ở dưới nước, giống bị lọc qua khăn ẩm hoặc bị nén quá mức.</li>
+<li><strong>Trộn nhạc cụ bất khả thi (impossible instrument blends):</strong> ranh giới giữa dây thanh âm ca sĩ, dây đàn guitar acoustic và chũm chọe (cymbals) trống bị nhòe lẫn ở tần số cao.</li>
+<li><strong>Nguyên nhân gốc:</strong> cả bản nhạc được tạo thành <strong>một ảnh phổ (spectrogram) tổng hợp duy nhất</strong> thay vì thu riêng nhiều kênh (multi-track).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 05:38 – 06:09)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=338s" target="_blank" rel="noopener" title="Mở YouTube tại 05:38">[05:38]</a><span class="sub-txt">Với âm nhạc tổng hợp, có vài lỗi đặc trưng nên để ý. Đầu tiên là âm vang đục (muddy reverb). Giọng hát thường nghe hơi như đang ở dưới nước, kiểu bị lọc qua chiếc khăn ẩm, hoặc bị nén cực mạnh. Thứ hai là sự pha trộn nhạc cụ bất khả thi. Sự tách bạch giữa giọng hát, dây đàn guitar acoustic và cymbal trống bị nhòe lẫn vào nhau ở tần số cao.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=358s" target="_blank" rel="noopener" title="Mở YouTube tại 05:58">[05:58]</a><span class="sub-txt">Toàn bộ bản nhạc được tạo ra như một ảnh phổ (spectrogram) kết hợp duy nhất, thay vì các bản thu đa kênh (multi-track) tách biệt. Nhưng chuyện gì xảy ra khi bạn ghép những sóng âm đó với hàng triệu điểm ảnh thay đổi mỗi giây?</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Chi tiết trên màn hình:</strong> Khung hình minh họa tại <code>06:08</code> ghi chú rõ nguồn đoạn nhạc demo là <code>Audio generated by Lyria 3, in Google AI Studio</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-08" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">05:38 – 06:09</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-08')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-08" src="frames/scene_08.webp" alt="Dấu hiệu nhận biết âm nhạc tổng hợp bởi AI - 05:38 – 06:09" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-08" data-global-idx="7" data-title="Dấu hiệu nhận biết âm nhạc tổng hợp bởi AI" data-tag="05:38 – 06:09" data-caption="Ảnh phổ (spectrogram) một đoạn âm thanh tạo bằng Lyria 3 trong Google AI Studio — toàn bộ bài nhạc được sinh cùng lúc thay vì tách riêng từng track thu âm." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=338s" data-ts="05:38 – 06:09" onclick="openLightbox(7)" />
+              </div>
+              <p class="img-caption" id="cap-sec-08">Ảnh phổ (spectrogram) một đoạn âm thanh tạo bằng Lyria 3 trong Google AI Studio — toàn bộ bài nhạc được sinh cùng lúc thay vì tách riêng từng track thu âm.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-09" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">09</span>
+                <span class="badge badge-blue">VIDEO (1/2)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 54s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=369s" target="_blank" rel="noopener" title="Mở video gốc tại 06:09">▶ Xem YouTube (06:09 – 07:03) ↗</a>
+              </div>
+              <h2 class="sec-title">SynthID cho Video: Vì sao khó &amp; mạng không-thời gian (spatio-temporal)</h2>
+              <p class="sec-subtitle">Không thể đơn thuần dán 24 thủy vân ảnh/giây vì sẽ gây nhiễu rung rít trên màn hình</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Video kết hợp sóng âm với hàng triệu điểm ảnh biến đổi mỗi giây nên khóa thủy vân qua cả <strong>không gian lẫn thời gian</strong> cực kỳ khó.</li>
+<li>Nếu chỉ dán thủy vân ảnh tĩnh vào <strong>24 khung hình/giây</strong> rồi phát, video sẽ xuất hiện <strong>hiệu ứng nhiễu nhấp nháy (noisy buzzing)</strong> khó chịu.</li>
+<li>DeepMind xây dựng <strong>mạng không-thời gian (spatio-temporal network)</strong> hiểu <strong>vector chuyển động (motion vectors)</strong>, giúp thủy vân trôi mượt theo thời gian mà mắt không thấy nhấp nháy.</li>
+<li>Kể cả khi ai đó cắt <strong>một đoạn 2 giây</strong> từ video 10 phút hoặc đổi sang <strong>ảnh động GIF</strong>, thủy vân theo thời gian vẫn tồn tại.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 06:09 – 07:03)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=369s" target="_blank" rel="noopener" title="Mở YouTube tại 06:09">[06:09]</a><span class="sub-txt">Bạn sẽ có video. Và việc cố gắng khóa một thủy vân về mặt toán học xuyên suốt cả không gian lẫn thời gian hóa ra lại là một cơn ác mộng. SynthID cho video áp dụng thủy vân không gian theo từng khung hình, nhưng đồng thời cũng nhúng thủy vân theo thời gian.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=391s" target="_blank" rel="noopener" title="Mở YouTube tại 06:31">[06:31]</a><span class="sub-txt">Điều đó có nghĩa là thủy vân được đồng bộ hóa qua các khung hình liên tiếp. Nếu bạn chỉ dán một thủy vân ảnh tĩnh lên 24 tấm ảnh mỗi giây rồi bấm phát, bạn sẽ thấy hiệu ứng nhiễu nhấp nháy kỳ dị trên màn hình. DeepMind phải thiết kế một mạng không-thời gian (spatio-temporal network) hiểu được vector chuyển động, giúp thủy vân di chuyển liền mạch theo thời gian mà mắt người không hề bắt gặp một cú nháy nào. Ngay cả khi người dùng cắt ra một đoạn 2 giây từ video dài 10 phút...</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-09" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">06:09 – 07:03</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-09')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-09" src="frames/scene_09.webp" alt="SynthID cho Video: Vì sao khó &amp; mạng không-thời gian (spatio-temporal) - 06:09 – 07:03" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-09" data-global-idx="8" data-title="SynthID cho Video: Vì sao khó &amp; mạng không-thời gian (spatio-temporal)" data-tag="06:09 – 07:03" data-caption="Smitha giải thích thách thức đồng bộ hóa thủy vân qua cả không gian (từng khung hình) lẫn thời gian (giữa các khung hình liên tiếp) để mắt người không thấy nhấp nháy." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=369s" data-ts="06:09 – 07:03" onclick="openLightbox(8)" />
+              </div>
+              <p class="img-caption" id="cap-sec-09">Smitha giải thích thách thức đồng bộ hóa thủy vân qua cả không gian (từng khung hình) lẫn thời gian (giữa các khung hình liên tiếp) để mắt người không thấy nhấp nháy.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-10" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">10</span>
+                <span class="badge badge-teal">VIDEO (2/2)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 49s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=423s" target="_blank" rel="noopener" title="Mở video gốc tại 07:03">▶ Xem YouTube (07:03 – 07:52) ↗</a>
+              </div>
+              <h2 class="sec-title">Thủy vân hình + tiếng tách biệt &amp; khả năng kháng nén mạng xã hội</h2>
+              <p class="sec-subtitle">Cắt tiếng hay tách âm đều không né được trình quét SynthID Detector</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Trong video, <strong>hình ảnh và âm thanh được gắn thủy vân hoàn toàn riêng biệt</strong> (không-thời gian trên pixel + tâm lý âm học trên soundtrack).</li>
+<li>Nếu ai đó <strong>tách video để lấy riêng âm thanh</strong> hoặc <strong>tắt tiếng (mute)</strong> để né bộ quét âm, lớp thủy vân còn lại vẫn nguyên vẹn.</li>
+<li>Video đăng lên mạng xã hội luôn bị <strong>nén (compression)</strong> để lưu trữ và phân phối gọn nhẹ hơn.</li>
+<li>SynthID được <strong>huấn luyện đối kháng (adversarially trained)</strong> với các kịch bản nén này nên dấu toán học vẫn sống sót.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 07:03 – 07:52)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=423s" target="_blank" rel="noopener" title="Mở YouTube tại 07:03">[07:03]</a><span class="sub-txt">...hoặc chuyển nó thành GIF, thủy vân theo thời gian vẫn còn đó. Điều hay nhất ở video là hình ảnh và âm thanh được gắn thủy vân tách biệt nhau. Bên cạnh thủy vân thị giác và thời gian trong các pixel, một thủy vân tâm lý âm học (psychoacoustic watermark) còn được dệt vào phần thiết kế âm thanh.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=440s" target="_blank" rel="noopener" title="Mở YouTube tại 07:20">[07:20]</a><span class="sub-txt">Nếu ai đó tách bỏ phần hình để chỉ lấy tiếng, hoặc tắt tiếng video nhằm né trình quét âm thanh, lớp thủy vân AI còn lại vẫn nguyên vẹn. Những thủy vân này được thiết kế để chống chịu nén dữ liệu. Bởi nếu bạn quay video mà không đăng lên mạng, liệu nó có thực sự tồn tại?</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=458s" target="_blank" rel="noopener" title="Mở YouTube tại 07:38">[07:38]</a><span class="sub-txt">Khi bạn tải video lên mạng xã hội, nó sẽ bị nén để lưu trữ và phân phối hiệu quả hơn. SynthID được huấn luyện đối kháng chống lại toàn bộ quá trình đó, nhờ vậy cấu trúc toán học vẫn tồn tại sau khi nén.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-10" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">07:03 – 07:52</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-10')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-10" src="frames/scene_10.webp" alt="Thủy vân hình + tiếng tách biệt &amp; khả năng kháng nén mạng xã hội - 07:03 – 07:52" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-10" data-global-idx="9" data-title="Thủy vân hình + tiếng tách biệt &amp; khả năng kháng nén mạng xã hội" data-tag="07:03 – 07:52" data-caption="Giao diện SynthID Detector hiển thị kết quả quét video hai con thỏ trên cỏ: &#x27;SynthID was detected — This media was made or edited with Google AI&#x27;, kèm 2 thanh dòng thời gian tách biệt cho hình ảnh và âm thanh." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=423s" data-ts="07:03 – 07:52" onclick="openLightbox(9)" />
+              </div>
+              <p class="img-caption" id="cap-sec-10">Giao diện SynthID Detector hiển thị kết quả quét video hai con thỏ trên cỏ: &#x27;SynthID was detected — This media was made or edited with Google AI&#x27;, kèm 2 thanh dòng thời gian tách biệt cho hình ảnh và âm thanh.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-11" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">11</span>
+                <span class="badge badge-emerald">THỰC TIỄN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 32s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=472s" target="_blank" rel="noopener" title="Mở video gốc tại 07:52">▶ Xem YouTube (07:52 – 08:24) ↗</a>
+              </div>
+              <h2 class="sec-title">Bắt gọn clip deepfake 2 giây chèn giữa bản tin thật</h2>
+              <p class="sec-subtitle">Hoạt động như máy đo điện tim (EKG) dọc theo dòng thời gian video</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Tình huống thực tế nguy hiểm: kẻ xấu chèn một <strong>đoạn cắt nhỏ 2 giây</strong> do AI tạo vào giữa bản tin thật (từng xảy ra với nữ biên tập viên Ấn Độ <strong>Pooja Shali</strong> bị nhân bản khuôn mặt quảng cáo app giao dịch lừa đảo).</li>
+<li>SynthID vẫn phát hiện được kể cả trong trường hợp video bị <strong>cắt ghép trộn lẫn thật–giả</strong>.</li>
+<li>Trình quét hoạt động dọc timeline giống như <strong>máy đo điện tim (EKG monitor)</strong>, đánh dấu chính xác mốc thời gian cảnh quay camera thật kết thúc và khung hình AI bắt đầu.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 07:52 – 08:24)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=472s" target="_blank" rel="noopener" title="Mở YouTube tại 07:52">[07:52]</a><span class="sub-txt">Vậy chuyện gì xảy ra nếu ai đó chèn một đoạn clip tí hon 2 giây vào giữa thước phim tin tức thật?</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=477s" target="_blank" rel="noopener" title="Mở YouTube tại 07:57">[07:57]</a><span class="sub-txt">Điều đó hoàn toàn đã xảy ra rồi. Biên tập viên tin tức Ấn Độ Pooja Shali từng bị nhân bản khuôn mặt và ngoại hình để quảng bá cho một ứng dụng giao dịch lừa đảo. Quá đáng sợ. Ngay cả trong tình huống đoạn deepfake bị chèn ghép như vậy, SynthID vẫn có thể nhận diện được nó.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=493s" target="_blank" rel="noopener" title="Mở YouTube tại 08:13">[08:13]</a><span class="sub-txt">Trình phát hiện SynthID chạy xuyên suốt dòng thời gian giống một máy đo điện tim (EKG monitor), đánh dấu chính xác mốc thời gian nơi cảnh quay thật kết thúc và các khung hình tổng hợp bắt đầu. Tilde, đâu là vài dấu hiệu cho thấy một video do AI tạo?</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-11" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">07:52 – 08:24</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-11')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-11" src="frames/scene_11.webp" alt="Bắt gọn clip deepfake 2 giây chèn giữa bản tin thật - 07:52 – 08:24" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-11" data-global-idx="10" data-title="Bắt gọn clip deepfake 2 giây chèn giữa bản tin thật" data-tag="07:52 – 08:24" data-caption="Trình phát hiện SynthID đánh dấu ranh giới tại mốc 00:14 nơi cảnh quay máy ảnh thật (Real) kết thúc và các khung hình tổng hợp AI (Synthetic) bắt đầu bằng biểu đồ dạng sóng EKG." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=472s" data-ts="07:52 – 08:24" onclick="openLightbox(10)" />
+              </div>
+              <p class="img-caption" id="cap-sec-11">Trình phát hiện SynthID đánh dấu ranh giới tại mốc 00:14 nơi cảnh quay máy ảnh thật (Real) kết thúc và các khung hình tổng hợp AI (Synthetic) bắt đầu bằng biểu đồ dạng sóng EKG.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-12" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">12</span>
+                <span class="badge badge-amber">MẸO VIDEO (1/2)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 01s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=504s" target="_blank" rel="noopener" title="Mở video gốc tại 08:24">▶ Xem YouTube (08:24 – 09:25) ↗</a>
+              </div>
+              <h2 class="sec-title">Dấu hiệu video AI: Ngữ cảnh, vân nhấp nháy &amp; phản xạ giác mạc</h2>
+              <p class="sec-subtitle">Hãy dừng hình (freeze frame) để kiểm tra nguồn sáng trong hai con ngươi</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Tư duy phản biện ngữ cảnh:</strong> nếu thấy người dẫn tin tức đáng tin cậy quảng cáo sản phẩm đáng ngờ, đó lập tức là cờ đỏ.</li>
+<li><strong>Vân nhấp nháy (flickering textures):</strong> để ý tóc hoặc nếp vải biến đổi thất thường giữa từng khung hình.</li>
+<li><strong>Phản xạ giác mạc (corneal reflections):</strong> ngoài đời, nguồn sáng trong phòng phản chiếu giống hệt nhau trên cả hai mắt.</li>
+<li>Do AI vẽ từng mắt theo xác suất, khi dừng hình có thể thấy mắt trái phản chiếu cửa sổ vuông còn mắt phải hình tròn, hoặc đốm sáng đứng yên dù đầu đã quay khỏi nguồn sáng.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 08:24 – 09:25)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=504s" target="_blank" rel="noopener" title="Mở YouTube tại 08:24">[08:24]</a><span class="sub-txt">Đầu tiên là suy nghĩ phản biện về ngữ cảnh nội dung video. Nếu tôi thấy một người đưa tin uy tín đi quảng cáo cho sản phẩm mờ ám, chắc chắn đó là dấu hiệu cảnh báo. Về mặt hình ảnh, hãy xem vài ví dụ tạo bởi mô hình Veo 3.1 của Google.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=526s" target="_blank" rel="noopener" title="Mở YouTube tại 08:46">[08:46]</a><span class="sub-txt">Trước hết, bạn có thể quan sát các bề mặt bị nhấp nháy từ khung hình này sang khung hình khác, đặc biệt ở tóc hay vải vóc. Nếu đôi mắt là cửa sổ tâm hồn, liệu chúng có phải 'cửa sổ nhìn vào mô hình'? Ý tôi là hãy soi phản xạ trên giác mạc. Ngoài đời thật, nguồn sáng trong phòng phản chiếu giống hệt nhau ở cả hai mắt.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=544s" target="_blank" rel="noopener" title="Mở YouTube tại 09:04">[09:04]</a><span class="sub-txt">Mô hình AI lại kết xuất từng mắt theo xác suất. Nếu bạn dừng khung hình một khuôn mặt AI, bạn thường sẽ thấy đốm phản chiếu cửa sổ vuông ở mắt trái nhưng lại tròn ở mắt phải. Hoặc đốm sáng đứng im hoàn toàn ngay cả khi nhân vật quay đầu khỏi phía đèn.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Lưu ý đối chiếu hình &amp; tiếng:</strong> Trong lời thoại Tilde nhắc tới các ví dụ từ <code>Veo 3.1</code>, còn dòng chú thích gắn trực tiếp trên video minh họa ở <code>08:52–09:48</code> ghi <code>Generated with Omni 1.2 Flash, in Google Flow</code> (có thể do đội dựng cập nhật clip minh họa mới).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-12" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">08:24 – 09:25</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-12')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-12" src="frames/scene_12.webp" alt="Dấu hiệu video AI: Ngữ cảnh, vân nhấp nháy &amp; phản xạ giác mạc - 08:24 – 09:25" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-12" data-global-idx="11" data-title="Dấu hiệu video AI: Ngữ cảnh, vân nhấp nháy &amp; phản xạ giác mạc" data-tag="08:24 – 09:25" data-caption="Cận cảnh khuôn mặt nhân vật do AI tạo (nhãn màn hình ghi Generated with Omni 1.2 Flash, in Google Flow) dùng để kiểm tra độ ổn định vân tóc và phản xạ ánh sáng trên hai mắt." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=504s" data-ts="08:24 – 09:25" onclick="openLightbox(11)" />
+              </div>
+              <p class="img-caption" id="cap-sec-12">Cận cảnh khuôn mặt nhân vật do AI tạo (nhãn màn hình ghi Generated with Omni 1.2 Flash, in Google Flow) dùng để kiểm tra độ ổn định vân tóc và phản xạ ánh sáng trên hai mắt.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-13" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">13</span>
+                <span class="badge badge-amber">MẸO VIDEO (2/2)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 48s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=565s" target="_blank" rel="noopener" title="Mở video gốc tại 09:25">▶ Xem YouTube (09:25 – 10:13) ↗</a>
+              </div>
+              <h2 class="sec-title">Lỗi vật lý bàn tay, video ban đêm &amp; quy tắc 10 giây</h2>
+              <p class="sec-subtitle">AI hiểu hình dáng đồ vật nhưng chưa nắm thật sự các định luật vật lý</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Điểm chạm tay–vật thể:</strong> quan sát lúc cầm cốc cà phê, điện thoại hoặc chơi đàn piano — tay AI dễ lướt xuyên bề mặt, ngón hòa lẫn vào quai cốc, khớp bẻ bất thường, bóng đổ sai lệch.</li>
+<li><strong>Bối cảnh ban đêm dễ đánh lừa:</strong> video tối tự nhiên nhiều hạt nhiễu (grainier) và ít chi tiết (như clip viral đàn thỏ nhảy bạt nhún ban đêm) nên rất dễ qua mặt mắt người.</li>
+<li><strong>Quy tắc 10 giây:</strong> do giới hạn độ dài sinh video của nhiều mô hình, bất kỳ video nào dài <strong>chính xác 10 giây</strong> đều là tín hiệu đáng nghi cần kiểm chứng.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 09:25 – 10:13)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=565s" target="_blank" rel="noopener" title="Mở YouTube tại 09:25">[09:25]</a><span class="sub-txt">Bạn cũng nên soi kỹ cách các vật thể trong video tương tác với nhau. Các mô hình video tạo sinh hiểu đồ vật trông thế nào mà không thực sự nắm vững vật lý. Hãy nhìn nơi bàn tay chạm vào vật thể: cầm ly cà phê, cầm điện thoại hay chơi đàn piano. Bàn tay AI thường lướt xuyên qua bề mặt.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=582s" target="_blank" rel="noopener" title="Mở YouTube tại 09:42">[09:42]</a><span class="sub-txt">Ngón tay hơi hòa vào quai cầm, khớp cử động theo hướng phi lý, còn vân bề mặt, phản chiếu và bóng đổ cũng dễ trở nên kỳ lạ. Có thể bạn từng xem video viral về đàn thỏ trên tấm bạt nhún. Nó đã đánh lừa rất nhiều người.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=597s" target="_blank" rel="noopener" title="Mở YouTube tại 09:57">[09:57]</a><span class="sub-txt">Những video như thế quay vào ban đêm vốn dĩ nhiều hạt và kém chi tiết hơn, nên dễ làm giả hơn. Ngoài ra, do giới hạn độ dài phía mô hình tạo sinh, bất cứ khi nào tôi thấy một video dài đúng tròn 10 giây, giác quan phát hiện AI của tôi lập tức báo động.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Mẹo thực tế:</strong> Quy tắc 10 giây (cùng các mốc tròn phổ biến như 5s, 8s, 10s, 15s) là tín hiệu sàng lọc nhanh hữu ích nhưng không thay thế được trình kiểm chứng vì người dùng hoàn toàn có thể cắt ngắn video.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-13" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">09:25 – 10:13</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-13')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-13" src="frames/scene_13.webp" alt="Lỗi vật lý bàn tay, video ban đêm &amp; quy tắc 10 giây - 09:25 – 10:13" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-13" data-global-idx="12" data-title="Lỗi vật lý bàn tay, video ban đêm &amp; quy tắc 10 giây" data-tag="09:25 – 10:13" data-caption="Khung hình bàn tay chơi đàn piano (Omni 1.2 Flash, Google Flow) — vùng tiếp xúc giữa ngón tay và phím đàn/vật thể là nơi AI dễ bộc lộ lỗi vật lý nhất." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=565s" data-ts="09:25 – 10:13" onclick="openLightbox(12)" />
+              </div>
+              <p class="img-caption" id="cap-sec-13">Khung hình bàn tay chơi đàn piano (Omni 1.2 Flash, Google Flow) — vùng tiếp xúc giữa ngón tay và phím đàn/vật thể là nơi AI dễ bộc lộ lỗi vật lý nhất.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-14" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">14</span>
+                <span class="badge badge-indigo">VĂN BẢN (1/2)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 42s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=613s" target="_blank" rel="noopener" title="Mở video gốc tại 10:13">▶ Xem YouTube (10:13 – 11:55) ↗</a>
+              </div>
+              <h2 class="sec-title">SynthID cho Văn bản: Không pixel, không sóng âm, chỉ có xác suất</h2>
+              <p class="sec-subtitle">Cách &#x27;nghiêng nhẹ&#x27; xác suất chọn từ hợp lệ trong lúc LLM đang viết câu</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Văn bản là các <strong>ký tự và từ rời rạc (discrete tokens)</strong> — không có hàng triệu pixel hay sóng âm để 'chỉnh sáng tối nửa điểm ảnh'.</li>
+<li>LLM sinh văn bản bằng cách dự đoán <strong>token tiếp theo</strong> theo phân phối xác suất (ví dụ sau <code>"the sky is"</code>: <code>blue</code> 65%, <code>falling</code> 20%, <code>clear</code> 10%).</li>
+<li>SynthID cho văn bản <strong>không sửa lại câu sau khi viết</strong>; ngay trong quá trình sinh, nó dùng dãy số giả ngẫu nhiên để tăng/giảm nhẹ điểm xác suất của các từ hợp lệ mà <strong>không làm đổi nghĩa</strong>.</li>
+<li>Không cần ký tự ẩn hay metadata đi kèm; đặc biệt thuật toán <strong>SynthID-Text là mã nguồn mở</strong> trên GitHub của DeepMind.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (5 đoạn · 10:13 – 11:55)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=613s" target="_blank" rel="noopener" title="Mở YouTube tại 10:13">[10:13]</a><span class="sub-txt">Nhưng video vẫn có một sự xa xỉ mà định dạng cuối cùng của chúng ta không có. Video có hàng triệu điểm ảnh để giấu thủy vân. Bạn sẽ làm gì khi có số không điểm ảnh, số không tần số âm thanh, và chỉ có các chữ cái? Hóa ra gắn thủy vân cho văn bản lại khó nhất ở vài khía cạnh. Đúng vậy.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=634s" target="_blank" rel="noopener" title="Mở YouTube tại 10:34">[10:34]</a><span class="sub-txt">Văn bản hoạt động khác các phương thức khác. Nó chỉ gồm từ ngữ và ký tự rời rạc. Bạn không thể đổi nửa điểm ảnh trong một câu. Đây là cách triển khai tôi thích nhất vì sự thanh lịch thuần túy của toán học. Mô hình ngôn ngữ lớn (LLM) tạo văn bản bằng cách dự đoán từ hay token tiếp theo dựa trên phân phối xác suất trong dữ liệu huấn luyện. Với bất kỳ từ nào, mô hình có một danh sách ứng viên tiếp theo.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=659s" target="_blank" rel="noopener" title="Mở YouTube tại 10:59">[10:59]</a><span class="sub-txt">Mỗi ứng viên có một điểm xác suất. Chẳng hạn sau cụm 'the sky is' (bầu trời thì), từ 'blue' (xanh) có thể đạt xác suất 65%, 'falling' (sập xuống) 20%, và 'clear' (trong) 10%. SynthID cho văn bản không sửa câu sau khi đã viết xong.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=677s" target="_blank" rel="noopener" title="Mở YouTube tại 11:17">[11:17]</a><span class="sub-txt">Thay vào đó, ngay lúc đang sinh văn bản, nó dùng một dãy số giả ngẫu nhiên để khẽ tăng hoặc giảm điểm xác suất của các lựa chọn từ hợp lệ cụ thể. Ồ! Vậy là mô hình khẽ dịch chuyển phân phối từ mà không làm thay đổi ý nghĩa câu? Chính xác!</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=696s" target="_blank" rel="noopener" title="Mở YouTube tại 11:36">[11:36]</a><span class="sub-txt">Khi công cụ kiểm tra rà soát tài liệu, nó tính xem chuỗi lựa chọn từ có khớp với khóa phân phối thống kê đó hay không. Không cần thêm siêu dữ liệu hay ký tự ẩn nào cả. Điểm cộng nữa là thuật toán gắn thủy vân văn bản này là mã nguồn mở.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-14" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">10:13 – 11:55</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-14')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-14" src="frames/scene_14.webp" alt="SynthID cho Văn bản: Không pixel, không sóng âm, chỉ có xác suất - 10:13 – 11:55" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-14" data-global-idx="13" data-title="SynthID cho Văn bản: Không pixel, không sóng âm, chỉ có xác suất" data-tag="10:13 – 11:55" data-caption="Minh họa phân phối xác suất của LLM sau cụm từ &#x27;The sky is&#x27;: &#x27;blue&#x27; (65%), &#x27;falling&#x27; (20%) và &#x27;clear&#x27; (10%). SynthID tinh chỉnh nhẹ điểm xác suất này ngay lúc tạo chữ." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=613s" data-ts="10:13 – 11:55" onclick="openLightbox(13)" />
+              </div>
+              <p class="img-caption" id="cap-sec-14">Minh họa phân phối xác suất của LLM sau cụm từ &#x27;The sky is&#x27;: &#x27;blue&#x27; (65%), &#x27;falling&#x27; (20%) và &#x27;clear&#x27; (10%). SynthID tinh chỉnh nhẹ điểm xác suất này ngay lúc tạo chữ.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-15" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">15</span>
+                <span class="badge badge-indigo">VĂN BẢN (2/2)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 20s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=715s" target="_blank" rel="noopener" title="Mở video gốc tại 11:55">▶ Xem YouTube (11:55 – 13:15) ↗</a>
+              </div>
+              <h2 class="sec-title">Hàm giả ngẫu nhiên, khóa mật mã bí mật &amp; dãy số g-values</h2>
+              <p class="sec-subtitle">Cách bộ kiểm tra tái tạo chính xác cùng một dãy số dù nhiều tháng đã trôi qua</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Hàm giả ngẫu nhiên có tính <strong>tất định (deterministic)</strong>: cùng đầu vào sẽ luôn trả về cùng một kết quả.</li>
+<li>Hạt giống (seed) tạo từ 2 thành phần: <strong>đoạn chữ liền trước</strong> (ví dụ <code>"The room was"</code>) + <strong>khóa mật mã bí mật (secret cryptographic key)</strong> do Google giữ.</li>
+<li>Lúc sinh chữ, hàm xuất ra dãy số gọi là <strong><code>g-values</code></strong> (ví dụ: <code>quiet: 0.21</code>, <code>silent: 0.94</code>, <code>dark: 0.38</code>) để đẩy nhẹ xác suất của một số từ.</li>
+<li>Vài tháng sau, khi dán đoạn văn vào bộ phát hiện, hàm nhận lại đúng đầu vào nên sinh bộ <code>g-values</code> giống hệt. Nếu các từ thực tế (như <code>"silent"</code>) liên tục trùng khớp với mẫu số này, đoạn văn bị đánh dấu có thể do AI viết.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 11:55 – 13:15)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=715s" target="_blank" rel="noopener" title="Mở YouTube tại 11:55">[11:55]</a><span class="sub-txt">Bạn có thể đọc bản cài đặt tham khảo của DeepMind trên GitHub. Chúng tôi sẽ gắn link trong mô tả video. Bộ sinh số giả ngẫu nhiên hoạt động thế nào nhỉ? Tôi đoán nó là giả ngẫu nhiên vì kết quả cần có tính tất định (deterministic). Đúng vậy. Trong SynthID, hạt giống (seed) được tạo bằng cách kết hợp hai thứ: đoạn văn liền trước, chẳng hạn 'the room was' (căn phòng thì), và một khóa mật mã bí mật do Google nắm giữ.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=741s" target="_blank" rel="noopener" title="Mở YouTube tại 12:21">[12:21]</a><span class="sub-txt">Khi AI đang sinh văn bản, hàm giả ngẫu nhiên nhìn vào 'the room was' cộng khóa bí mật để tạo ra một dãy số rất đặc thù, còn gọi là g-values, nhằm đẩy nhẹ lựa chọn từ kế tiếp. Về sau, khi bạn dán đoạn văn đó vào trình phát hiện thủy vân, trình phát hiện cũng nhìn vào 'the room was' cộng khóa bí mật.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=766s" target="_blank" rel="noopener" title="Mở YouTube tại 12:46">[12:46]</a><span class="sub-txt">Vì hai đầu vào giống hệt nhau, hàm xuất ra đúng y xì dãy số như nó từng làm nhiều tháng trước. Sau đó bộ phát hiện kiểm tra từ kế tiếp thực tế trong văn bản, chẳng hạn 'silent' (yên lặng). Nếu từ được chọn trùng khớp với các con số ngẫu nhiên đó, bộ phát hiện gắn cờ rằng văn bản có thể do AI tạo.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=788s" target="_blank" rel="noopener" title="Mở YouTube tại 13:08">[13:08]</a><span class="sub-txt">Còn nếu con người viết, lựa chọn từ của họ sẽ ít có khả năng khớp với mẫu toán học ẩn đó hơn.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Mã nguồn mở SynthID-Text:</strong> Google DeepMind đã công bố bài báo khoa học trên tạp chí <em>Nature</em> và mở mã nguồn tham khảo thuật toán (lấy mẫu giải đấu — <em>Tournament Sampling</em> kết hợp <code>g-values</code>) tại <code>g.dev/cloud/cpm-vid-synthid-github</code> (khóa bí mật thực tế trong sản phẩm vẫn được giữ riêng).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-15" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">11:55 – 13:15</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-15')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-15" src="frames/scene_15.webp" alt="Hàm giả ngẫu nhiên, khóa mật mã bí mật &amp; dãy số g-values - 11:55 – 13:15" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-15" data-global-idx="14" data-title="Hàm giả ngẫu nhiên, khóa mật mã bí mật &amp; dãy số g-values" data-tag="11:55 – 13:15" data-caption="Quy trình phát hiện (Detection) trên SynthID-Text: kết hợp đoạn văn liền trước (&#x27;The room was&#x27;) với khóa bí mật của Google để tái tạo bộ g-values giống hệt lúc tạo (quiet: 0.21, silent: 0.94, dark: 0.38) và đối chiếu từ được chọn (&#x27;silent&#x27;)." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=715s" data-ts="11:55 – 13:15" onclick="openLightbox(14)" />
+              </div>
+              <p class="img-caption" id="cap-sec-15">Quy trình phát hiện (Detection) trên SynthID-Text: kết hợp đoạn văn liền trước (&#x27;The room was&#x27;) với khóa bí mật của Google để tái tạo bộ g-values giống hệt lúc tạo (quiet: 0.21, silent: 0.94, dark: 0.38) và đối chiếu từ được chọn (&#x27;silent&#x27;).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-16" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">16</span>
+                <span class="badge badge-red">GIỚI HẠN VĂN BẢN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 17s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=795s" target="_blank" rel="noopener" title="Mở video gốc tại 13:15">▶ Xem YouTube (13:15 – 14:32) ↗</a>
+              </div>
+              <h2 class="sec-title">Vì sao chỉnh sửa làm yếu thủy vân văn bản &amp; không gắn lên code</h2>
+              <p class="sec-subtitle">Hạn chế nội tại của ngôn ngữ rời rạc: 200 từ chỉ có khoảng 250 token</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Trong 4 định dạng, <strong>SynthID cho văn bản dễ bị tổn thương nhất</strong> khi người dùng chỉnh sửa lại hoặc viết lại (paraphrase).</li>
+<li>Không phải lỗi thiết kế, mà là giới hạn bản chất: văn bản có <strong>entropy thấp và rời rạc</strong> (một đoạn 200 từ chỉ gồm khoảng <strong>250 tokens</strong>).</li>
+<li>Bạn không thể 'giảm nhẹ độ sáng' của từ <code>"refrigerator"</code> — hoặc giữ nguyên, hoặc thay hẳn bằng từ khác.</li>
+<li><strong>Mã nguồn (code)</strong> thậm chí còn thấp entropy hơn ngôn ngữ tự nhiên; thay đổi cấu trúc có thể phá hỏng tính đúng đắn hoặc hiệu năng, nên đa số mô hình lập trình <strong>không gắn thủy vân</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (5 đoạn · 13:15 – 14:32)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=795s" target="_blank" rel="noopener" title="Mở YouTube tại 13:15">[13:15]</a><span class="sub-txt">Tuy nhiên thủy vân văn bản có vẻ kém bền với việc chỉnh sửa hơn các phương thức khác. Đúng vậy. Trong cả bốn định dạng — ảnh, video, âm thanh và văn bản — SynthID văn bản là loại mong manh nhất trước thao tác chỉnh sửa về sau.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=810s" target="_blank" rel="noopener" title="Mở YouTube tại 13:30">[13:30]</a><span class="sub-txt">Đây không phải lỗi trong bản triển khai của DeepMind, mà thực sự là giới hạn nội tại khi so sánh ngôn ngữ con người với điểm ảnh hay sóng âm. Văn bản có entropy thấp và rời rạc. Một đoạn 200 từ chỉ chứa khoảng 250 token.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=829s" target="_blank" rel="noopener" title="Mở YouTube tại 13:49">[13:49]</a><span class="sub-txt">Bạn không thể tinh chỉnh độ sáng nhẹ của từ 'refrigerator' (tủ lạnh) mà không thay thế hẳn nó. Vì văn bản có quá ít điểm dữ liệu, thủy vân không còn chỗ nào khác để ẩn ngoài lựa chọn từ mang tính thống kê.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=845s" target="_blank" rel="noopener" title="Mở YouTube tại 14:05">[14:05]</a><span class="sub-txt">Và có vẻ bộ phát hiện SynthID văn bản sẽ chẳng hoạt động được trên code do AI sinh ra, vì code còn thấp entropy hơn cả văn bản tự nhiên. Hoàn toàn chính xác. Rất khó thay đổi cấu trúc code mà không làm thay đổi chức năng của nó. Gắn thủy vân có thể khiến code kém chính xác và kém hiệu năng hơn.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=863s" target="_blank" rel="noopener" title="Mở YouTube tại 14:23">[14:23]</a><span class="sub-txt">Vì thế nhìn chung các mô hình lập trình không cố nhúng thủy vân. Tôi đoán đành phải tin đồng nghiệp mình thành thật về việc pull request của họ có phải do agent viết hay không vậy.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Hệ quả thực tế:</strong> Với văn bản ngắn hoặc đã qua biên tập kỹ, điểm tin cậy của thủy vân văn bản giảm nhanh. Do đó các công cụ phát hiện văn bản AI không nên dùng làm bằng chứng kết tội đơn lẻ (ví dụ trong kỷ luật học thuật) nếu không kèm bối cảnh khác.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-16" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">13:15 – 14:32</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-16')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-16" src="frames/scene_16.webp" alt="Vì sao chỉnh sửa làm yếu thủy vân văn bản &amp; không gắn lên code - 13:15 – 14:32" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-16" data-global-idx="15" data-title="Vì sao chỉnh sửa làm yếu thủy vân văn bản &amp; không gắn lên code" data-tag="13:15 – 14:32" data-caption="Trong 4 định dạng (Image, Video, Audio, Text), văn bản có độ bền trước chỉnh sửa thấp nhất do không gian dữ liệu rời rạc và entropy thấp." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=795s" data-ts="13:15 – 14:32" onclick="openLightbox(15)" />
+              </div>
+              <p class="img-caption" id="cap-sec-16">Trong 4 định dạng (Image, Video, Audio, Text), văn bản có độ bền trước chỉnh sửa thấp nhất do không gian dữ liệu rời rạc và entropy thấp.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-17" data-priority="optional">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">17</span>
+                <span class="badge badge-amber">MẸO VĂN VIẾT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 20s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=872s" target="_blank" rel="noopener" title="Mở video gốc tại 14:32">▶ Xem YouTube (14:32 – 14:52) ↗</a>
+              </div>
+              <h2 class="sec-title">Dấu gạch ngang dài (em dash) &amp; 4 dấu hiệu văn viết AI</h2>
+              <p class="sec-subtitle">Các thói quen diễn đạt đặc trưng giúp nhận diện nhanh khi đọc lướt</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>1. Dấu gạch ngang dài (em dash <code>—</code>):</strong> xuất hiện rất dày trong câu văn AI tiếng Anh.</li>
+<li><strong>2. Nhóm 3 thứ (groups of three):</strong> thói quen liệt kê đều đặn ba vế song song trong một câu.</li>
+<li><strong>3. Cấu trúc <code>"It's not X, it's Y."</code>:</strong> lối tương phản kiểu nhấn mạnh (ví dụ: <em>"Đây không phải lỗi lầm. Đây là bài học trưởng thành."</em>).</li>
+<li><strong>4. Lạm dụng emoji:</strong> rải dày biểu tượng cảm xúc ở đầu/cuối câu chúc hoặc bài đăng.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 14:32 – 14:52)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=872s" target="_blank" rel="noopener" title="Mở YouTube tại 14:32">[14:32]</a><span class="sub-txt">Dưới góc độ con người, đây là vài cách nhận biết văn bản có thể do AI viết. Luôn có 'người bạn cũ' quen thuộc: dấu gạch ngang dài (em dash).</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=881s" target="_blank" rel="noopener" title="Mở YouTube tại 14:41">[14:41]</a><span class="sub-txt">Bạn cũng có thể để ý các cụm liệt kê ba thứ. Hoặc cấu trúc câu 'it's not X, it's Y' (không phải X, mà là Y). Ngoài ra còn việc lạm dụng emoji, điều làm tôi hơi buồn vì tôi rất thích emoji.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-17" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">14:32 – 14:52</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-17')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-17" src="frames/scene_17.webp" alt="Dấu gạch ngang dài (em dash) &amp; 4 dấu hiệu văn viết AI - 14:32 – 14:52" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-17" data-global-idx="16" data-title="Dấu gạch ngang dài (em dash) &amp; 4 dấu hiệu văn viết AI" data-tag="14:32 – 14:52" data-caption="4 dấu hiệu quen thuộc của văn bản do AI viết: (1) lạm dụng dấu gạch ngang dài — em dash, (2) liệt kê cụm 3 ý, (3) mẫu câu &#x27;It&#x27;s not X, it&#x27;s Y.&#x27;, và (4) dùng quá nhiều emoji." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=872s" data-ts="14:32 – 14:52" onclick="openLightbox(16)" />
+              </div>
+              <p class="img-caption" id="cap-sec-17">4 dấu hiệu quen thuộc của văn bản do AI viết: (1) lạm dụng dấu gạch ngang dài — em dash, (2) liệt kê cụm 3 ý, (3) mẫu câu &#x27;It&#x27;s not X, it&#x27;s Y.&#x27;, và (4) dùng quá nhiều emoji.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-18" data-priority="optional">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">18</span>
+                <span class="badge badge-emerald">ĐÁP ÁN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 24s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=892s" target="_blank" rel="noopener" title="Mở video gốc tại 14:52">▶ Xem YouTube (14:52 – 15:16) ↗</a>
+              </div>
+              <h2 class="sec-title">Tiết lộ đáp án hai bức ảnh đầu video &amp; ưu thế độ đặc hiệu</h2>
+              <p class="sec-subtitle">Thủy vân vượt trội mẹo mắt/tai nhờ cực kỳ ít dương tính giả (false positives)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Đáp án thử thách mở đầu: bức ảnh bên <strong>trái là AI</strong> (tạo bằng <strong>Nano Banana</strong>), còn bức ảnh bên <strong>phải là ảnh thật</strong> (DSLR).</li>
+<li>Mẹo nhận biết bằng mắt và tai rất hữu ích nhưng <strong>sẽ lỗi thời nhanh</strong> khi mô hình AI tiếp tục nâng cấp.</li>
+<li>Phát hiện bằng <strong>thủy vân SynthID</strong> có <strong>độ đặc hiệu (specificity) cao hơn hẳn</strong> — tức rất hiếm khi gây <strong>dương tính giả (false positives)</strong> (gán nhầm ảnh thật thành AI).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 14:52 – 15:16)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=892s" target="_blank" rel="noopener" title="Mở YouTube tại 14:52">[14:52]</a><span class="sub-txt">Quay lại hai bức ảnh ở đầu video. Bức này [bên phải] là ảnh thật. Bức kia [bên trái] được tạo bằng Nano Banana.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=898s" target="_blank" rel="noopener" title="Mở YouTube tại 14:58">[14:58]</a><span class="sub-txt">Bạn có đoán đúng không? Chúng tôi đã điểm qua vài mẹo nhận biết nội dung AI bằng chính mắt và tai. Nhưng các mẹo đó sẽ đổi thay theo thời gian khi mô hình giỏi lên. Dùng thủy vân để kiểm tra mang lại độ đặc hiệu cao hơn. Nghĩa là SynthID cực kỳ khó tạo ra dương tính giả (false positives).</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Xác nhận từ khung hình:</strong> Trong video tại <code>14:59</code>, nhãn chữ trên màn hình xác nhận rõ <strong>AI</strong> ở nửa bên trái (nước xanh đậm, nét bóng bẩy) và <strong>Real</strong> ở nửa bên phải (ánh sáng tự nhiên hơi mù nhẹ).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-18" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">14:52 – 15:16</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-18')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-18" src="frames/scene_18.webp" alt="Tiết lộ đáp án hai bức ảnh đầu video &amp; ưu thế độ đặc hiệu - 14:52 – 15:16" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-18" data-global-idx="17" data-title="Tiết lộ đáp án hai bức ảnh đầu video &amp; ưu thế độ đặc hiệu" data-tag="14:52 – 15:16" data-caption="Kết quả thử thách mở đầu video: bức ảnh bên TRÁI do AI tạo (Nano Banana), bức ảnh bên PHẢI là ảnh chụp thật bằng máy ảnh DSLR." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=892s" data-ts="14:52 – 15:16" onclick="openLightbox(17)" />
+              </div>
+              <p class="img-caption" id="cap-sec-18">Kết quả thử thách mở đầu video: bức ảnh bên TRÁI do AI tạo (Nano Banana), bức ảnh bên PHẢI là ảnh chụp thật bằng máy ảnh DSLR.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-19" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">19</span>
+                <span class="badge badge-teal">CÔNG CỤ &amp; GIỚI HẠN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 16s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=916s" target="_blank" rel="noopener" title="Mở video gốc tại 15:16">▶ Xem YouTube (15:16 – 16:32) ↗</a>
+              </div>
+              <h2 class="sec-title">Những gì SynthID không thấy, công cụ miễn phí &amp; API cho dev</h2>
+              <p class="sec-subtitle">Chỉ phát hiện mô hình có gắn thủy vân; miễn phí qua synthid.com và Gemini</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Giới hạn cốt lõi:</strong> SynthID <strong>không phải máy quét vạn năng</strong>. Nó chỉ phát hiện nội dung sinh bởi mô hình <strong>đã nhúng thủy vân lúc khởi tạo</strong> — nếu ảnh tạo từ mô hình mã nguồn mở không gắn thủy vân, SynthID sẽ không thấy gì.</li>
+<li><strong>Dùng miễn phí (tại thời điểm quay):</strong> truy cập <code>synthid.com</code> (<code>g.dev/ai/detect-ai</code>) để tải lên ảnh, video và âm thanh — hỗ trợ cả Google lẫn một số đối tác dùng SynthID (như tạo ảnh OpenAI).</li>
+<li><strong>Tích hợp trong Gemini:</strong> có thể hỏi trực tiếp ngay trong ứng dụng Gemini để xác minh nguồn gốc ảnh/media.</li>
+<li><strong>Dành cho lập trình viên:</strong> <code>Gemini Platform API</code> cung cấp API phát hiện ảnh SynthID ở giai đoạn <strong>early preview</strong> (tài liệu đính kèm bên dưới).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 15:16 – 16:32)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=916s" target="_blank" rel="noopener" title="Mở YouTube tại 15:16">[15:16]</a><span class="sub-txt">Dĩ nhiên, chẳng có gì hoàn hảo. SynthID chỉ hoạt động với các mô hình có nhúng thủy vân vào nội dung ngay lúc tạo. Nếu ai đó tạo một bức ảnh bằng mô hình mã nguồn mở không dùng thủy vân, SynthID sẽ không tìm thấy gì cả.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=932s" target="_blank" rel="noopener" title="Mở YouTube tại 15:32">[15:32]</a><span class="sub-txt">Tại thời điểm ghi hình này, kiểm tra bằng SynthID hoàn toàn miễn phí cho mọi người. Hãy tự thử xem. Truy cập synthid.com để tải ảnh, video và tệp âm thanh lên nhằm kiểm tra xem chúng có do Google hoặc các mô hình AI khác dùng thủy vân SynthID tạo ra không, chẳng hạn công cụ tạo ảnh của OpenAI.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=955s" target="_blank" rel="noopener" title="Mở YouTube tại 15:55">[15:55]</a><span class="sub-txt">Phát hiện SynthID cũng được hỗ trợ đầy đủ trong Gemini. Nếu bạn là lập trình viên muốn tích hợp SynthID vào ứng dụng, Gemini Platform API cung cấp các API SynthID để phát hiện hình ảnh. Chúng đang ở giai đoạn dùng thử sớm (early preview). Bạn có thể đọc thêm trong tài liệu của Google Cloud.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=972s" target="_blank" rel="noopener" title="Mở YouTube tại 16:12">[16:12]</a><span class="sub-txt">Chúng tôi sẽ dẫn link trong mô tả video. Cảm ơn rất nhiều vì đã theo dõi! Hy vọng bạn đã nắm được vài cách hiệu quả để xác định nội dung có phải do AI tạo ra hay không. Hãy bình luận đoạn deepfake thuyết phục nhất mà bạn từng xem ở phía dưới nhé. Cảm ơn nhiều. Tạm biệt!</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Tóm tắt liên kết chính thức từ mô tả video:</strong> Dùng thử tại <code>https://g.dev/ai/detect-ai</code> · Tài liệu SynthID API tại <code>https://g.dev/cloud/cpm-vid-synthid-api</code> · Mã nguồn tham khảo SynthID-Text trên GitHub tại <code>https://g.dev/cloud/cpm-vid-synthid-github</code>.</li>
+<li><strong>Góc nhìn thực tế:</strong> Khi kết quả trả về <em>'Không tìm thấy SynthID'</em>, điều đó chỉ có nghĩa tệp không mang thủy vân SynthID — <strong>không đồng nghĩa</strong> chắc chắn do con người làm ra.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-19" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">15:16 – 16:32</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-19')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-19" src="frames/scene_19.webp" alt="Những gì SynthID không thấy, công cụ miễn phí &amp; API cho dev - 15:16 – 16:32" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-19" data-global-idx="18" data-title="Những gì SynthID không thấy, công cụ miễn phí &amp; API cho dev" data-tag="15:16 – 16:32" data-caption="Minh họa kiểm tra ảnh trực tiếp trong Gemini bằng câu hỏi &#x27;Is this photo AI-generated?&#x27; — tính năng phát hiện SynthID được tích hợp miễn phí." data-yt="https://www.youtube.com/watch?v=JG828EQl9gg&amp;t=916s" data-ts="15:16 – 16:32" onclick="openLightbox(18)" />
+              </div>
+              <p class="img-caption" id="cap-sec-19">Minh họa kiểm tra ảnh trực tiếp trong Gemini bằng câu hỏi &#x27;Is this photo AI-generated?&#x27; — tính năng phát hiện SynthID được tích hợp miễn phí.</p>
+              
+            </div>
+          </div>
+</article>
+    
+    
+        <section class="references-card" id="references">
+          <h2>Tài liệu &amp; liên kết đối chiếu</h2>
+          <ol class="references-list">
+            <li>Video gốc: How we ACTUALLY detect if something is AI (SynthID explained) — <em>Google Cloud Tech (YouTube)</em> <a href="https://www.youtube.com/watch?v=JG828EQl9gg" target="_blank" rel="noopener">Xem trên YouTube ↗</a></li>
+<li>Try SynthID detection (Kiểm tra ảnh, video, âm thanh miễn phí) — <em>Google / SynthID Detector</em> <a href="https://g.dev/ai/detect-ai" target="_blank" rel="noopener">Mở công cụ ↗</a></li>
+<li>SynthID API Documentation (Early Preview) — <em>Google Cloud Docs</em> <a href="https://g.dev/cloud/cpm-vid-synthid-api" target="_blank" rel="noopener">Đọc tài liệu API ↗</a></li>
+<li>SynthID-Text Reference Implementation — <em>Google DeepMind (GitHub)</em> <a href="https://g.dev/cloud/cpm-vid-synthid-github" target="_blank" rel="noopener">Xem mã nguồn ↗</a></li>
+<li>AI Builder Essentials Playlist — <em>Google Cloud Tech (YouTube)</em> <a href="https://www.youtube.com/playlist?list=PLUtwsPnFtFfU" target="_blank" rel="noopener">Xem danh sách phát ↗</a></li>
+          </ol>
+        </section>
+    <p class="footer-note">Tài liệu học ngoại tuyến biên soạn từ phụ đề gốc tiếng Anh thủ công (video.en-US.json3), 19 khung hình 1080p trích xuất trực tiếp từ video của Google Cloud Tech (người trình bày: Smitha Kolan &amp; Tilde Thurium, đăng ngày 17/12/2026) và các liên kết chính thức trong phần mô tả video.</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-controls">
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(-1)">← Trước</button>
+        <span class="lb-title" id="lb-title"></span>
+        <a class="lb-yt" id="lb-yt" href="#" target="_blank" rel="noopener">▶ Xem trên YouTube</a>
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(1)">Sau →</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p class="lightbox-cap" id="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.lesson-card'));
+    const frameImgs = Array.from(document.querySelectorAll('.frame-img'));
+    const navBarEl = document.querySelector('.nav-bar');
+    const searchInput = document.getElementById('guideSearch');
+    const clearBtn = document.getElementById('btnClearSearch');
+    const filterCountEl = document.getElementById('filterCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const chapterJumpEl = document.getElementById('chapterJump');
+
+    function syncNavHeight() {
+      if (!navBarEl) return;
+      const pos = window.getComputedStyle(navBarEl).position;
+      const h = (pos === 'sticky' || pos === 'fixed')
+        ? Math.ceil(navBarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty('--nav-h', h + 'px');
+    }
+    syncNavHeight();
+    if (navBarEl && 'ResizeObserver' in window) {
+      new ResizeObserver(syncNavHeight).observe(navBarEl);
+    }
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavHeight);
+    }
+
+    let lbVisibleList = frameImgs.slice();
+    let lbIndex = 0;
+    let activeFilter = 'all';
+
+    function normVi(s) {
+      return (s || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase();
+    }
+
+    const cardIndex = cards.map(card => {
+      const id = card.id;
+      const summaryBox = card.querySelector('.box-summary');
+      const notesBox = card.querySelector('.box-notes');
+      const capEl = card.querySelector('.img-caption');
+      const detailsEl = card.querySelector('.transcript-box');
+      const transBody = card.querySelector('.transcript-body, .bilingual-body');
+      const vocabBox = card.querySelector('.vocab-box');
+
+      // Build searchable text outside transcript separately so we know when to auto-open
+      const outerParts = [];
+      if (summaryBox) {
+        const titleEl = summaryBox.querySelector('.sec-title');
+        const subEl = summaryBox.querySelector('.sec-subtitle');
+        const badgeEl = summaryBox.querySelector('.badge');
+        const sumList = summaryBox.querySelector('.summary-list');
+        if (titleEl) outerParts.push(titleEl.textContent);
+        if (subEl) outerParts.push(subEl.textContent);
+        if (badgeEl) outerParts.push(badgeEl.textContent);
+        if (sumList) outerParts.push(sumList.textContent);
+      }
+      if (vocabBox) outerParts.push(vocabBox.textContent);
+      if (notesBox) outerParts.push(notesBox.textContent);
+      if (capEl) outerParts.push(capEl.textContent);
+
+      const transText = normVi(transBody ? transBody.textContent : '');
+      const outerText = normVi(outerParts.join(' '));
+      return {
+        card,
+        id,
+        prio: card.dataset.priority || 'skim',
+        detailsEl,
+        outerText,
+        transText,
+        fullText: outerText + ' ' + transText,
+      };
+    });
+
+    function applyFilters() {
+      const q = normVi((searchInput ? searchInput.value : '').trim());
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+
+      let shown = 0;
+      const visibleIds = new Set();
+
+      cardIndex.forEach(item => {
+        const prioOk = activeFilter === 'all' || item.prio === activeFilter;
+        const textOk = !q || item.fullText.includes(q);
+        const visible = prioOk && textOk;
+        item.card.classList.toggle('is-hidden', !visible);
+
+        if (item.detailsEl) {
+          if (visible && q && item.transText.includes(q) && !item.outerText.includes(q)) {
+            if (!item.detailsEl.open) {
+              item.detailsEl.open = true;
+              item.detailsEl.dataset.autoOpened = '1';
+            }
+          } else if (!q && item.detailsEl.dataset.autoOpened === '1') {
+            item.detailsEl.open = false;
+            delete item.detailsEl.dataset.autoOpened;
+          }
+        }
+
+        if (visible) {
+          shown += 1;
+          visibleIds.add(item.id);
+        }
+      });
+
+      if (filterCountEl) {
+        filterCountEl.textContent = shown + '/' + cardIndex.length + ' thẻ';
+      }
+      if (emptyStateEl) {
+        emptyStateEl.classList.toggle('visible', shown === 0);
+      }
+      lbVisibleList = frameImgs.filter(img => {
+        const sid = img.dataset.secId || img.id.replace(/^img-/, '');
+        return visibleIds.has(sid);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        }
+      });
+    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+    if (chapterJumpEl) {
+      chapterJumpEl.addEventListener('change', () => {
+        const val = chapterJumpEl.value || '';
+        if (!val.startsWith('#')) return;
+        const target = document.getElementById(val.slice(1));
+        if (!target) {
+          chapterJumpEl.value = '';
+          return;
+        }
+        if (target.classList.contains('is-hidden')) {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          applyFilters();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        chapterJumpEl.value = '';
+      });
+    }
+
+    function renderLightbox() {
+      if (!lbVisibleList.length) return;
+      const img = lbVisibleList[lbIndex];
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-img').alt = img.alt;
+      const slideTag = img.dataset.tag ? (' · ' + img.dataset.tag) : '';
+      document.getElementById('lb-title').textContent = (lbIndex + 1) + '/' + lbVisibleList.length + ' · ' + (img.dataset.title || '') + slideTag;
+      const ytBtn = document.getElementById('lb-yt');
+      ytBtn.href = img.dataset.yt || '#';
+      ytBtn.textContent = '▶ YouTube (' + (img.dataset.ts || '') + ')';
+      document.getElementById('lb-cap').textContent = img.dataset.caption || '';
+    }
+
+    function openLightbox(globalIdx) {
+      const targetImg = frameImgs[globalIdx];
+      if (!targetImg) return;
+      const vIdx = lbVisibleList.indexOf(targetImg);
+      if (vIdx >= 0) {
+        lbIndex = vIdx;
+      } else {
+        lbVisibleList = frameImgs.slice();
+        lbIndex = Math.max(0, Math.min(globalIdx, lbVisibleList.length - 1));
+      }
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setCardSlide(secId, slideIdx) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const slides = Array.from(frame.querySelectorAll('.viewer-slide'));
+      if (!slides.length) return;
+      const next = (slideIdx + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const thumbs = Array.from(frame.querySelectorAll('.viewer-thumb'));
+      thumbs.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const activeImg = slides[next];
+      const tagEl = frame.querySelector('.plane-tag');
+      if (tagEl && activeImg.dataset.tag) tagEl.textContent = activeImg.dataset.tag;
+      const capEl = frame.querySelector('.img-caption');
+      if (capEl) capEl.textContent = activeImg.dataset.caption || '';
+      const cntEl = frame.querySelector('.viewer-counter');
+      if (cntEl) cntEl.textContent = (next + 1) + '/' + slides.length;
+      frame.dataset.activeSlide = String(next);
+    }
+
+    function stepCardSlide(secId, delta) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const cur = Number(frame.dataset.activeSlide) || 0;
+      setCardSlide(secId, cur + delta);
+    }
+
+    function openActiveCardLightbox(secId) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const activeImg = frame.querySelector('.viewer-slide.is-active') || frame.querySelector('.frame-img');
+      if (!activeImg) return;
+      const globalIdx = Number(activeImg.dataset.globalIdx);
+      openLightbox(Number.isFinite(globalIdx) ? globalIdx : 0);
+    }
+
+    function stepLightbox(delta) {
+      if (!lbVisibleList.length) return;
+      lbIndex = (lbIndex + delta + lbVisibleList.length) % lbVisibleList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function toggleAllTranscripts() {
+      const boxes = Array.from(document.querySelectorAll('.transcript-box'));
+      const anyClosed = boxes.some(b => !b.open);
+      boxes.forEach(b => {
+        b.open = anyClosed;
+        delete b.dataset.autoOpened;
+      });
+      const btn = document.getElementById('btnToggleAllSubs');
+      if (btn) btn.textContent = anyClosed ? '📕 Thu gọn tất cả phụ đề' : '📖 Mở tất cả phụ đề';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      const isLbOpen = lb.classList.contains('open');
+      if (isLbOpen) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && searchInput && (document.activeElement === searchInput || searchInput.value)) {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.blur();
+      }
+    });
+
+    applyFilters();
+
+    // ===== English Study Mode: Master Audio Engine, Bilingual Subtitles, Flashcards =====
+    (function initEnglishStudy() {
+      const audio = document.getElementById('masterAudio');
+      const players = Array.from(document.querySelectorAll('.audio-player'));
+      const speedSelect = document.getElementById('globalSpeed');
+      const subModeBtns = Array.from(document.querySelectorAll('.sub-mode-btn'));
+      const fab = document.getElementById('floatingAudioBar');
+      const fabLabel = document.getElementById('fabLabel');
+      const fabPauseBtn = document.getElementById('fabPauseBtn');
+      const fabStopBtn = document.getElementById('fabStopBtn');
+
+      let activePlayer = null;
+      let activeButton = null;
+      let activeButtonOrigHtml = '';
+      let activeKind = ''; // 'card' | 'sentence' | 'clip'
+      let activeLabel = '';
+      let activeRangeStart = 0;
+      let activeRangeEnd = Infinity;
+      let activeLoop = false;
+      let rafId = null;
+      let playNonce = 0;
+      let pendingSeekTarget = null;
+      const loopSet = new Set();
+
+      function fmtRel(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function setPlayerUI(pl, playing) {
+        if (!pl) return;
+        const btn = pl.querySelector('.ap-play');
+        if (btn) {
+          btn.classList.toggle('is-playing', playing);
+          btn.textContent = playing ? '⏸ Dừng' : '▶ Nghe đoạn';
+        }
+      }
+
+      function clearActiveButton() {
+        if (activeButton) {
+          activeButton.classList.remove('is-playing');
+          if (activeButtonOrigHtml) activeButton.textContent = activeButtonOrigHtml;
+          activeButton = null;
+          activeButtonOrigHtml = '';
+        }
+      }
+
+      function clearSpeakingHighlight() {
+        document.querySelectorAll('.sub-line-bi.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      }
+
+      function updateFab(visible, paused) {
+        if (!fab) return;
+        fab.classList.toggle('is-visible', !!visible);
+        if (fabLabel && activeLabel) fabLabel.textContent = activeLabel;
+        if (fabPauseBtn) fabPauseBtn.textContent = paused ? '▶ Tiếp' : '⏸ Tạm dừng';
+      }
+
+      function stopMonitor() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncCardProgress() {
+        if (!activePlayer || !audio) return;
+        const pStart = Number(activePlayer.dataset.start) || 0;
+        const pEnd = Number(activePlayer.dataset.end) || pStart;
+        const dur = Math.max(0.1, pEnd - pStart);
+        const cur = audio.currentTime;
+        const rel = Math.max(0, Math.min(dur, cur - pStart));
+        const fill = activePlayer.querySelector('.ap-progress-fill');
+        if (fill) fill.style.width = ((rel / dur) * 100).toFixed(1) + '%';
+        const timeEl = activePlayer.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = fmtRel(rel) + ' / ' + fmtRel(dur);
+
+        const card = document.getElementById(activePlayer.dataset.cardId);
+        if (card) {
+          const lines = Array.from(card.querySelectorAll('.sub-line-bi'));
+          let matched = null;
+          for (let i = 0; i < lines.length; i++) {
+            const s = Number(lines[i].dataset.start ?? lines[i].dataset.sec) || 0;
+            const e = Number(lines[i].dataset.end) || Infinity;
+            if (cur >= s - 0.05 && cur <= e + 0.05) {
+              matched = lines[i];
+              break;
+            }
+          }
+          lines.forEach(l => l.classList.toggle('is-speaking', l === matched));
+        }
+      }
+
+      function stopAudio(hideBar = true) {
+        playNonce += 1;
+        pendingSeekTarget = null;
+        stopMonitor();
+        if (audio) audio.pause();
+        if (activePlayer) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+        if (hideBar) {
+          updateFab(false, true);
+          activeKind = '';
+        } else {
+          updateFab(true, true);
+        }
+      }
+
+      function tickMonitor() {
+        if (!audio || audio.paused) {
+          rafId = null;
+          return;
+        }
+        if (audio.seeking) {
+          rafId = requestAnimationFrame(tickMonitor);
+          return;
+        }
+        const cur = audio.currentTime;
+        if (pendingSeekTarget !== null) {
+          if (Math.abs(cur - pendingSeekTarget) <= 1.5) {
+            pendingSeekTarget = null;
+          } else {
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+        }
+        if (activeKind === 'card' && activePlayer) {
+          syncCardProgress();
+        } else if (activeKind === 'sentence' && activePlayer) {
+          syncCardProgress();
+        }
+        if (cur >= activeRangeEnd - 0.02) {
+          if (activeKind === 'card' && activeLoop) {
+            pendingSeekTarget = activeRangeStart;
+            audio.currentTime = activeRangeStart;
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+          const finishedPl = activePlayer;
+          const wasCard = activeKind === 'card';
+          stopAudio(true);
+          if (wasCard && finishedPl) {
+            const fill = finishedPl.querySelector('.ap-progress-fill');
+            if (fill) fill.style.width = '100%';
+          }
+          return;
+        }
+        rafId = requestAnimationFrame(tickMonitor);
+      }
+
+      function startPlayback(opts) {
+        if (!audio) return;
+        const {
+          start,
+          end,
+          kind,
+          label,
+          player = null,
+          button = null,
+          stopText = '⏹ Dừng',
+          toggleIfSame = true,
+        } = opts;
+
+        // Clicking the exact same active button/player toggles immediate stop
+        if (toggleIfSame && !audio.paused) {
+          if ((button && button === activeButton) || (!button && player && player === activePlayer && activeKind === 'card')) {
+            stopAudio(true);
+            return;
+          }
+        }
+
+        // Clean up previous state
+        playNonce += 1;
+        const myNonce = playNonce;
+        stopMonitor();
+        if (activePlayer && activePlayer !== player) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+
+        activePlayer = player;
+        activeKind = kind;
+        activeLabel = label || '';
+        activeRangeStart = Math.max(0, Number(start) || 0);
+        activeRangeEnd = (Number(end) > activeRangeStart) ? Number(end) : (audio.duration || Infinity);
+        activeLoop = !!(kind === 'card' && player && loopSet.has(player.dataset.cardId));
+        pendingSeekTarget = activeRangeStart;
+
+        if (button) {
+          activeButton = button;
+          activeButtonOrigHtml = button.textContent || '';
+          button.classList.add('is-playing');
+          button.textContent = stopText;
+        }
+
+        if (player && kind === 'card') {
+          setPlayerUI(player, true);
+        } else if (player) {
+          setPlayerUI(player, false);
+        }
+
+        if (speedSelect) {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        }
+        updateFab(true, false);
+
+        const applySeekAndStart = () => {
+          if (myNonce !== playNonce) return;
+          if (Number(end) <= activeRangeStart && Number.isFinite(audio.duration) && audio.duration > activeRangeStart) {
+            activeRangeEnd = audio.duration;
+          }
+          if (Math.abs(audio.currentTime - activeRangeStart) > 0.12) {
+            try {
+              audio.currentTime = activeRangeStart;
+            } catch (_) {}
+          } else {
+            pendingSeekTarget = null;
+          }
+          stopMonitor();
+          rafId = requestAnimationFrame(tickMonitor);
+        };
+
+        audio.addEventListener('seeked', () => {
+          if (myNonce !== playNonce) return;
+          pendingSeekTarget = null;
+        }, { once: true });
+
+        // Call audio.play() synchronously inside user gesture so iOS Safari unlocks playback
+        if (audio.readyState >= 1) {
+          try {
+            audio.currentTime = activeRangeStart;
+          } catch (_) {}
+          audio.play().then(() => {
+            applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) stopAudio(true);
+          });
+        } else {
+          const onReady = () => {
+            audio.removeEventListener('loadedmetadata', onReady);
+            audio.removeEventListener('canplay', onReady);
+            applySeekAndStart();
+          };
+          audio.addEventListener('loadedmetadata', onReady, { once: true });
+          audio.addEventListener('canplay', onReady, { once: true });
+          audio.play().then(() => {
+            if (audio.readyState >= 1) applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) {
+              audio.removeEventListener('loadedmetadata', onReady);
+              audio.removeEventListener('canplay', onReady);
+              stopAudio(true);
+            }
+          });
+        }
+      }
+
+      if (fabPauseBtn && audio) {
+        fabPauseBtn.addEventListener('click', () => {
+          if (!audio.paused) {
+            audio.pause();
+            stopMonitor();
+            if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, false);
+            updateFab(true, true);
+          } else if (activeKind) {
+            audio.play().then(() => {
+              if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, true);
+              updateFab(true, false);
+              stopMonitor();
+              rafId = requestAnimationFrame(tickMonitor);
+            }).catch(() => {});
+          }
+        });
+      }
+      if (fabStopBtn) {
+        fabStopBtn.addEventListener('click', () => stopAudio(true));
+      }
+
+      players.forEach(pl => {
+        const cardId = pl.dataset.cardId;
+        const pStart = Number(pl.dataset.start) || 0;
+        const pEnd = Number(pl.dataset.end) || pStart;
+        const dur = Math.max(0, pEnd - pStart);
+        const timeEl = pl.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = '00:00 / ' + fmtRel(dur);
+
+        const playBtn = pl.querySelector('.ap-play');
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            const shortTitle = cardEl?.querySelector('.sec-title')?.textContent?.trim() || ('Thẻ ' + num);
+            const resumeStart = (activePlayer === pl && activeKind === 'card' && audio.currentTime >= pStart && audio.currentTime < pEnd - 0.15)
+              ? audio.currentTime
+              : pStart;
+            startPlayback({
+              start: resumeStart,
+              end: pEnd,
+              kind: 'card',
+              label: (num ? 'Thẻ ' + num + ' · ' : '') + shortTitle,
+              player: pl,
+            });
+          });
+        }
+        const loopBtn = pl.querySelector('.ap-loop');
+        if (loopBtn) {
+          loopBtn.addEventListener('click', () => {
+            if (loopSet.has(cardId)) {
+              loopSet.delete(cardId);
+              loopBtn.classList.remove('active');
+              if (activePlayer === pl) activeLoop = false;
+            } else {
+              loopSet.add(cardId);
+              loopBtn.classList.add('active');
+              if (activePlayer === pl) activeLoop = true;
+            }
+          });
+        }
+        const progWrap = pl.querySelector('.ap-progress-wrap');
+        if (progWrap) {
+          progWrap.addEventListener('click', (e) => {
+            const rect = progWrap.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const target = pStart + ratio * dur;
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            startPlayback({
+              start: target,
+              end: pEnd,
+              kind: 'card',
+              label: 'Thẻ ' + num + ' · ' + fmtRel(target),
+              player: pl,
+              toggleIfSame: false,
+            });
+          });
+        }
+      });
+
+      if (speedSelect && audio) {
+        speedSelect.addEventListener('change', () => {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        });
+      }
+
+      if (audio) {
+        audio.addEventListener('ended', () => stopAudio(true));
+      }
+
+      // Single-sentence play buttons (auto-stop at sentence end, click again to stop)
+      document.querySelectorAll('.sub-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const line = btn.closest('.sub-line-bi');
+          const start = Number(btn.dataset.start ?? btn.dataset.sec) || 0;
+          const end = Number(btn.dataset.end) || (start + 8);
+          const card = btn.closest('.lesson-card');
+          const pl = card ? card.querySelector('.audio-player') : null;
+          const tsLbl = btn.dataset.ts || fmtRel(start);
+          const enPreview = line?.querySelector('.sub-en')?.textContent?.trim() || ('Câu ' + tsLbl);
+          startPlayback({
+            start,
+            end,
+            kind: 'sentence',
+            label: '🔊 ' + enPreview.slice(0, 42),
+            player: pl,
+            button: btn,
+            stopText: '⏹ ' + tsLbl,
+          });
+        });
+      });
+
+      // Exact phrase / sentence clip buttons (on vocab cards, glossary, flashcards)
+      document.addEventListener('click', (e) => {
+        const vbtn = e.target.closest('.vocab-play-btn, .vocab-sent-btn');
+        if (!vbtn) return;
+        e.stopPropagation();
+        const isSent = vbtn.classList.contains('vocab-sent-btn');
+        const start = Number(vbtn.dataset.start ?? vbtn.dataset.sec) || 0;
+        const end = Number(vbtn.dataset.end) || (start + (isSent ? 6 : 2));
+        const label = vbtn.dataset.label || (isSent ? 'Nghe cả câu' : 'Nghe cụm từ');
+        startPlayback({
+          start,
+          end,
+          kind: 'clip',
+          label: (isSent ? '💬 ' : '🔊 ') + label,
+          player: null,
+          button: vbtn,
+          stopText: isSent ? '⏹ Dừng câu' : '⏹ Dừng',
+        });
+      });
+
+      // Subtitle mode switching (Song ngữ / Chỉ EN / Nghe chay)
+      function setSubMode(mode) {
+        document.body.classList.remove('submode-en', 'submode-blind');
+        if (mode === 'en') document.body.classList.add('submode-en');
+        if (mode === 'blind') document.body.classList.add('submode-blind');
+        subModeBtns.forEach(b => b.classList.toggle('active', b.dataset.submode === mode));
+        document.querySelectorAll('.sub-line-bi.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+      }
+      subModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => setSubMode(btn.dataset.submode || 'both'));
+      });
+
+      // Click blurred line to reveal/hide in active recall modes
+      document.querySelectorAll('.sub-line-bi').forEach(line => {
+        line.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          if (document.body.classList.contains('submode-en') || document.body.classList.contains('submode-blind')) {
+            line.classList.toggle('is-revealed');
+          }
+        });
+      });
+
+      // Vocab Studio Tabs
+      const studioTabs = Array.from(document.querySelectorAll('.studio-tab'));
+      const studioPanels = Array.from(document.querySelectorAll('.studio-panel'));
+      studioTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.panel;
+          studioTabs.forEach(t => t.classList.toggle('active', t === tab));
+          studioPanels.forEach(p => p.classList.toggle('is-hidden', p.id !== target));
+        });
+      });
+
+      // Master Glossary Search
+      const gSearch = document.getElementById('glossarySearch');
+      const gRows = Array.from(document.querySelectorAll('.glossary-table tbody tr'));
+      if (gSearch) {
+        gSearch.addEventListener('input', () => {
+          const q = normVi(gSearch.value.trim());
+          gRows.forEach(tr => {
+            const ok = !q || normVi(tr.textContent).includes(q);
+            tr.classList.toggle('is-hidden', !ok);
+          });
+        });
+      }
+
+      // Interactive Flashcards
+      const fcDataEl = document.getElementById('vocabFlashcardData');
+      const fcCard = document.getElementById('fcCard');
+      if (!fcDataEl || !fcCard) return;
+
+      let allVocab = [];
+      try { allVocab = JSON.parse(fcDataEl.textContent || '[]'); } catch (_) { allVocab = []; }
+      if (!allVocab.length) return;
+
+      const storeKey = 'yt_vocab_known_' + (fcDataEl.dataset.videoId || 'default');
+      let knownSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+        if (Array.isArray(saved)) knownSet = new Set(saved);
+      } catch (_) {}
+
+      let fcFilter = 'all';
+      let deck = allVocab.slice();
+      let idx = 0;
+
+      const fcTerm = document.getElementById('fcTerm');
+      const fcPos = document.getElementById('fcPos');
+      const fcIpa = document.getElementById('fcIpa');
+      const fcHint = document.getElementById('fcHint');
+      const fcAudioFront = document.getElementById('fcAudioFront');
+      const fcSentFront = document.getElementById('fcSentFront');
+      const fcVi = document.getElementById('fcVi');
+      const fcNuance = document.getElementById('fcNuance');
+      const fcEx = document.getElementById('fcEx');
+      const fcJump = document.getElementById('fcJump');
+      const fcCounter = document.getElementById('fcCounter');
+      const fcProgress = document.getElementById('fcProgress');
+      const fcKnownBtn = document.getElementById('fcKnownBtn');
+
+      function saveKnown() {
+        try { localStorage.setItem(storeKey, JSON.stringify(Array.from(knownSet))); } catch (_) {}
+      }
+
+      function rebuildDeck(keepShuffle) {
+        const base = fcFilter === 'unknown'
+          ? allVocab.filter(v => !knownSet.has(v.id))
+          : allVocab.slice();
+        if (keepShuffle) {
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = base[i]; base[i] = base[j]; base[j] = tmp;
+          }
+        }
+        deck = base;
+        idx = 0;
+        renderCard();
+      }
+
+      function renderCard() {
+        stopAudio(true);
+        const knownCount = allVocab.filter(v => knownSet.has(v.id)).length;
+        if (fcProgress) fcProgress.textContent = knownCount + '/' + allVocab.length + ' đã thuộc';
+        fcCard.classList.remove('is-flipped');
+
+        if (!deck.length) {
+          if (fcTerm) fcTerm.textContent = '🎉 Đã thuộc hết các thẻ!';
+          if (fcPos) fcPos.textContent = 'DONE';
+          if (fcIpa) fcIpa.textContent = '';
+          if (fcHint) fcHint.textContent = 'Chuyển sang “Tất cả” để ôn lại toàn bộ từ vựng.';
+          if (fcCounter) fcCounter.textContent = '0/0';
+          if (fcKnownBtn) fcKnownBtn.classList.remove('active');
+          return;
+        }
+        const item = deck[idx];
+        if (fcTerm) fcTerm.textContent = item.term || '';
+        if (fcPos) fcPos.textContent = item.pos || 'phrase';
+        if (fcIpa) fcIpa.textContent = item.ipa || '';
+        if (fcHint) fcHint.textContent = item.card_title ? ('Ngữ cảnh: ' + item.card_title + ' (' + (item.ts || '') + ')') : '';
+        if (fcAudioFront) {
+          const pStart = Number(item.phrase_start ?? item.sec) || 0;
+          const pEnd = Number(item.phrase_end) || (pStart + 2);
+          fcAudioFront.dataset.start = String(pStart);
+          fcAudioFront.dataset.end = String(pEnd);
+          fcAudioFront.dataset.sec = String(pStart);
+          fcAudioFront.dataset.cardId = item.card_id || '';
+          fcAudioFront.dataset.label = item.term || '';
+          fcAudioFront.textContent = '🔊 Nghe cụm từ';
+        }
+        if (fcSentFront) {
+          const sStart = Number(item.sent_start ?? item.sec) || 0;
+          const sEnd = Number(item.sent_end) || (sStart + 8);
+          fcSentFront.dataset.start = String(sStart);
+          fcSentFront.dataset.end = String(sEnd);
+          fcSentFront.dataset.sec = String(sStart);
+          fcSentFront.dataset.cardId = item.card_id || '';
+          fcSentFront.dataset.label = item.term || '';
+          fcSentFront.textContent = '💬 Nghe cả câu';
+        }
+        if (fcVi) fcVi.textContent = item.vi || '';
+        if (fcNuance) fcNuance.textContent = item.nuance || '';
+        if (fcEx) fcEx.textContent = item.example_en || '';
+        if (fcJump) {
+          fcJump.href = '#' + (item.card_id || '');
+          fcJump.textContent = '↗ Xem thẻ ' + (item.card_num || '');
+        }
+        if (fcCounter) fcCounter.textContent = (idx + 1) + '/' + deck.length;
+        if (fcKnownBtn) {
+          const isK = knownSet.has(item.id);
+          fcKnownBtn.classList.toggle('active', isK);
+          fcKnownBtn.textContent = isK ? '✓ Đã thuộc' : '○ Đánh dấu đã thuộc';
+        }
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcFlipBtn')?.addEventListener('click', () => {
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcPrevBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx - 1 + deck.length) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcNextBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx + 1) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcShuffleBtn')?.addEventListener('click', () => rebuildDeck(true));
+      fcKnownBtn?.addEventListener('click', () => {
+        if (!deck.length) return;
+        const item = deck[idx];
+        if (knownSet.has(item.id)) knownSet.delete(item.id);
+        else knownSet.add(item.id);
+        saveKnown();
+        if (fcFilter === 'unknown' && knownSet.has(item.id)) {
+          deck.splice(idx, 1);
+          if (idx >= deck.length) idx = 0;
+        }
+        renderCard();
+      });
+      document.querySelectorAll('.fc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fcFilter = btn.dataset.fcFilter || 'all';
+          document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          rebuildDeck(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('open')) return;
+        const rect = fcCard.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (e.code === 'Space' && inView) {
+          e.preventDefault();
+          stopAudio(true);
+          fcCard.classList.toggle('is-flipped');
+        }
+      });
+
+      renderCard();
+    })();
+</script>
+</body>
+</html>

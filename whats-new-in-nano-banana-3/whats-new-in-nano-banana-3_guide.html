@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lecture Guides" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="data:," />
+  <title>Nano Banana 3 có gì mới: Cô lập đối tượng, tách layer, mã hex/font, nền trong suốt &amp; SVG phân lớp</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-blue-bg: #eff6ff;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --yt-red: #dc2626;
+      --yt-red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --slate: #334155;
+      --slate-bg: #e2e8f0;
+      --viewer-bg: #0b0e14;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .box-notes code {
+      background: rgba(4, 120, 87, 0.1);
+      border-color: rgba(4, 120, 87, 0.22);
+      color: #064e3b;
+    }
+    .tldr-box code, .ch-summary code {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 24px 24px 20px;
+      border-bottom: 3px solid #ef4444;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.8vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .topbar .meta { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-back-lib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-back-lib:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-yt-main {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-yt-main:hover { background: #dc2626; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-print {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #fde047; }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+    .nav-tools {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 150px;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: #e2e8f0; color: #0f172a; }
+    .filter-group { display: inline-flex; gap: 6px; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .filter-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #f8fafc;
+    }
+    .filter-btn[data-filter="must"].active {
+      background: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chapter-select {
+      max-width: 215px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .chapter-select:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .empty-state.visible { display: block; }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .triage-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dc2626;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .triage-card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .tldr-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .triage-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .triage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .triage-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .triage-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .col-ch-time { white-space: nowrap; width: 125px; }
+    .mono-ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12.5px; }
+    .sub-dur { font-size: 11.5px; color: var(--text-muted); }
+    .ch-summary { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+    .col-ch-prio { white-space: nowrap; width: 115px; }
+    .prio-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .prio-must { background: #dcfce7; color: #166534; }
+    .prio-skim { background: #fef3c7; color: #92400e; }
+    .prio-opt { background: #f1f5f9; color: #475569; }
+    .col-ch-act { white-space: nowrap; width: 175px; }
+    .tbl-btn {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-right: 4px;
+    }
+    .tbl-jump { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid #bfdbfe; }
+    .tbl-jump:hover { background: #dbeafe; }
+    .tbl-yt { background: var(--yt-red-bg); color: var(--yt-red); border: 1px solid #fecaca; }
+    .tbl-yt:hover { background: #fee2e2; }
+    .tbl-muted { font-size: 11.5px; color: #94a3b8; margin-right: 6px; }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 1.08fr);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .lesson-card.is-hidden { display: none; }
+    .col-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+    .box-summary { padding: 20px 22px 18px; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-slate { background: var(--slate-bg); color: var(--slate); }
+    .dur-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .yt-pill {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yt-red);
+      background: var(--yt-red-bg);
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-pill:hover { background: #fee2e2; }
+    .sec-title { margin: 0 0 2px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+    .sec-subtitle { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 6px;
+    }
+    .notes-label { color: var(--accent-emerald); margin-top: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-blue { background: var(--accent-blue); }
+    .dot-emerald { background: var(--accent-emerald); }
+    .dot-slate { background: #475569; }
+    .summary-list {
+      margin: 0 0 14px;
+      padding: 12px 14px 12px 28px;
+      background: var(--accent-blue-bg);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+    .summary-list li + li { margin-top: 6px; }
+    .transcript-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .transcript-toggle {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+    }
+    .transcript-toggle::-webkit-details-marker { display: none; }
+    .transcript-toggle:hover { background: #f1f5f9; }
+    .toggle-left { display: inline-flex; align-items: center; gap: 7px; }
+    .toggle-hint { font-size: 12px; font-weight: 600; color: var(--accent-blue); }
+    .transcript-box[open] .toggle-hint { display: none; }
+    .transcript-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 420px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-size: 13.7px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .sub-ts {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      text-decoration: none;
+    }
+    .sub-ts:hover { background: #dbeafe; text-decoration: underline; }
+    .box-notes {
+      padding: 14px 22px 16px;
+      background: var(--accent-emerald-bg);
+      border-top: 1px solid var(--accent-emerald-border);
+    }
+    .notes-list { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: #064e3b; }
+    .notes-list li + li { margin-top: 6px; }
+    .col-media {
+      background: var(--viewer-bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+    .viewer-frame { width: 100%; display: flex; flex-direction: column; gap: 10px; position: sticky; top: calc(var(--nav-h, 56px) + 14px); }
+    .viewer-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plane-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .zoom-btn {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .frame-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+    }
+    .viewer-slide { display: none; }
+    .viewer-slide.is-active { display: block; }
+    .viewer-topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .viewer-nav-group { display: inline-flex; align-items: center; gap: 4px; }
+    .viewer-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .viewer-nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .viewer-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 3px;
+    }
+    .viewer-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      scrollbar-width: thin;
+    }
+    .viewer-thumb {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      color: #cbd5e1;
+      max-width: 118px;
+    }
+    .viewer-thumb:hover { background: rgba(255, 255, 255, 0.14); }
+    .viewer-thumb.is-active {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+    }
+    .viewer-thumb img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .viewer-thumb span {
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
+    }
+    .img-caption { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; text-align: center; }
+    .references-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .references-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .references-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-muted); }
+    .references-list li + li { margin-top: 6px; }
+    .references-list a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    .footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    /* ===== English Study Mode Styles ===== */
+    .mode-pill-group {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .sub-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-right: 1px solid #e2e8f0;
+    }
+    .sub-mode-btn:last-child { border-right: none; }
+    .sub-mode-btn.active { background: #4338ca; color: #fff; }
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .speed-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .audio-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin: 12px 0 8px;
+    }
+    .ap-play {
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+    .ap-play:hover { background: #2563eb; }
+    .ap-play.is-playing { background: #ef4444; }
+    .ap-progress-wrap {
+      flex: 1 1 120px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .ap-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #facc15;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .ap-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .ap-loop {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-loop.active {
+      background: #facc15;
+      border-color: #facc15;
+      color: #0f172a;
+    }
+    .vocab-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+    }
+    .vocab-label {
+      color: #4338ca;
+      margin-bottom: 8px;
+    }
+    .dot-indigo { background: #4338ca; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .vocab-item {
+      background: #fff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .vocab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .vocab-term { font-weight: 800; color: #1e1b4b; font-size: 13.5px; }
+    .vocab-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #64748b; }
+    .vocab-pos {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .vocab-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .vocab-play-btn {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-play-btn:hover { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .vocab-vi { color: #0f172a; font-weight: 600; }
+    .vocab-nuance { color: #475569; font-size: 12.2px; margin-top: 2px; }
+    .bilingual-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .bilingual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #eef2ff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #312e81;
+    }
+    .bilingual-body {
+      padding: 6px 10px 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line-bi {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sub-line-bi:last-child { border-bottom: none; }
+    .sub-line-bi.is-speaking {
+      background: #dbeafe;
+      box-shadow: inset 3px 0 0 #1d4ed8;
+    }
+    .sub-line-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-top: 2px;
+    }
+    .sub-play-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-play-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sub-yt-mini {
+      font-size: 11px;
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 700;
+      padding-left: 4px;
+    }
+    .sub-en {
+      font-size: 13.6px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.48;
+    }
+    .sub-vi {
+      font-size: 12.8px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    mark.vocab-hl {
+      background: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    body.submode-en .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(5px);
+      opacity: 0.45;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-en,
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(6px);
+      opacity: 0.38;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-en .sub-line-bi,
+    body.submode-blind .sub-line-bi { cursor: pointer; }
+    .sub-reveal-hint {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    /* Vocab Studio (Flashcards + Master Glossary) */
+    .vocab-studio {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .vocab-studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vocab-studio-head h2 { margin: 4px 0 0; font-size: 21px; font-weight: 800; }
+    .studio-tabs { display: flex; gap: 6px; }
+    .studio-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab.active { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .studio-panel.is-hidden { display: none; }
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .fc-progress {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .fc-card {
+      position: relative;
+      min-height: 250px;
+      border-radius: 14px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.08);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #a7f3d0;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .fc-term { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #1e1b4b; margin: 8px 0 4px; }
+    .fc-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .fc-hint { font-size: 13px; color: #64748b; max-width: 540px; margin-top: 6px; font-style: italic; }
+    .fc-vi-main { font-size: 20px; font-weight: 800; color: #064e3b; margin-bottom: 6px; }
+    .fc-nuance { font-size: 13.8px; color: #334155; margin-bottom: 8px; }
+    .fc-ex {
+      font-size: 13px;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.8);
+      border-left: 3px solid #047857;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      width: 100%;
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .fc-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fc-btn:hover { background: #f1f5f9; }
+    .fc-btn-primary { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .fc-btn-primary:hover { background: #3730a3; }
+    .fc-btn-known.active { background: #047857; border-color: #047857; color: #fff; }
+    .fc-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 72px; text-align: center; }
+    .glossary-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .glossary-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+    .glossary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .glossary-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .glossary-table tr:last-child td { border-bottom: none; }
+    .glossary-table tr.is-hidden { display: none; }
+    .vocab-play-btn.is-playing, .sub-play-btn.is-playing {
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+    }
+    .vocab-sent-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-sent-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .vocab-sent-btn.is-playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .fc-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+    }
+    .fc-audio-btn {
+      margin-left: 0 !important;
+      font-size: 12.5px !important;
+      padding: 5px 13px !important;
+      border-radius: 8px !important;
+    }
+    .floating-audio-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px 8px 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(8px);
+      max-width: min(92vw, 440px);
+    }
+    .floating-audio-bar.is-visible { display: flex; }
+    .fab-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .fab-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fab-pause { background: #3b82f6; color: #fff; }
+    .fab-pause:hover { background: #2563eb; }
+    .fab-stop { background: #ef4444; color: #fff; }
+    .fab-stop:hover { background: #dc2626; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1120px; width: 100%; text-align: center; }
+    .lightbox-inner img { max-height: 78vh; max-width: 100%; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-title { color: #f8fafc; font-size: 14px; font-weight: 700; }
+    .lb-yt {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lightbox-cap { color: #cbd5e1; font-size: 13.5px; margin-top: 10px; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .lesson-card { grid-template-columns: 1fr; }
+      .col-text { border-right: none; border-bottom: 1px solid var(--border); }
+      .viewer-frame { position: static; }
+      .filter-count { margin-left: 0; }
+    }
+    @media (max-width: 768px) {
+      .search-input, .chapter-select, .speed-select, .glossary-search { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: max(18px, env(safe-area-inset-top)) 14px 16px; }
+      .topbar-actions { width: 100%; gap: 8px; }
+      .btn-back-lib, .btn-yt-main, .btn-secondary, .btn-print { padding: 8px 11px; font-size: 13px; }
+      .nav-bar { position: static; padding: 10px 12px 8px; }
+      .container { margin: 14px auto 40px; padding: 0 10px; gap: 16px; }
+      .triage-card, .vocab-studio, .references-card { padding: 16px 14px; }
+      .box-summary { padding: 14px 14px 12px; }
+      .box-notes { padding: 12px 14px; }
+      .col-media { padding: 12px; }
+      .sec-title { font-size: 17px; }
+      .yt-pill { margin-left: 0; }
+      .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .ap-play, .ap-loop, .viewer-nav-btn, .zoom-btn { min-height: 32px; padding: 4px 9px; }
+      .floating-audio-bar { left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: none; justify-content: space-between; }
+      .fab-label { max-width: 48vw; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; font-size: 11.5px; }
+      .nav-bar, .topbar-actions, .btn-back-lib, .zoom-btn, .lightbox, .toggle-hint, .empty-state, .audio-player, .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .fc-toolbar, .fc-stage, .fc-controls, .studio-tabs, .glossary-search, .sub-reveal-hint, .floating-audio-bar, .viewer-nav-group, .viewer-thumbs { display: none !important; }
+      .studio-panel.is-hidden { display: block !important; }
+      body.submode-en .sub-vi, body.submode-blind .sub-en, body.submode-blind .sub-vi { filter: none !important; opacity: 1 !important; }
+      .bilingual-body { max-height: none; overflow: visible; }
+      .viewer-frame { position: static; }
+      .topbar { padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0; padding: 0; gap: 14px; }
+      .triage-card, .lesson-card, .references-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .lesson-card { grid-template-columns: 1.15fr 1.05fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .lesson-card.is-hidden { display: grid !important; }
+      .transcript-body { max-height: none; overflow: visible; }
+    }
+</style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="kicker">Google for Developers · Video ra mắt Nano Banana 3 (12/2026)</span>
+        <h1>Nano Banana 3 có gì mới: Cô lập đối tượng, tách layer, mã hex/font, nền trong suốt &amp; SVG phân lớp</h1>
+        <p class="meta">Google for Developers · Thời lượng: 01:27 · Đầy đủ toàn bộ video ra mắt (00:00 – 01:27), 8 chương chính thức, 20 thẻ phân tích theo mật độ demo trực quan</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-back-lib" href="../index.html">← Thư viện</a>
+        <a class="btn-yt-main" href="https://www.youtube.com/watch?v=tEteIRs6ma8" target="_blank" rel="noopener">▶ Mở video gốc YouTube</a>
+        <button type="button" class="btn-secondary" id="btnToggleAllSubs" onclick="toggleAllTranscripts()">📖 Mở tất cả phụ đề</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Điều hướng &amp; lọc bài giảng">
+    <div class="nav-tools">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="guideSearch" class="search-input" type="search" placeholder="Tìm tiêu đề, ý chính, từ vựng, phụ đề... (nhấn /)" autocomplete="off" />
+        <button type="button" id="btnClearSearch" class="search-clear" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      
+      
+      <select id="chapterJump" class="chapter-select" aria-label="Nhảy nhanh tới chương hoặc mục"><option value="">📑 Nhảy nhanh (8 chương)...</option><option value="#triage">★ Bản đồ lọc nhanh</option><option value="#sec-01">01. Giới thiệu Nano Banana 3 (00:00)</option><option value="#sec-02">02. Cô lập &amp; chỉnh sửa từng đối tượng (00:06)</option><option value="#sec-05">03. Tách hình ảnh thành các lớp riêng biệt (00:21)</option><option value="#sec-08">04. Kiểm soát mã màu Hex &amp; phông chữ (00:33)</option><option value="#sec-10">05. Tạo nền trong suốt cho sticker, icon &amp; logo (00:41)</option><option value="#sec-12">06. SVG phân lớp, chữ sửa trực tiếp &amp; hiệu ứng nhận thức cảnh (00:48)</option><option value="#sec-17">07. Những năng lực cốt lõi được nâng cấp (01:05)</option><option value="#sec-20">08. Dùng thử ngay (01:16)</option></select>
+      <span class="filter-count" id="filterCount">20/20 thẻ</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+        <section class="triage-card" id="triage">
+          <div class="triage-head">
+            <div>
+              <span class="triage-kicker">BẢN ĐỒ LỌC NHANH · ĐỌC TRONG 1 PHÚT</span>
+              <h2>Video này có đáng xem không? Nên nhảy thẳng tới đoạn nào?</h2>
+            </div>
+          </div>
+          <div class='tldr-box'><div class='tldr-row'><strong>Đánh giá nhanh:</strong> <strong>Rất đáng xem (1 phút 27 giây)</strong> — video cô đọng gần như toàn bộ tính năng đột phá của <strong>Nano Banana 3</strong>: chỉnh sửa từng đối tượng mà không hỏng nền, tách lớp tự động lấp nền ẩn (<em>inpainting</em>), khóa màu <code>hex</code> và tên <code>font</code>, xuất PNG nền trong suốt và đặc biệt là <strong>SVG phân lớp có chữ chỉnh sửa trực tiếp</strong> qua <code>Gemini API</code> hoặc <code>Google Flow</code>.</div><div class='tldr-row'><strong>Nên xem nếu:</strong> Nhà thiết kế đồ họa/UI, content creator cần asset thương hiệu chính xác, và lập trình viên/builder tích hợp tạo ảnh qua <code>Gemini API</code>, <code>Google Flow</code> hoặc <code>Google Antigravity</code>.</div><div class='tldr-row'><strong>Có thể lướt/bỏ qua:</strong> Video chỉ dài 87 giây nên có thể xem trọn một lần không cần tua. Chương mở đầu (<code>00:00–00:06</code>) và kết thúc (<code>01:16–01:27</code>) chỉ mang tính giới thiệu — có thể lướt nhanh để tập trung vào 6 chương demo cốt lõi từ <code>00:06</code> đến <code>01:16</code>.</div></div>
+          
+            <div class="triage-table-wrap">
+              <table class="triage-table">
+                <thead>
+                  <tr>
+                    <th>Mốc giờ</th>
+                    <th>Chương &amp; Nội dung chính</th>
+                    <th>Mức độ</th>
+                    <th>Đi tới</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+              <td class="col-ch-time"><span class="mono-ts">00:00 – 00:06</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Giới thiệu Nano Banana 3</strong><div class="ch-summary">Ra mắt Nano Banana 3 — mô hình tạo và chỉnh sửa hình ảnh tốt nhất hiện tại của Google.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-01">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=0s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:06 – 00:21</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Cô lập &amp; chỉnh sửa từng đối tượng</strong><div class="ch-summary">Nhận diện riêng từng vật thể/chủ thể; chạm, vẽ nháp (<em>doodle</em>) hoặc nhập prompt để đổi vật liệu/di chuyển mà phần còn lại giữ nguyên.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-02">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=6s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:21 – 00:33</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Tách hình ảnh thành các lớp riêng biệt</strong><div class="ch-summary">Tự động phân rã ảnh thành nền, đối tượng và chữ đồng thời lấp đầy phần bị che khuất để chỉnh từng lớp độc lập.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-05">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=21s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:33 – 00:41</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Kiểm soát mã màu Hex &amp; phông chữ</strong><div class="ch-summary">Đổi màu vật thể đúng chuẩn thương hiệu bằng mã <code>#hex</code> và đổi kiểu chữ trực tiếp bằng tên font.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-08">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=33s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:41 – 00:48</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Tạo nền trong suốt cho sticker, icon &amp; logo</strong><div class="ch-summary">Xuất asset đồ họa trên nền trong suốt (<em>transparent background</em>), sẵn sàng kéo thả vào bản thiết kế.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-10">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=41s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:48 – 01:05</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>SVG phân lớp, chữ sửa trực tiếp &amp; hiệu ứng nhận thức cảnh</strong><div class="ch-summary">Yêu cầu đầu ra <code>SVG</code> trong Gemini API hoặc Google Flow để nhận file phân lớp: chữ chỉnh sửa được, bóng đổ động và nhãn uốn theo bề mặt cong.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-12">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=48s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:05 – 01:16</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Những năng lực cốt lõi được nâng cấp</strong><div class="ch-summary">Cải thiện tính nhất quán đa lượt (<em>multi-turn consistency</em>), kiểm soát thương hiệu/phong cách và tỷ lệ khung hình (<em>aspect ratios</em>).</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-17">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=65s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:16 – 01:27</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Dùng thử ngay</strong><div class="ch-summary">Nano Banana 3 đã sẵn sàng trải nghiệm ngay; kêu gọi cộng đồng chia sẻ sản phẩm thực tế.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-opt">Tùy chọn</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-20">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=76s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+        </section>
+    <div class="empty-state" id="emptyState">Không tìm thấy thẻ nào khớp với từ khóa hoặc bộ lọc hiện tại.</div>
+    <article class="lesson-card" id="sec-01" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">01</span>
+                <span class="badge badge-slate">Mở đầu</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 6s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=0s" target="_blank" rel="noopener" title="Mở video gốc tại 00:00">▶ Xem YouTube (00:00 – 00:06) ↗</a>
+              </div>
+              <h2 class="sec-title">Giới thiệu tổng quan Nano Banana 3</h2>
+              <p class="sec-subtitle">Khởi động bản trình diễn nhanh toàn bộ nâng cấp nổi bật</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Google công bố <strong>Nano Banana 3</strong> là mô hình hình ảnh (<em>image model</em>) tốt nhất hiện tại của hãng.</li>
+<li>Video điểm nhanh hai nhóm lớn: bộ tính năng sáng tạo/phân lớp mới và các cải tiến cốt lõi cho quy trình sản xuất thực tế.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 00:00 – 00:06)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=0s" target="_blank" rel="noopener" title="Mở YouTube tại 00:00">[00:00]</a><span class="sub-txt">Nano Banana 3 đã ra mắt và đây là mô hình hình ảnh tốt nhất của chúng tôi từ trước tới nay.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=3s" target="_blank" rel="noopener" title="Mở YouTube tại 00:03">[00:03]</a><span class="sub-txt">Chúng tôi có rất nhiều điều để trình diễn, nên hãy bắt đầu ngay nhé.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-01" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Tổng quan tính năng</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-01')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-01" src="frames/scene_01.webp" alt="Giới thiệu tổng quan Nano Banana 3 - Tổng quan tính năng" class="frame-img viewer-slide is-active" data-sec-id="sec-01" data-global-idx="0" data-title="Giới thiệu tổng quan Nano Banana 3" data-tag="Tổng quan tính năng" data-caption="Lưới preview các bản demo nổi bật: lon nước, minh họa màu nước, bìa đĩa vinyl, vật thể tách lớp và cảnh chú ếch đội vương miện." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=0s" data-ts="00:00 – 00:06" onclick="openLightbox(0)" />
+              </div>
+              <p class="img-caption" id="cap-sec-01">Lưới preview các bản demo nổi bật: lon nước, minh họa màu nước, bìa đĩa vinyl, vật thể tách lớp và cảnh chú ếch đội vương miện.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-02" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">02</span>
+                <span class="badge badge-blue">Cô lập đối tượng</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 8s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=6s" target="_blank" rel="noopener" title="Mở video gốc tại 00:06">▶ Xem YouTube (00:06 – 00:14) ↗</a>
+              </div>
+              <h2 class="sec-title">Hiểu cấu trúc ảnh &amp; đổi vật liệu từng vật thể riêng lẻ</h2>
+              <p class="sec-subtitle">Demo chuyển chú ếch xanh sang chất liệu gốm sứ hoa văn xanh–trắng mà không làm biến dạng cảnh vật</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Mô hình thực sự <strong>nhận thức ngữ nghĩa</strong> (<em>semantic understanding</em>) từng đối tượng, chủ thể và chi tiết bên trong bức ảnh.</li>
+<li>Trong demo, chú ếch được đổi chất liệu sang gốm sứ hoa văn xanh–trắng (<code>Change material</code>) kèm tay nắm kéo di chuyển (<code>Drag to move</code>), <strong>cả ảnh phản chiếu trong gương vàng cũng tự cập nhật đồng bộ</strong>.</li>
+<li>Các vật thể xung quanh (nến nấm, khung gương, bình hoa lan xanh, phông nền) được bảo toàn nguyên vẹn.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 00:06 – 00:14)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=6s" target="_blank" rel="noopener" title="Mở YouTube tại 00:06">[00:06]</a><span class="sub-txt">Đầu tiên, Nano Banana 3 thực sự hiểu những gì đang có trong bức ảnh của bạn.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=10s" target="_blank" rel="noopener" title="Mở YouTube tại 00:10">[00:10]</a><span class="sub-txt">Mô hình nhìn thấy từng đối tượng, chủ thể và chi tiết riêng lẻ trong ảnh.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-02" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Object isolation · Change material</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-02')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-02" src="frames/scene_02.webp" alt="Hiểu cấu trúc ảnh &amp; đổi vật liệu từng vật thể riêng lẻ - Object isolation · Change material" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-02" data-global-idx="1" data-title="Hiểu cấu trúc ảnh &amp; đổi vật liệu từng vật thể riêng lẻ" data-tag="Object isolation · Change material" data-caption="Vùng chọn cô lập chú ếch với nhãn thao tác &#x27;Change material&#x27; và &#x27;Drag to move&#x27;. Phản chiếu trong gương cũng tự động đồng bộ thành gốm sứ." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=6s" data-ts="00:06 – 00:14" onclick="openLightbox(1)" />
+              </div>
+              <p class="img-caption" id="cap-sec-02">Vùng chọn cô lập chú ếch với nhãn thao tác &#x27;Change material&#x27; và &#x27;Drag to move&#x27;. Phản chiếu trong gương cũng tự động đồng bộ thành gốm sứ.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-03" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">03</span>
+                <span class="badge badge-blue">Cô lập đối tượng</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 3s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=14s" target="_blank" rel="noopener" title="Mở video gốc tại 00:14">▶ Xem YouTube (00:14 – 00:17) ↗</a>
+              </div>
+              <h2 class="sec-title">Tương tác trực quan bằng chạm, vẽ nháp hoặc prompt</h2>
+              <p class="sec-subtitle">Chuyển đổi liên tiếp sang chất liệu vải lông hồng mềm mịn ngay trên cùng vùng chọn</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Người dùng có 3 cách chỉ định đối tượng cần sửa: <strong>chạm (tap)</strong>, <strong>vẽ nháp đánh dấu (doodle)</strong> hoặc <strong>gõ prompt</strong>.</li>
+<li>Đổi vật liệu sang lông nhung màu hồng giữ nguyên hình dáng vương miện vàng, ánh sáng chiếu lên bề mặt và độ phản xạ đúng phối cảnh trong gương.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:14 – 00:17)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=14s" target="_blank" rel="noopener" title="Mở YouTube tại 00:14">[00:14]</a><span class="sub-txt">Vì vậy tất cả những gì bạn cần làm là chạm, vẽ nháp hoặc gõ một câu lệnh (prompt)</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Mẹo thực tế:</strong> Khi dùng qua giao diện hoặc API chỉnh sửa, hãy mô tả rõ phần cần giữ nguyên (ánh sáng, vương miện, góc máy) và chỉ nêu thay đổi vật liệu mục tiêu để tránh lan màu sang các chi tiết sát cạnh.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-03" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Tap · Doodle · Prompt</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-03')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-03" src="frames/scene_03.webp" alt="Tương tác trực quan bằng chạm, vẽ nháp hoặc prompt - Tap · Doodle · Prompt" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-03" data-global-idx="2" data-title="Tương tác trực quan bằng chạm, vẽ nháp hoặc prompt" data-tag="Tap · Doodle · Prompt" data-caption="Cùng một vùng đối tượng cô lập được đổi tiếp sang chất liệu thú bông hồng; chi tiết vương miện và ảnh phản chiếu trong gương vẫn nhất quán." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=14s" data-ts="00:14 – 00:17" onclick="openLightbox(2)" />
+              </div>
+              <p class="img-caption" id="cap-sec-03">Cùng một vùng đối tượng cô lập được đổi tiếp sang chất liệu thú bông hồng; chi tiết vương miện và ảnh phản chiếu trong gương vẫn nhất quán.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-04" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">04</span>
+                <span class="badge badge-blue">Cô lập đối tượng</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 4s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=17s" target="_blank" rel="noopener" title="Mở video gốc tại 00:17">▶ Xem YouTube (00:17 – 00:21) ↗</a>
+              </div>
+              <h2 class="sec-title">Phối màu &amp; chuyển phong cách từ ảnh tham chiếu lên sản phẩm</h2>
+              <p class="sec-subtitle">Giữ nguyên đế đá và góc chụp giày sneaker khi áp họa tiết từ thẻ áo khoác mẫu</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Cô lập đúng phần mục tiêu (đôi giày sneaker trên khối bê tông) để chỉnh cục bộ từ một ảnh tham chiếu phong cách (<em>reference swatch</em>).</li>
+<li>Hữu ích trực tiếp cho quy trình thiết kế sản phẩm/e-commerce: thử nhanh nhiều bảng màu hoặc họa tiết mà không cần chụp lại bối cảnh.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:17 – 00:21)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=17s" target="_blank" rel="noopener" title="Mở YouTube tại 00:17">[00:17]</a><span class="sub-txt">và bạn có thể chỉnh sửa đúng một phần đó trong khi toàn bộ phần còn lại của bức ảnh vẫn giữ nguyên.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-04" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Style transfer · Localized edit</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-04')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-04" src="frames/scene_04.webp" alt="Phối màu &amp; chuyển phong cách từ ảnh tham chiếu lên sản phẩm - Style transfer · Localized edit" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-04" data-global-idx="3" data-title="Phối màu &amp; chuyển phong cách từ ảnh tham chiếu lên sản phẩm" data-tag="Style transfer · Localized edit" data-caption="Kéo thẻ tham chiếu (mẫu áo khoác nhiều màu) đặt thẳng lên đôi giày sneaker để phối lại chất liệu/họa tiết mà không ảnh hưởng bệ đá." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=17s" data-ts="00:17 – 00:21" onclick="openLightbox(3)" />
+              </div>
+              <p class="img-caption" id="cap-sec-04">Kéo thẻ tham chiếu (mẫu áo khoác nhiều màu) đặt thẳng lên đôi giày sneaker để phối lại chất liệu/họa tiết mà không ảnh hưởng bệ đá.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-05" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">05</span>
+                <span class="badge badge-indigo">Tách lớp (Layers)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 6s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=21s" target="_blank" rel="noopener" title="Mở video gốc tại 00:21">▶ Xem YouTube (00:21 – 00:27) ↗</a>
+              </div>
+              <h2 class="sec-title">Phân rã ảnh phẳng thành nền, đối tượng và chữ</h2>
+              <p class="sec-subtitle">Chế độ xem phân tầng bóc tách riêng tiền cảnh, nhân vật, tảng đá và dãy núi</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Nano Banana 3 có khả năng <strong>tách lớp (<em>layer splitting</em>)</strong> trực tiếp từ một bức ảnh phẳng thành 3 nhóm chính: <strong>nền (background)</strong>, <strong>đối tượng (objects)</strong> và <strong>chữ (text)</strong>.</li>
+<li>Trong ví dụ, từng thành phần như tay cầm mũ, cụm hoa, nhân vật áo dài, tảng đá và yên ngựa đều có đường viền vùng chọn (<em>bounding box</em>) tách biệt rõ ràng.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:21 – 00:27)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=21s" target="_blank" rel="noopener" title="Mở YouTube tại 00:21">[00:21]</a><span class="sub-txt">Mô hình cũng có thể tách hình ảnh thành các lớp riêng biệt — gồm nền, các đối tượng và phần chữ.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-05" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Layer decomposition</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-05')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-05" src="frames/scene_05.webp" alt="Phân rã ảnh phẳng thành nền, đối tượng và chữ - Layer decomposition" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-05" data-global-idx="4" data-title="Phân rã ảnh phẳng thành nền, đối tượng và chữ" data-tag="Layer decomposition" data-caption="Bức ảnh cao nguyên được tách thành nhiều lớp riêng biệt: bàn tay cầm mũ (Mossy foreground), hoa, nhân vật, hai tảng đá/yên ngựa, sườn đồi và nền trời." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=21s" data-ts="00:21 – 00:27" onclick="openLightbox(4)" />
+              </div>
+              <p class="img-caption" id="cap-sec-05">Bức ảnh cao nguyên được tách thành nhiều lớp riêng biệt: bàn tay cầm mũ (Mossy foreground), hoa, nhân vật, hai tảng đá/yên ngựa, sườn đồi và nền trời.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-06" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">06</span>
+                <span class="badge badge-indigo">Tách lớp (Layers)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 4s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=27s" target="_blank" rel="noopener" title="Mở video gốc tại 00:27">▶ Xem YouTube (00:27 – 00:31) ↗</a>
+              </div>
+              <h2 class="sec-title">Tự động tái tạo phần nền bị che khuất phía sau mỗi lớp</h2>
+              <p class="sec-subtitle">Lớp Sky backdrop hoàn chỉnh không bị thủng lỗ khi nhấc nhân vật và tiền cảnh ra ngoài</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Điểm ăn tiền nhất: khi tách lớp, mô hình <strong>tự động vẽ bù (<em>inpainting</em>)</strong> toàn bộ phần nền ẩn đằng sau từng vật thể.</li>
+<li>Nhờ vậy, bạn có thể di chuyển, phóng to, ẩn hoặc thay thế một layer mà <strong>không để lại khoảng trống đen/trắng</strong> ở các lớp bên dưới.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:27 – 00:31)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=27s" target="_blank" rel="noopener" title="Mở YouTube tại 00:27">[00:27]</a><span class="sub-txt">Và đây là phần thú vị nhất: nó tự động lấp đầy bất cứ thứ gì đang bị che khuất phía sau mỗi mảnh ghép,</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-06" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Hidden region inpainting</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-06')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-06" src="frames/scene_06.webp" alt="Tự động tái tạo phần nền bị che khuất phía sau mỗi lớp - Hidden region inpainting" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-06" data-global-idx="5" data-title="Tự động tái tạo phần nền bị che khuất phía sau mỗi lớp" data-tag="Hidden region inpainting" data-caption="Khi di chuột chọn lớp nền trời phía sau (Sky backdrop), các mảng đồi và bầu trời vốn bị che bởi mũ/nhân vật đã được tự động lấp kín." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=27s" data-ts="00:27 – 00:31" onclick="openLightbox(5)" />
+              </div>
+              <p class="img-caption" id="cap-sec-06">Khi di chuột chọn lớp nền trời phía sau (Sky backdrop), các mảng đồi và bầu trời vốn bị che bởi mũ/nhân vật đã được tự động lấp kín.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-07" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">07</span>
+                <span class="badge badge-indigo">Tách lớp (Layers)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 2s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=31s" target="_blank" rel="noopener" title="Mở video gốc tại 00:31">▶ Xem YouTube (00:31 – 00:33) ↗</a>
+              </div>
+              <h2 class="sec-title">Ứng dụng thực tế: Catalog vật thể kiến trúc &amp; mặt bằng phòng</h2>
+              <p class="sec-subtitle">Giao diện Creative Space tách riêng 8 món nội thất từ phối cảnh Isometric Modern Architectural Room</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Minh họa sức mạnh của tách lớp khi tích hợp vào ứng dụng thiết kế: một ảnh phối cảnh phòng isometric được ánh xạ sang mặt bằng 2D và bảng <strong>Catalogue 8 vật thể</strong> (<code>Floor</code>, <code>Walls</code>, <code>Window</code>, <code>Shelving</code>, <code>Lamp</code>, <code>Rug</code>, <code>Sofa</code>, <code>Table</code>).</li>
+<li>Mỗi vật thể có nút bật/tắt hiển thị, chỉnh tỷ lệ/độ mờ và panel sửa riêng (như <code>Edit rug</code>) mà không phá vỡ cấu trúc căn phòng.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:31 – 00:33)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=31s" target="_blank" rel="noopener" title="Mở YouTube tại 00:31">[00:31]</a><span class="sub-txt">nhờ đó bạn có thể tùy chỉnh thoải mái một lớp mà không làm hỏng những lớp khác.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Lưu ý thực tế:</strong> Các kích thước hiển thị trên bản vẽ demo (<code>5.95 m × 6.09 m</code>) mang nhãn <em>Estimated scale</em> — phù hợp làm phác thảo ý tưởng (concept layout), không thay thế bản vẽ kỹ thuật CAD đo đạc chính xác.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-07" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Creative Space · Object Index</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-07')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-07" src="frames/scene_07.webp" alt="Ứng dụng thực tế: Catalog vật thể kiến trúc &amp; mặt bằng phòng - Creative Space · Object Index" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-07" data-global-idx="6" data-title="Ứng dụng thực tế: Catalog vật thể kiến trúc &amp; mặt bằng phòng" data-tag="Creative Space · Object Index" data-caption="Mặt bằng tự động (Room width ≈ 5.95 m, depth ≈ 6.09 m) đi kèm Catalogue 8 lớp vật thể độc lập: Floor, Walls, Window, Shelving, Lamp, Rug, Sofa, Table." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=31s" data-ts="00:31 – 00:33" onclick="openLightbox(6)" />
+              </div>
+              <p class="img-caption" id="cap-sec-07">Mặt bằng tự động (Room width ≈ 5.95 m, depth ≈ 6.09 m) đi kèm Catalogue 8 lớp vật thể độc lập: Floor, Walls, Window, Shelving, Lamp, Rug, Sofa, Table.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-08" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">08</span>
+                <span class="badge badge-teal">Màu &amp; Font</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 5s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=33s" target="_blank" rel="noopener" title="Mở video gốc tại 00:33">▶ Xem YouTube (00:33 – 00:38) ↗</a>
+              </div>
+              <h2 class="sec-title">Đổi màu vật thể chính xác theo mã Hex thương hiệu</h2>
+              <p class="sec-subtitle">Bìa đĩa vinyl &#x27;Electric Conservatory&#x27; gắn trực tiếp lệnh đổi màu #D7F287</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Hỗ trợ tuân thủ <strong>bộ nhận diện thương hiệu (<em>brand guidelines</em>)</strong>: truyền trực tiếp mã màu <code>#hex</code> để nhuộm lại đúng đối tượng mục tiêu.</li>
+<li>Trên màn hình minh họa bìa đĩa vinyl <em>Electric Conservatory</em>, thẻ lệnh chỉ định chính xác <code>Change colour to #D7F287</code> cùng tùy chọn đổi font <code>Phudu Black</code>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:33 – 00:38)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=33s" target="_blank" rel="noopener" title="Mở YouTube tại 00:33">[00:33]</a><span class="sub-txt">Bạn có bộ quy chuẩn thương hiệu (brand guidelines) chứ? Hãy đưa cho Nano Banana 3 một mã màu hex để đổi màu đối tượng,</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-08" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Hex color control</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-08')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-08" src="frames/scene_08.webp" alt="Đổi màu vật thể chính xác theo mã Hex thương hiệu - Hex color control" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-08" data-global-idx="7" data-title="Đổi màu vật thể chính xác theo mã Hex thương hiệu" data-tag="Hex color control" data-caption="Khung chọn bao quanh bìa đĩa vinyl với nhãn thao tác &#x27;Change colour to #D7F287&#x27; và &#x27;Change font to Phudu Black&#x27;." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=33s" data-ts="00:33 – 00:38" onclick="openLightbox(7)" />
+              </div>
+              <p class="img-caption" id="cap-sec-08">Khung chọn bao quanh bìa đĩa vinyl với nhãn thao tác &#x27;Change colour to #D7F287&#x27; và &#x27;Change font to Phudu Black&#x27;.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-09" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">09</span>
+                <span class="badge badge-teal">Màu &amp; Font</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 3s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=38s" target="_blank" rel="noopener" title="Mở video gốc tại 00:38">▶ Xem YouTube (00:38 – 00:41) ↗</a>
+              </div>
+              <h2 class="sec-title">Đổi kiểu chữ trong ảnh bằng cách nêu tên font</h2>
+              <p class="sec-subtitle">Cùng bìa đĩa vinyl giữ nguyên bàn tay, tracklist và họa tiết hoa nhưng thay đổi typography</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Chỉ cần <strong>gọi đúng tên font</strong> (ví dụ: <code>Phudu Black</code>, <code>Averia Serif Libre Bold Italic</code>) để đổi phong cách chữ ngay trên bề mặt ảnh thật.</li>
+<li>Họa tiết hoa vẽ tay, bàn tay cầm bìa đĩa và danh sách bài hát nhỏ phía dưới (<code>A1–B3</code>) vẫn giữ được phối cảnh nghiêng tự nhiên.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:38 – 00:41)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=38s" target="_blank" rel="noopener" title="Mở YouTube tại 00:38">[00:38]</a><span class="sub-txt">hoặc chỉ cần nêu tên một phông chữ để đổi kiểu chữ là xong ngay.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Mẹo prompt:</strong> Kết hợp cả mã màu hex và tên Google Font cụ thể (như <code>Change font to Phudu Black</code> và <code>Change colour to #D7F287</code>) để đạt độ nhất quán thương hiệu cao hơn so với mô tả mơ hồ như 'màu xanh chanh' hay 'chữ đậm hiện đại'.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-09" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Font restyling</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-09')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-09" src="frames/scene_09.webp" alt="Đổi kiểu chữ trong ảnh bằng cách nêu tên font - Font restyling" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-09" data-global-idx="8" data-title="Đổi kiểu chữ trong ảnh bằng cách nêu tên font" data-tag="Font restyling" data-caption="Tiêu đề chuyển sang chữ in hoa đậm cô đọng; giao diện tiếp tục gợi ý &#x27;Change font to Averia Serif Libre Bold Italic&#x27; và mã màu &#x27;#BB800C&#x27;." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=38s" data-ts="00:38 – 00:41" onclick="openLightbox(8)" />
+              </div>
+              <p class="img-caption" id="cap-sec-09">Tiêu đề chuyển sang chữ in hoa đậm cô đọng; giao diện tiếp tục gợi ý &#x27;Change font to Averia Serif Libre Bold Italic&#x27; và mã màu &#x27;#BB800C&#x27;.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-10" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">10</span>
+                <span class="badge badge-emerald">Nền trong suốt</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 4s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=41s" target="_blank" rel="noopener" title="Mở video gốc tại 00:41">▶ Xem YouTube (00:41 – 00:45) ↗</a>
+              </div>
+              <h2 class="sec-title">Tạo sticker, icon và logo với nền trong suốt gốc</h2>
+              <p class="sec-subtitle">Minh họa công cụ Sticker Studio chạy Nano Banana 3 ở chế độ 1:1 · 2K</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Tạo trực tiếp <strong>sticker, biểu tượng (<em>icon</em>) hoặc logo</strong> trên <strong>nền trong suốt (<em>native transparent background</em>)</strong> — không phải tách nền hậu kỳ.</li>
+<li>Giao diện <strong>Sticker Studio</strong> cho thấy cấu hình <code>NANO BANANA 3 · 1:1 · 2K</code>, chọn phong cách (<code>felt patch</code>, <code>tarot</code>, <code>Finish line</code>), chọn tối đa bảng màu chính và nút xuất <code>SAVE PNG</code>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:41 – 00:45)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=41s" target="_blank" rel="noopener" title="Mở YouTube tại 00:41">[00:41]</a><span class="sub-txt">Nếu bạn cần một nhãn dán (sticker), một biểu tượng (icon) hay một logo, bạn có thể tạo nó</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-10" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Native transparency · PNG</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-10')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-10" src="frames/scene_10.webp" alt="Tạo sticker, icon và logo với nền trong suốt gốc - Native transparency · PNG" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-10" data-global-idx="9" data-title="Tạo sticker, icon và logo với nền trong suốt gốc" data-tag="Native transparency · PNG" data-caption="Sticker Studio cho phép chọn style (&#x27;felt patch&#x27;, &#x27;dot image&#x27;, &#x27;tarot&#x27;, &#x27;Finish line&#x27;), nhập chữ &#x27;Final_FINAL_v2.jpeg&#x27;, khóa bảng màu và xuất SAVE PNG." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=41s" data-ts="00:41 – 00:45" onclick="openLightbox(9)" />
+              </div>
+              <p class="img-caption" id="cap-sec-10">Sticker Studio cho phép chọn style (&#x27;felt patch&#x27;, &#x27;dot image&#x27;, &#x27;tarot&#x27;, &#x27;Finish line&#x27;), nhập chữ &#x27;Final_FINAL_v2.jpeg&#x27;, khóa bảng màu và xuất SAVE PNG.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-11" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">11</span>
+                <span class="badge badge-emerald">Nền trong suốt</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 3s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=45s" target="_blank" rel="noopener" title="Mở video gốc tại 00:45">▶ Xem YouTube (00:45 – 00:48) ↗</a>
+              </div>
+              <h2 class="sec-title">Kéo thả ngay vào bản thiết kế không cần xử lý viền</h2>
+              <p class="sec-subtitle">Tám sticker nền trong suốt dán gọn lên mockup máy tính Chromebook</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Asset xuất ra ở dạng cắt viền sạch (<em>clean alpha cutout</em>), sẵn sàng thả thẳng vào Figma, slide, web hoặc bản mockup sản phẩm.</li>
+<li>Đảm bảo tính đồng nhất thẩm mỹ khi kết hợp nhiều sticker có phong cách khác nhau trên cùng một bề mặt.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:45 – 00:48)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=45s" target="_blank" rel="noopener" title="Mở YouTube tại 00:45">[00:45]</a><span class="sub-txt">trên nền trong suốt, sẵn sàng thả ngay vào các bản thiết kế của bạn.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-11" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Ready to drop in</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-11')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-11" src="frames/scene_11.webp" alt="Kéo thả ngay vào bản thiết kế không cần xử lý viền - Ready to drop in" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-11" data-global-idx="10" data-title="Kéo thả ngay vào bản thiết kế không cần xử lý viền" data-tag="Ready to drop in" data-caption="Các sticker viền cắt sạch sẽ (không viền trắng thừa/răng cưa) được dán trực tiếp lên nắp laptop Chromebook để xem trước bản in." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=45s" data-ts="00:45 – 00:48" onclick="openLightbox(10)" />
+              </div>
+              <p class="img-caption" id="cap-sec-11">Các sticker viền cắt sạch sẽ (không viền trắng thừa/răng cưa) được dán trực tiếp lên nắp laptop Chromebook để xem trước bản in.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-12" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">12</span>
+                <span class="badge badge-amber">SVG phân lớp</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 4s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=48s" target="_blank" rel="noopener" title="Mở video gốc tại 00:48">▶ Xem YouTube (00:48 – 00:52) ↗</a>
+              </div>
+              <h2 class="sec-title">Dành cho builder &amp; designer: Xuất file SVG phân lớp</h2>
+              <p class="sec-subtitle">Đồ họa vector typography &#x27;CREATIVES&#x27; lồng mặt nạ hoa xương rồng có tay cầm chỉnh sửa trực tiếp</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Bước ngoặt cho <strong>lập trình viên (<em>builders</em>)</strong> và <strong>nhà thiết kế (<em>designers</em>)</strong>: đồ họa vector phân lớp với khung chọn đối tượng trực quan.</li>
+<li>Trong ví dụ, từng chữ cái <code>CRE / ATI / VES</code> tách rõ như mặt nạ (<em>clipping mask</em>) lồng ảnh macro hoa xương rồng bên trong.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:48 – 00:52)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=49s" target="_blank" rel="noopener" title="Mở YouTube tại 00:49">[00:49]</a><span class="sub-txt">Nào, các lập trình viên và nhà thiết kế ơi, tính năng này dành riêng cho bạn đây.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-12" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Layered SVG · Vector mask</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-12')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-12" src="frames/scene_12.webp" alt="Dành cho builder &amp; designer: Xuất file SVG phân lớp - Layered SVG · Vector mask" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-12" data-global-idx="11" data-title="Dành cho builder &amp; designer: Xuất file SVG phân lớp" data-tag="Layered SVG · Vector mask" data-caption="Chữ &#x27;CREATIVES&#x27; chia lưới 3×3 đóng vai trò vector clipping mask trên ảnh hoa xương rồng ánh sắc cầu vồng, kèm khung chọn bounding box." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=48s" data-ts="00:48 – 00:52" onclick="openLightbox(11)" />
+              </div>
+              <p class="img-caption" id="cap-sec-12">Chữ &#x27;CREATIVES&#x27; chia lưới 3×3 đóng vai trò vector clipping mask trên ảnh hoa xương rồng ánh sắc cầu vồng, kèm khung chọn bounding box.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-13" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">13</span>
+                <span class="badge badge-amber">SVG phân lớp</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 4s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=52s" target="_blank" rel="noopener" title="Mở video gốc tại 00:52">▶ Xem YouTube (00:52 – 00:56) ↗</a>
+              </div>
+              <h2 class="sec-title">Gọi SVG qua Gemini API hoặc Google Flow — chữ sống &amp; khúc xạ kính</h2>
+              <p class="sec-subtitle">Chữ &#x27;GAMBIT&#x27; chỉnh sửa trực tiếp xuyên qua quân mã thủy tinh với tán sắc màu quang học</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Hỗ trợ yêu cầu đầu ra <code>SVG</code> trực tiếp trong <strong>Gemini API</strong> hoặc trong <strong>Google Flow</strong>.</li>
+<li>Khung chọn màu xanh chứng minh <code>GAMBIT</code> là đối tượng chữ có thể chỉnh sửa lại nội dung/kích thước, trong khi hiệu ứng khúc xạ qua quân mã thủy tinh vẫn giữ độ chân thực quang học.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:52 – 00:56)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=52s" target="_blank" rel="noopener" title="Mở YouTube tại 00:52">[00:52]</a><span class="sub-txt">Hãy yêu cầu đầu ra SVG trong Gemini API hoặc trong Google Flow</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Hiệu chỉnh phụ đề:</strong> Phụ đề tự động gốc bị nhận sai thành <em>'and the Gemini API are in Google Flow'</em>; kiểm tra bản gốc <code>en-orig.json3</code> xác nhận đúng là <em>'in the Gemini API or in Google Flow'</em>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-13" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Gemini API · Google Flow</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-13')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-13" src="frames/scene_13.webp" alt="Gọi SVG qua Gemini API hoặc Google Flow — chữ sống &amp; khúc xạ kính - Gemini API · Google Flow" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-13" data-global-idx="12" data-title="Gọi SVG qua Gemini API hoặc Google Flow — chữ sống &amp; khúc xạ kính" data-tag="Gemini API · Google Flow" data-caption="Văn bản vector &#x27;GAMBIT&#x27; đặt sau quân cờ mã bằng thủy tinh trong suốt; hiệu ứng khúc xạ và tán sắc RGB bám sát từng đường cong." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=52s" data-ts="00:52 – 00:56" onclick="openLightbox(12)" />
+              </div>
+              <p class="img-caption" id="cap-sec-13">Văn bản vector &#x27;GAMBIT&#x27; đặt sau quân cờ mã bằng thủy tinh trong suốt; hiệu ứng khúc xạ và tán sắc RGB bám sát từng đường cong.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-14" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">14</span>
+                <span class="badge badge-amber">SVG phân lớp</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 2s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=56s" target="_blank" rel="noopener" title="Mở video gốc tại 00:56">▶ Xem YouTube (00:56 – 00:58) ↗</a>
+              </div>
+              <h2 class="sec-title">Nhận file phân lớp thay vì ảnh phẳng — ánh sáng tương tác động</h2>
+              <p class="sec-subtitle">Chiếc đèn cây màu cam tách lớp riêng với quầng sáng vàng ấm phản chiếu đúng lên tường xanh &amp; bàn</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Kết quả trả về là <strong>một file phân lớp hoàn chỉnh</strong> (<em>layered file</em>) thay vì ảnh bitmap phẳng (<em>flat image</em>) khó chỉnh sửa.</li>
+<li>Các thành phần chiếu sáng như đèn cây tách riêng vẫn duy trì tương tác ánh sáng ấm–lạnh nhất quán với đồ nội thất xung quanh.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:56 – 00:58)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=56s" target="_blank" rel="noopener" title="Mở YouTube tại 00:56">[00:56]</a><span class="sub-txt">và bạn sẽ nhận được một file phân lớp thay vì một bức ảnh phẳng.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-14" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Layered output vs flat image</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-14')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-14" src="frames/scene_14.webp" alt="Nhận file phân lớp thay vì ảnh phẳng — ánh sáng tương tác động - Layered output vs flat image" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-14" data-global-idx="13" data-title="Nhận file phân lớp thay vì ảnh phẳng — ánh sáng tương tác động" data-tag="Layered output vs flat image" data-caption="Bounding box bao quanh đèn vòm cam tách rời khỏi ghế xanh và bàn tròn; ánh sáng ấm hắt tự nhiên xuống mặt sàn bê tông và bìa sách." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=56s" data-ts="00:56 – 00:58" onclick="openLightbox(13)" />
+              </div>
+              <p class="img-caption" id="cap-sec-14">Bounding box bao quanh đèn vòm cam tách rời khỏi ghế xanh và bàn tròn; ánh sáng ấm hắt tự nhiên xuống mặt sàn bê tông và bìa sách.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-15" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">15</span>
+                <span class="badge badge-amber">Hiệu ứng cảnh</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 4s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=58s" target="_blank" rel="noopener" title="Mở video gốc tại 00:58">▶ Xem YouTube (00:58 – 01:02) ↗</a>
+              </div>
+              <h2 class="sec-title">Chữ chỉnh sửa hoàn toàn &amp; uốn bám theo bề mặt kim loại cong</h2>
+              <p class="sec-subtitle">Con trỏ soạn thảo nằm ngay cuối chữ &#x27;SODA&#x27; trên lon nhôm phủ bọt và giọt nước ngưng tụ</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Chữ giữ nguyên trạng thái <strong>chỉnh sửa trực tiếp (<em>fully editable</em>)</strong> — thể hiện qua con trỏ văn bản ngay sau chữ <code>SODA|</code>.</li>
+<li>Chữ vẫn hòa quyện vật lý với bề mặt cong, bóng phản chiếu kim loại và vùng bọt phủ bên mép lon.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:58 – 01:02)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=59s" target="_blank" rel="noopener" title="Mở YouTube tại 00:59">[00:59]</a><span class="sub-txt">Phần chữ luôn chỉnh sửa được hoàn toàn. Bóng đổ thay đổi động (dynamically),</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-15" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Live editable text</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-15')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-15" src="frames/scene_15.webp" alt="Chữ chỉnh sửa hoàn toàn &amp; uốn bám theo bề mặt kim loại cong - Live editable text" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-15" data-global-idx="14" data-title="Chữ chỉnh sửa hoàn toàn &amp; uốn bám theo bề mặt kim loại cong" data-tag="Live editable text" data-caption="Dòng chữ &#x27;SODA|&#x27; có con trỏ đang soạn thảo nằm bám sát độ cong thân lon nhôm lạnh cùng lớp bọt đá chân thực." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=58s" data-ts="00:58 – 01:02" onclick="openLightbox(14)" />
+              </div>
+              <p class="img-caption" id="cap-sec-15">Dòng chữ &#x27;SODA|&#x27; có con trỏ đang soạn thảo nằm bám sát độ cong thân lon nhôm lạnh cùng lớp bọt đá chân thực.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-16" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">16</span>
+                <span class="badge badge-amber">Hiệu ứng cảnh</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 3s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=62s" target="_blank" rel="noopener" title="Mở video gốc tại 01:02">▶ Xem YouTube (01:02 – 01:05) ↗</a>
+              </div>
+              <h2 class="sec-title">Bóng đổ thích ứng động khi di chuyển vật thể trong cảnh</h2>
+              <p class="sec-subtitle">Lọ hoa thủy tinh xanh với khung chọn di chuyển, ánh sáng xuyên qua thân lọ tạo vệt bóng xanh trên mặt bàn</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Hiệu ứng <strong>nhận thức bối cảnh (<em>scene-aware effects</em>)</strong>: khi xoay hoặc dời đối tượng, bóng đổ và độ xuyên sáng tự tính toán lại theo nguồn sáng trong cảnh.</li>
+<li>Đặc biệt hữu ích cho thiết kế bao bì, mockup sản phẩm cần di chuyển vị trí chữ/vật thể nhiều lần mà không phải vẽ bóng thủ công.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 01:02 – 01:05)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=62s" target="_blank" rel="noopener" title="Mở YouTube tại 01:02">[01:02]</a><span class="sub-txt">nhãn dán tự uốn ôm theo các bề mặt cong,</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-16" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Scene-aware shadows</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-16')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-16" src="frames/scene_16.webp" alt="Bóng đổ thích ứng động khi di chuyển vật thể trong cảnh - Scene-aware shadows" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-16" data-global-idx="15" data-title="Bóng đổ thích ứng động khi di chuyển vật thể trong cảnh" data-tag="Scene-aware shadows" data-caption="Khung đối tượng cô lập bình hoa anh túc thủy tinh xanh; ánh sáng xuyên qua nước và kính đổ bóng màu xanh mềm trên mặt phẳng bàn." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=62s" data-ts="01:02 – 01:05" onclick="openLightbox(15)" />
+              </div>
+              <p class="img-caption" id="cap-sec-16">Khung đối tượng cô lập bình hoa anh túc thủy tinh xanh; ánh sáng xuyên qua nước và kính đổ bóng màu xanh mềm trên mặt phẳng bàn.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-17" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">17</span>
+                <span class="badge badge-emerald">Nâng cấp cốt lõi</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 6s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=65s" target="_blank" rel="noopener" title="Mở video gốc tại 01:05">▶ Xem YouTube (01:05 – 01:11) ↗</a>
+              </div>
+              <h2 class="sec-title">Nhãn in bám theo nếp gấp mềm &amp; mở đầu loạt nâng cấp cốt lõi</h2>
+              <p class="sec-subtitle">Dòng chữ &#x27;ORDER&#x27; nằm trong bounding box nhưng vẫn bóp méo tự nhiên theo từng nếp nhăn túi nilon</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Không chỉ bám trên lon cứng, nhãn chữ còn <strong>bám theo bề mặt mềm nhiều nếp gấp</strong> như túi nhựa trắng <em>OUT OF ORDER</em>.</li>
+<li>Chuyển sang phần tổng hợp những năng lực được sử dụng thường xuyên nhất vừa được nâng cấp mạnh mẽ.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 01:05 – 01:11)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=65s" target="_blank" rel="noopener" title="Mở YouTube tại 01:05">[01:05]</a><span class="sub-txt">và đó mới chỉ là những tính năng mới. Chúng tôi cũng đã nâng cấp những khả năng mà bạn dùng nhiều nhất,</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-17" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Curved wrap + Core upgrades</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-17')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-17" src="frames/scene_17.webp" alt="Nhãn in bám theo nếp gấp mềm &amp; mở đầu loạt nâng cấp cốt lõi - Curved wrap + Core upgrades" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-17" data-global-idx="16" data-title="Nhãn in bám theo nếp gấp mềm &amp; mở đầu loạt nâng cấp cốt lõi" data-tag="Curved wrap + Core upgrades" data-caption="Chữ xanh &#x27;ORDER&#x27; có tay nắm vector chỉnh sửa trực tiếp, uốn lượn chân thực theo nếp nhăn và độ bóng trên túi nhựa trắng &#x27;OUT OF ORDER&#x27;." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=65s" data-ts="01:05 – 01:11" onclick="openLightbox(16)" />
+              </div>
+              <p class="img-caption" id="cap-sec-17">Chữ xanh &#x27;ORDER&#x27; có tay nắm vector chỉnh sửa trực tiếp, uốn lượn chân thực theo nếp nhăn và độ bóng trên túi nhựa trắng &#x27;OUT OF ORDER&#x27;.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-18" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">18</span>
+                <span class="badge badge-emerald">Nâng cấp cốt lõi</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 2s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=71s" target="_blank" rel="noopener" title="Mở video gốc tại 01:11">▶ Xem YouTube (01:11 – 01:13) ↗</a>
+              </div>
+              <h2 class="sec-title">Cải thiện tính nhất quán đa lượt: Nano Banana 2.1 vs 3</h2>
+              <p class="sec-subtitle">So sánh trực diện khả năng giữ đồng nhất người mẫu, trang phục và chiều sâu bối cảnh</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>So sánh trực tiếp giữa <strong>Nano Banana 2.1</strong> (trái) và <strong>Nano Banana 3</strong> (phải) trên cùng một nhân vật mặc áo khoác họa tiết bò sữa ngồi trên đôn cam chấm bi.</li>
+<li>Bản 3 nâng rõ rệt <strong>tính nhất quán đa lượt (<em>multi-turn consistency</em>)</strong>: khuôn mặt, dáng ngồi, chất liệu lông và ánh sáng nền hòa quyện tự nhiên hơn (không còn cảm giác phông tranh dựng phẳng như bản cũ).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 01:11 – 01:13)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=70s" target="_blank" rel="noopener" title="Mở YouTube tại 01:10">[01:10]</a><span class="sub-txt">bao gồm tính nhất quán qua nhiều lượt chỉnh sửa (multi-turn consistency),</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-18" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Multi-turn consistency</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-18')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-18" src="frames/scene_18.webp" alt="Cải thiện tính nhất quán đa lượt: Nano Banana 2.1 vs 3 - Multi-turn consistency" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-18" data-global-idx="17" data-title="Cải thiện tính nhất quán đa lượt: Nano Banana 2.1 vs 3" data-tag="Multi-turn consistency" data-caption="Trái: Created with Nano Banana 2.1. Phải: Created with Nano Banana 3 — giữ đúng người mẫu, áo khoác lông và đôn cam chấm bi nhưng bối cảnh đồi núi và ánh sáng liền lạc tự nhiên hơn." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=71s" data-ts="01:11 – 01:13" onclick="openLightbox(17)" />
+              </div>
+              <p class="img-caption" id="cap-sec-18">Trái: Created with Nano Banana 2.1. Phải: Created with Nano Banana 3 — giữ đúng người mẫu, áo khoác lông và đôn cam chấm bi nhưng bối cảnh đồi núi và ánh sáng liền lạc tự nhiên hơn.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-19" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">19</span>
+                <span class="badge badge-emerald">Nâng cấp cốt lõi</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 3s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=73s" target="_blank" rel="noopener" title="Mở video gốc tại 01:13">▶ Xem YouTube (01:13 – 01:16) ↗</a>
+              </div>
+              <h2 class="sec-title">Kiểm soát thương hiệu, phong cách &amp; đa dạng tỷ lệ khung hình</h2>
+              <p class="sec-subtitle">Artwork &#x27;MOTHPIT&#x27; lồng chất liệu cánh bướm đêm đa sắc sắc nét</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Củng cố khả năng <strong>kiểm soát thương hiệu và phong cách (<em>brand and style control</em>)</strong> với độ chi tiết texture phức tạp như artwork <code>MOTHPIT</code>.</li>
+<li>Mở rộng và tối ưu kiểm soát <strong>tỷ lệ khung hình (<em>aspect ratios</em>)</strong> cho nhiều định dạng xuất bản khác nhau (vuông, dọc, ngang, banner).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 01:13 – 01:16)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=73s" target="_blank" rel="noopener" title="Mở YouTube tại 01:13">[01:13]</a><span class="sub-txt">khả năng kiểm soát thương hiệu và phong cách, cùng các tỷ lệ khung hình.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Đánh đổi cần lưu ý:</strong> Video chỉ là bản giới thiệu nhanh (<em>results for illustrative purposes, sequences shortened</em>) và không công bố thông số giá API, hạn mức độ phân giải tối đa hoặc độ trễ render SVG thực tế — nên xem bài blog ra mắt chính thức bên dưới trước khi đưa vào pipeline production.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-19" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Brand · Style · Aspect ratios</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-19')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-19" src="frames/scene_19.webp" alt="Kiểm soát thương hiệu, phong cách &amp; đa dạng tỷ lệ khung hình - Brand · Style · Aspect ratios" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-19" data-global-idx="18" data-title="Kiểm soát thương hiệu, phong cách &amp; đa dạng tỷ lệ khung hình" data-tag="Brand · Style · Aspect ratios" data-caption="Typography &#x27;MOTHPIT&#x27; phối trực tiếp kết cấu lông và hoa văn cánh bướm đêm (màu nâu đen, đỏ trắng, hồng vàng) đồng nhất toàn khung." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=73s" data-ts="01:13 – 01:16" onclick="openLightbox(18)" />
+              </div>
+              <p class="img-caption" id="cap-sec-19">Typography &#x27;MOTHPIT&#x27; phối trực tiếp kết cấu lông và hoa văn cánh bướm đêm (màu nâu đen, đỏ trắng, hồng vàng) đồng nhất toàn khung.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-20" data-priority="optional">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">20</span>
+                <span class="badge badge-slate">Kết thúc</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 11s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=76s" target="_blank" rel="noopener" title="Mở video gốc tại 01:16">▶ Xem YouTube (01:16 – 01:27) ↗</a>
+              </div>
+              <h2 class="sec-title">Nano Banana 3 đã sẵn sàng để trải nghiệm ngay</h2>
+              <p class="sec-subtitle">Kết thúc video và hướng dẫn truy cập tài nguyên chính thức từ Google</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Nano Banana 3</strong> hiện đã mở quyền sử dụng (<em>available now</em>) qua hệ sinh thái Google (Gemini API, Google Flow, Google Antigravity).</li>
+<li>Xem 3 liên kết chính thức trong phần tài liệu tham khảo phía dưới để đọc blog ra mắt và hướng dẫn tích hợp.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 01:16 – 01:27)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=76s" target="_blank" rel="noopener" title="Mở YouTube tại 01:16">[01:16]</a><span class="sub-txt">Nano Banana 3 hiện đã sẵn sàng. Hãy bắt đầu trải nghiệm mô hình, rồi quay lại chia sẻ cho chúng tôi xem bạn đã tạo ra những gì nhé.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-20" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">Availability · CTA</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-20')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-20" src="frames/scene_20.webp" alt="Nano Banana 3 đã sẵn sàng để trải nghiệm ngay - Availability · CTA" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-20" data-global-idx="19" data-title="Nano Banana 3 đã sẵn sàng để trải nghiệm ngay" data-tag="Availability · CTA" data-caption="Thẻ kết thúc chính thức Gemini Nano Banana 3." data-yt="https://www.youtube.com/watch?v=tEteIRs6ma8&amp;t=76s" data-ts="01:16 – 01:27" onclick="openLightbox(19)" />
+              </div>
+              <p class="img-caption" id="cap-sec-20">Thẻ kết thúc chính thức Gemini Nano Banana 3.</p>
+              
+            </div>
+          </div>
+</article>
+    
+    
+        <section class="references-card" id="references">
+          <h2>Tài liệu &amp; liên kết đối chiếu</h2>
+          <ol class="references-list">
+            <li>Bài blog ra mắt chính thức Nano Banana 3 — <em>Google Blog (goo.gle)</em> <a href="https://goo.gle/49DfumR" target="_blank" rel="noopener">Đọc blog ra mắt ↗</a></li>
+<li>Hướng dẫn xây dựng ứng dụng với Nano Banana 3 trong Google Antigravity — <em>Google Antigravity (goo.gle)</em> <a href="https://goo.gle/4B6ATkE" target="_blank" rel="noopener">Xem hướng dẫn ↗</a></li>
+<li>Kênh YouTube Google for Developers — <em>YouTube</em> <a href="https://goo.gle/developers" target="_blank" rel="noopener">Mở kênh ↗</a></li>
+          </ol>
+        </section>
+    <p class="footer-note">Biên soạn từ phụ đề gốc (en.json3 &amp; en-orig.json3 — đã hiệu chỉnh lỗi nhận diện tự động tại 00:52: &#x27;in the Gemini API or in Google Flow&#x27;), 20 khung hình 1080p trích xuất trực tiếp từ video của Google for Developers (người trình bày: Meaghan Sullivan, ngày 22/12/2026) và 3 liên kết tài nguyên chính thức từ mô tả video.</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-controls">
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(-1)">← Trước</button>
+        <span class="lb-title" id="lb-title"></span>
+        <a class="lb-yt" id="lb-yt" href="#" target="_blank" rel="noopener">▶ Xem trên YouTube</a>
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(1)">Sau →</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p class="lightbox-cap" id="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.lesson-card'));
+    const frameImgs = Array.from(document.querySelectorAll('.frame-img'));
+    const navBarEl = document.querySelector('.nav-bar');
+    const searchInput = document.getElementById('guideSearch');
+    const clearBtn = document.getElementById('btnClearSearch');
+    const filterCountEl = document.getElementById('filterCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const chapterJumpEl = document.getElementById('chapterJump');
+
+    function syncNavHeight() {
+      if (!navBarEl) return;
+      const pos = window.getComputedStyle(navBarEl).position;
+      const h = (pos === 'sticky' || pos === 'fixed')
+        ? Math.ceil(navBarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty('--nav-h', h + 'px');
+    }
+    syncNavHeight();
+    if (navBarEl && 'ResizeObserver' in window) {
+      new ResizeObserver(syncNavHeight).observe(navBarEl);
+    }
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavHeight);
+    }
+
+    let lbVisibleList = frameImgs.slice();
+    let lbIndex = 0;
+    let activeFilter = 'all';
+
+    function normVi(s) {
+      return (s || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase();
+    }
+
+    const cardIndex = cards.map(card => {
+      const id = card.id;
+      const summaryBox = card.querySelector('.box-summary');
+      const notesBox = card.querySelector('.box-notes');
+      const capEl = card.querySelector('.img-caption');
+      const detailsEl = card.querySelector('.transcript-box');
+      const transBody = card.querySelector('.transcript-body, .bilingual-body');
+      const vocabBox = card.querySelector('.vocab-box');
+
+      // Build searchable text outside transcript separately so we know when to auto-open
+      const outerParts = [];
+      if (summaryBox) {
+        const titleEl = summaryBox.querySelector('.sec-title');
+        const subEl = summaryBox.querySelector('.sec-subtitle');
+        const badgeEl = summaryBox.querySelector('.badge');
+        const sumList = summaryBox.querySelector('.summary-list');
+        if (titleEl) outerParts.push(titleEl.textContent);
+        if (subEl) outerParts.push(subEl.textContent);
+        if (badgeEl) outerParts.push(badgeEl.textContent);
+        if (sumList) outerParts.push(sumList.textContent);
+      }
+      if (vocabBox) outerParts.push(vocabBox.textContent);
+      if (notesBox) outerParts.push(notesBox.textContent);
+      if (capEl) outerParts.push(capEl.textContent);
+
+      const transText = normVi(transBody ? transBody.textContent : '');
+      const outerText = normVi(outerParts.join(' '));
+      return {
+        card,
+        id,
+        prio: card.dataset.priority || 'skim',
+        detailsEl,
+        outerText,
+        transText,
+        fullText: outerText + ' ' + transText,
+      };
+    });
+
+    function applyFilters() {
+      const q = normVi((searchInput ? searchInput.value : '').trim());
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+
+      let shown = 0;
+      const visibleIds = new Set();
+
+      cardIndex.forEach(item => {
+        const prioOk = activeFilter === 'all' || item.prio === activeFilter;
+        const textOk = !q || item.fullText.includes(q);
+        const visible = prioOk && textOk;
+        item.card.classList.toggle('is-hidden', !visible);
+
+        if (item.detailsEl) {
+          if (visible && q && item.transText.includes(q) && !item.outerText.includes(q)) {
+            if (!item.detailsEl.open) {
+              item.detailsEl.open = true;
+              item.detailsEl.dataset.autoOpened = '1';
+            }
+          } else if (!q && item.detailsEl.dataset.autoOpened === '1') {
+            item.detailsEl.open = false;
+            delete item.detailsEl.dataset.autoOpened;
+          }
+        }
+
+        if (visible) {
+          shown += 1;
+          visibleIds.add(item.id);
+        }
+      });
+
+      if (filterCountEl) {
+        filterCountEl.textContent = shown + '/' + cardIndex.length + ' thẻ';
+      }
+      if (emptyStateEl) {
+        emptyStateEl.classList.toggle('visible', shown === 0);
+      }
+      lbVisibleList = frameImgs.filter(img => {
+        const sid = img.dataset.secId || img.id.replace(/^img-/, '');
+        return visibleIds.has(sid);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        }
+      });
+    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+    if (chapterJumpEl) {
+      chapterJumpEl.addEventListener('change', () => {
+        const val = chapterJumpEl.value || '';
+        if (!val.startsWith('#')) return;
+        const target = document.getElementById(val.slice(1));
+        if (!target) {
+          chapterJumpEl.value = '';
+          return;
+        }
+        if (target.classList.contains('is-hidden')) {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          applyFilters();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        chapterJumpEl.value = '';
+      });
+    }
+
+    function renderLightbox() {
+      if (!lbVisibleList.length) return;
+      const img = lbVisibleList[lbIndex];
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-img').alt = img.alt;
+      const slideTag = img.dataset.tag ? (' · ' + img.dataset.tag) : '';
+      document.getElementById('lb-title').textContent = (lbIndex + 1) + '/' + lbVisibleList.length + ' · ' + (img.dataset.title || '') + slideTag;
+      const ytBtn = document.getElementById('lb-yt');
+      ytBtn.href = img.dataset.yt || '#';
+      ytBtn.textContent = '▶ YouTube (' + (img.dataset.ts || '') + ')';
+      document.getElementById('lb-cap').textContent = img.dataset.caption || '';
+    }
+
+    function openLightbox(globalIdx) {
+      const targetImg = frameImgs[globalIdx];
+      if (!targetImg) return;
+      const vIdx = lbVisibleList.indexOf(targetImg);
+      if (vIdx >= 0) {
+        lbIndex = vIdx;
+      } else {
+        lbVisibleList = frameImgs.slice();
+        lbIndex = Math.max(0, Math.min(globalIdx, lbVisibleList.length - 1));
+      }
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setCardSlide(secId, slideIdx) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const slides = Array.from(frame.querySelectorAll('.viewer-slide'));
+      if (!slides.length) return;
+      const next = (slideIdx + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const thumbs = Array.from(frame.querySelectorAll('.viewer-thumb'));
+      thumbs.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const activeImg = slides[next];
+      const tagEl = frame.querySelector('.plane-tag');
+      if (tagEl && activeImg.dataset.tag) tagEl.textContent = activeImg.dataset.tag;
+      const capEl = frame.querySelector('.img-caption');
+      if (capEl) capEl.textContent = activeImg.dataset.caption || '';
+      const cntEl = frame.querySelector('.viewer-counter');
+      if (cntEl) cntEl.textContent = (next + 1) + '/' + slides.length;
+      frame.dataset.activeSlide = String(next);
+    }
+
+    function stepCardSlide(secId, delta) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const cur = Number(frame.dataset.activeSlide) || 0;
+      setCardSlide(secId, cur + delta);
+    }
+
+    function openActiveCardLightbox(secId) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const activeImg = frame.querySelector('.viewer-slide.is-active') || frame.querySelector('.frame-img');
+      if (!activeImg) return;
+      const globalIdx = Number(activeImg.dataset.globalIdx);
+      openLightbox(Number.isFinite(globalIdx) ? globalIdx : 0);
+    }
+
+    function stepLightbox(delta) {
+      if (!lbVisibleList.length) return;
+      lbIndex = (lbIndex + delta + lbVisibleList.length) % lbVisibleList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function toggleAllTranscripts() {
+      const boxes = Array.from(document.querySelectorAll('.transcript-box'));
+      const anyClosed = boxes.some(b => !b.open);
+      boxes.forEach(b => {
+        b.open = anyClosed;
+        delete b.dataset.autoOpened;
+      });
+      const btn = document.getElementById('btnToggleAllSubs');
+      if (btn) btn.textContent = anyClosed ? '📕 Thu gọn tất cả phụ đề' : '📖 Mở tất cả phụ đề';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      const isLbOpen = lb.classList.contains('open');
+      if (isLbOpen) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && searchInput && (document.activeElement === searchInput || searchInput.value)) {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.blur();
+      }
+    });
+
+    applyFilters();
+
+    // ===== English Study Mode: Master Audio Engine, Bilingual Subtitles, Flashcards =====
+    (function initEnglishStudy() {
+      const audio = document.getElementById('masterAudio');
+      const players = Array.from(document.querySelectorAll('.audio-player'));
+      const speedSelect = document.getElementById('globalSpeed');
+      const subModeBtns = Array.from(document.querySelectorAll('.sub-mode-btn'));
+      const fab = document.getElementById('floatingAudioBar');
+      const fabLabel = document.getElementById('fabLabel');
+      const fabPauseBtn = document.getElementById('fabPauseBtn');
+      const fabStopBtn = document.getElementById('fabStopBtn');
+
+      let activePlayer = null;
+      let activeButton = null;
+      let activeButtonOrigHtml = '';
+      let activeKind = ''; // 'card' | 'sentence' | 'clip'
+      let activeLabel = '';
+      let activeRangeStart = 0;
+      let activeRangeEnd = Infinity;
+      let activeLoop = false;
+      let rafId = null;
+      let playNonce = 0;
+      let pendingSeekTarget = null;
+      const loopSet = new Set();
+
+      function fmtRel(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function setPlayerUI(pl, playing) {
+        if (!pl) return;
+        const btn = pl.querySelector('.ap-play');
+        if (btn) {
+          btn.classList.toggle('is-playing', playing);
+          btn.textContent = playing ? '⏸ Dừng' : '▶ Nghe đoạn';
+        }
+      }
+
+      function clearActiveButton() {
+        if (activeButton) {
+          activeButton.classList.remove('is-playing');
+          if (activeButtonOrigHtml) activeButton.textContent = activeButtonOrigHtml;
+          activeButton = null;
+          activeButtonOrigHtml = '';
+        }
+      }
+
+      function clearSpeakingHighlight() {
+        document.querySelectorAll('.sub-line-bi.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      }
+
+      function updateFab(visible, paused) {
+        if (!fab) return;
+        fab.classList.toggle('is-visible', !!visible);
+        if (fabLabel && activeLabel) fabLabel.textContent = activeLabel;
+        if (fabPauseBtn) fabPauseBtn.textContent = paused ? '▶ Tiếp' : '⏸ Tạm dừng';
+      }
+
+      function stopMonitor() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncCardProgress() {
+        if (!activePlayer || !audio) return;
+        const pStart = Number(activePlayer.dataset.start) || 0;
+        const pEnd = Number(activePlayer.dataset.end) || pStart;
+        const dur = Math.max(0.1, pEnd - pStart);
+        const cur = audio.currentTime;
+        const rel = Math.max(0, Math.min(dur, cur - pStart));
+        const fill = activePlayer.querySelector('.ap-progress-fill');
+        if (fill) fill.style.width = ((rel / dur) * 100).toFixed(1) + '%';
+        const timeEl = activePlayer.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = fmtRel(rel) + ' / ' + fmtRel(dur);
+
+        const card = document.getElementById(activePlayer.dataset.cardId);
+        if (card) {
+          const lines = Array.from(card.querySelectorAll('.sub-line-bi'));
+          let matched = null;
+          for (let i = 0; i < lines.length; i++) {
+            const s = Number(lines[i].dataset.start ?? lines[i].dataset.sec) || 0;
+            const e = Number(lines[i].dataset.end) || Infinity;
+            if (cur >= s - 0.05 && cur <= e + 0.05) {
+              matched = lines[i];
+              break;
+            }
+          }
+          lines.forEach(l => l.classList.toggle('is-speaking', l === matched));
+        }
+      }
+
+      function stopAudio(hideBar = true) {
+        playNonce += 1;
+        pendingSeekTarget = null;
+        stopMonitor();
+        if (audio) audio.pause();
+        if (activePlayer) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+        if (hideBar) {
+          updateFab(false, true);
+          activeKind = '';
+        } else {
+          updateFab(true, true);
+        }
+      }
+
+      function tickMonitor() {
+        if (!audio || audio.paused) {
+          rafId = null;
+          return;
+        }
+        if (audio.seeking) {
+          rafId = requestAnimationFrame(tickMonitor);
+          return;
+        }
+        const cur = audio.currentTime;
+        if (pendingSeekTarget !== null) {
+          if (Math.abs(cur - pendingSeekTarget) <= 1.5) {
+            pendingSeekTarget = null;
+          } else {
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+        }
+        if (activeKind === 'card' && activePlayer) {
+          syncCardProgress();
+        } else if (activeKind === 'sentence' && activePlayer) {
+          syncCardProgress();
+        }
+        if (cur >= activeRangeEnd - 0.02) {
+          if (activeKind === 'card' && activeLoop) {
+            pendingSeekTarget = activeRangeStart;
+            audio.currentTime = activeRangeStart;
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+          const finishedPl = activePlayer;
+          const wasCard = activeKind === 'card';
+          stopAudio(true);
+          if (wasCard && finishedPl) {
+            const fill = finishedPl.querySelector('.ap-progress-fill');
+            if (fill) fill.style.width = '100%';
+          }
+          return;
+        }
+        rafId = requestAnimationFrame(tickMonitor);
+      }
+
+      function startPlayback(opts) {
+        if (!audio) return;
+        const {
+          start,
+          end,
+          kind,
+          label,
+          player = null,
+          button = null,
+          stopText = '⏹ Dừng',
+          toggleIfSame = true,
+        } = opts;
+
+        // Clicking the exact same active button/player toggles immediate stop
+        if (toggleIfSame && !audio.paused) {
+          if ((button && button === activeButton) || (!button && player && player === activePlayer && activeKind === 'card')) {
+            stopAudio(true);
+            return;
+          }
+        }
+
+        // Clean up previous state
+        playNonce += 1;
+        const myNonce = playNonce;
+        stopMonitor();
+        if (activePlayer && activePlayer !== player) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+
+        activePlayer = player;
+        activeKind = kind;
+        activeLabel = label || '';
+        activeRangeStart = Math.max(0, Number(start) || 0);
+        activeRangeEnd = (Number(end) > activeRangeStart) ? Number(end) : (audio.duration || Infinity);
+        activeLoop = !!(kind === 'card' && player && loopSet.has(player.dataset.cardId));
+        pendingSeekTarget = activeRangeStart;
+
+        if (button) {
+          activeButton = button;
+          activeButtonOrigHtml = button.textContent || '';
+          button.classList.add('is-playing');
+          button.textContent = stopText;
+        }
+
+        if (player && kind === 'card') {
+          setPlayerUI(player, true);
+        } else if (player) {
+          setPlayerUI(player, false);
+        }
+
+        if (speedSelect) {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        }
+        updateFab(true, false);
+
+        const applySeekAndStart = () => {
+          if (myNonce !== playNonce) return;
+          if (Number(end) <= activeRangeStart && Number.isFinite(audio.duration) && audio.duration > activeRangeStart) {
+            activeRangeEnd = audio.duration;
+          }
+          if (Math.abs(audio.currentTime - activeRangeStart) > 0.12) {
+            try {
+              audio.currentTime = activeRangeStart;
+            } catch (_) {}
+          } else {
+            pendingSeekTarget = null;
+          }
+          stopMonitor();
+          rafId = requestAnimationFrame(tickMonitor);
+        };
+
+        audio.addEventListener('seeked', () => {
+          if (myNonce !== playNonce) return;
+          pendingSeekTarget = null;
+        }, { once: true });
+
+        // Call audio.play() synchronously inside user gesture so iOS Safari unlocks playback
+        if (audio.readyState >= 1) {
+          try {
+            audio.currentTime = activeRangeStart;
+          } catch (_) {}
+          audio.play().then(() => {
+            applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) stopAudio(true);
+          });
+        } else {
+          const onReady = () => {
+            audio.removeEventListener('loadedmetadata', onReady);
+            audio.removeEventListener('canplay', onReady);
+            applySeekAndStart();
+          };
+          audio.addEventListener('loadedmetadata', onReady, { once: true });
+          audio.addEventListener('canplay', onReady, { once: true });
+          audio.play().then(() => {
+            if (audio.readyState >= 1) applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) {
+              audio.removeEventListener('loadedmetadata', onReady);
+              audio.removeEventListener('canplay', onReady);
+              stopAudio(true);
+            }
+          });
+        }
+      }
+
+      if (fabPauseBtn && audio) {
+        fabPauseBtn.addEventListener('click', () => {
+          if (!audio.paused) {
+            audio.pause();
+            stopMonitor();
+            if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, false);
+            updateFab(true, true);
+          } else if (activeKind) {
+            audio.play().then(() => {
+              if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, true);
+              updateFab(true, false);
+              stopMonitor();
+              rafId = requestAnimationFrame(tickMonitor);
+            }).catch(() => {});
+          }
+        });
+      }
+      if (fabStopBtn) {
+        fabStopBtn.addEventListener('click', () => stopAudio(true));
+      }
+
+      players.forEach(pl => {
+        const cardId = pl.dataset.cardId;
+        const pStart = Number(pl.dataset.start) || 0;
+        const pEnd = Number(pl.dataset.end) || pStart;
+        const dur = Math.max(0, pEnd - pStart);
+        const timeEl = pl.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = '00:00 / ' + fmtRel(dur);
+
+        const playBtn = pl.querySelector('.ap-play');
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            const shortTitle = cardEl?.querySelector('.sec-title')?.textContent?.trim() || ('Thẻ ' + num);
+            const resumeStart = (activePlayer === pl && activeKind === 'card' && audio.currentTime >= pStart && audio.currentTime < pEnd - 0.15)
+              ? audio.currentTime
+              : pStart;
+            startPlayback({
+              start: resumeStart,
+              end: pEnd,
+              kind: 'card',
+              label: (num ? 'Thẻ ' + num + ' · ' : '') + shortTitle,
+              player: pl,
+            });
+          });
+        }
+        const loopBtn = pl.querySelector('.ap-loop');
+        if (loopBtn) {
+          loopBtn.addEventListener('click', () => {
+            if (loopSet.has(cardId)) {
+              loopSet.delete(cardId);
+              loopBtn.classList.remove('active');
+              if (activePlayer === pl) activeLoop = false;
+            } else {
+              loopSet.add(cardId);
+              loopBtn.classList.add('active');
+              if (activePlayer === pl) activeLoop = true;
+            }
+          });
+        }
+        const progWrap = pl.querySelector('.ap-progress-wrap');
+        if (progWrap) {
+          progWrap.addEventListener('click', (e) => {
+            const rect = progWrap.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const target = pStart + ratio * dur;
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            startPlayback({
+              start: target,
+              end: pEnd,
+              kind: 'card',
+              label: 'Thẻ ' + num + ' · ' + fmtRel(target),
+              player: pl,
+              toggleIfSame: false,
+            });
+          });
+        }
+      });
+
+      if (speedSelect && audio) {
+        speedSelect.addEventListener('change', () => {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        });
+      }
+
+      if (audio) {
+        audio.addEventListener('ended', () => stopAudio(true));
+      }
+
+      // Single-sentence play buttons (auto-stop at sentence end, click again to stop)
+      document.querySelectorAll('.sub-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const line = btn.closest('.sub-line-bi');
+          const start = Number(btn.dataset.start ?? btn.dataset.sec) || 0;
+          const end = Number(btn.dataset.end) || (start + 8);
+          const card = btn.closest('.lesson-card');
+          const pl = card ? card.querySelector('.audio-player') : null;
+          const tsLbl = btn.dataset.ts || fmtRel(start);
+          const enPreview = line?.querySelector('.sub-en')?.textContent?.trim() || ('Câu ' + tsLbl);
+          startPlayback({
+            start,
+            end,
+            kind: 'sentence',
+            label: '🔊 ' + enPreview.slice(0, 42),
+            player: pl,
+            button: btn,
+            stopText: '⏹ ' + tsLbl,
+          });
+        });
+      });
+
+      // Exact phrase / sentence clip buttons (on vocab cards, glossary, flashcards)
+      document.addEventListener('click', (e) => {
+        const vbtn = e.target.closest('.vocab-play-btn, .vocab-sent-btn');
+        if (!vbtn) return;
+        e.stopPropagation();
+        const isSent = vbtn.classList.contains('vocab-sent-btn');
+        const start = Number(vbtn.dataset.start ?? vbtn.dataset.sec) || 0;
+        const end = Number(vbtn.dataset.end) || (start + (isSent ? 6 : 2));
+        const label = vbtn.dataset.label || (isSent ? 'Nghe cả câu' : 'Nghe cụm từ');
+        startPlayback({
+          start,
+          end,
+          kind: 'clip',
+          label: (isSent ? '💬 ' : '🔊 ') + label,
+          player: null,
+          button: vbtn,
+          stopText: isSent ? '⏹ Dừng câu' : '⏹ Dừng',
+        });
+      });
+
+      // Subtitle mode switching (Song ngữ / Chỉ EN / Nghe chay)
+      function setSubMode(mode) {
+        document.body.classList.remove('submode-en', 'submode-blind');
+        if (mode === 'en') document.body.classList.add('submode-en');
+        if (mode === 'blind') document.body.classList.add('submode-blind');
+        subModeBtns.forEach(b => b.classList.toggle('active', b.dataset.submode === mode));
+        document.querySelectorAll('.sub-line-bi.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+      }
+      subModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => setSubMode(btn.dataset.submode || 'both'));
+      });
+
+      // Click blurred line to reveal/hide in active recall modes
+      document.querySelectorAll('.sub-line-bi').forEach(line => {
+        line.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          if (document.body.classList.contains('submode-en') || document.body.classList.contains('submode-blind')) {
+            line.classList.toggle('is-revealed');
+          }
+        });
+      });
+
+      // Vocab Studio Tabs
+      const studioTabs = Array.from(document.querySelectorAll('.studio-tab'));
+      const studioPanels = Array.from(document.querySelectorAll('.studio-panel'));
+      studioTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.panel;
+          studioTabs.forEach(t => t.classList.toggle('active', t === tab));
+          studioPanels.forEach(p => p.classList.toggle('is-hidden', p.id !== target));
+        });
+      });
+
+      // Master Glossary Search
+      const gSearch = document.getElementById('glossarySearch');
+      const gRows = Array.from(document.querySelectorAll('.glossary-table tbody tr'));
+      if (gSearch) {
+        gSearch.addEventListener('input', () => {
+          const q = normVi(gSearch.value.trim());
+          gRows.forEach(tr => {
+            const ok = !q || normVi(tr.textContent).includes(q);
+            tr.classList.toggle('is-hidden', !ok);
+          });
+        });
+      }
+
+      // Interactive Flashcards
+      const fcDataEl = document.getElementById('vocabFlashcardData');
+      const fcCard = document.getElementById('fcCard');
+      if (!fcDataEl || !fcCard) return;
+
+      let allVocab = [];
+      try { allVocab = JSON.parse(fcDataEl.textContent || '[]'); } catch (_) { allVocab = []; }
+      if (!allVocab.length) return;
+
+      const storeKey = 'yt_vocab_known_' + (fcDataEl.dataset.videoId || 'default');
+      let knownSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+        if (Array.isArray(saved)) knownSet = new Set(saved);
+      } catch (_) {}
+
+      let fcFilter = 'all';
+      let deck = allVocab.slice();
+      let idx = 0;
+
+      const fcTerm = document.getElementById('fcTerm');
+      const fcPos = document.getElementById('fcPos');
+      const fcIpa = document.getElementById('fcIpa');
+      const fcHint = document.getElementById('fcHint');
+      const fcAudioFront = document.getElementById('fcAudioFront');
+      const fcSentFront = document.getElementById('fcSentFront');
+      const fcVi = document.getElementById('fcVi');
+      const fcNuance = document.getElementById('fcNuance');
+      const fcEx = document.getElementById('fcEx');
+      const fcJump = document.getElementById('fcJump');
+      const fcCounter = document.getElementById('fcCounter');
+      const fcProgress = document.getElementById('fcProgress');
+      const fcKnownBtn = document.getElementById('fcKnownBtn');
+
+      function saveKnown() {
+        try { localStorage.setItem(storeKey, JSON.stringify(Array.from(knownSet))); } catch (_) {}
+      }
+
+      function rebuildDeck(keepShuffle) {
+        const base = fcFilter === 'unknown'
+          ? allVocab.filter(v => !knownSet.has(v.id))
+          : allVocab.slice();
+        if (keepShuffle) {
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = base[i]; base[i] = base[j]; base[j] = tmp;
+          }
+        }
+        deck = base;
+        idx = 0;
+        renderCard();
+      }
+
+      function renderCard() {
+        stopAudio(true);
+        const knownCount = allVocab.filter(v => knownSet.has(v.id)).length;
+        if (fcProgress) fcProgress.textContent = knownCount + '/' + allVocab.length + ' đã thuộc';
+        fcCard.classList.remove('is-flipped');
+
+        if (!deck.length) {
+          if (fcTerm) fcTerm.textContent = '🎉 Đã thuộc hết các thẻ!';
+          if (fcPos) fcPos.textContent = 'DONE';
+          if (fcIpa) fcIpa.textContent = '';
+          if (fcHint) fcHint.textContent = 'Chuyển sang “Tất cả” để ôn lại toàn bộ từ vựng.';
+          if (fcCounter) fcCounter.textContent = '0/0';
+          if (fcKnownBtn) fcKnownBtn.classList.remove('active');
+          return;
+        }
+        const item = deck[idx];
+        if (fcTerm) fcTerm.textContent = item.term || '';
+        if (fcPos) fcPos.textContent = item.pos || 'phrase';
+        if (fcIpa) fcIpa.textContent = item.ipa || '';
+        if (fcHint) fcHint.textContent = item.card_title ? ('Ngữ cảnh: ' + item.card_title + ' (' + (item.ts || '') + ')') : '';
+        if (fcAudioFront) {
+          const pStart = Number(item.phrase_start ?? item.sec) || 0;
+          const pEnd = Number(item.phrase_end) || (pStart + 2);
+          fcAudioFront.dataset.start = String(pStart);
+          fcAudioFront.dataset.end = String(pEnd);
+          fcAudioFront.dataset.sec = String(pStart);
+          fcAudioFront.dataset.cardId = item.card_id || '';
+          fcAudioFront.dataset.label = item.term || '';
+          fcAudioFront.textContent = '🔊 Nghe cụm từ';
+        }
+        if (fcSentFront) {
+          const sStart = Number(item.sent_start ?? item.sec) || 0;
+          const sEnd = Number(item.sent_end) || (sStart + 8);
+          fcSentFront.dataset.start = String(sStart);
+          fcSentFront.dataset.end = String(sEnd);
+          fcSentFront.dataset.sec = String(sStart);
+          fcSentFront.dataset.cardId = item.card_id || '';
+          fcSentFront.dataset.label = item.term || '';
+          fcSentFront.textContent = '💬 Nghe cả câu';
+        }
+        if (fcVi) fcVi.textContent = item.vi || '';
+        if (fcNuance) fcNuance.textContent = item.nuance || '';
+        if (fcEx) fcEx.textContent = item.example_en || '';
+        if (fcJump) {
+          fcJump.href = '#' + (item.card_id || '');
+          fcJump.textContent = '↗ Xem thẻ ' + (item.card_num || '');
+        }
+        if (fcCounter) fcCounter.textContent = (idx + 1) + '/' + deck.length;
+        if (fcKnownBtn) {
+          const isK = knownSet.has(item.id);
+          fcKnownBtn.classList.toggle('active', isK);
+          fcKnownBtn.textContent = isK ? '✓ Đã thuộc' : '○ Đánh dấu đã thuộc';
+        }
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcFlipBtn')?.addEventListener('click', () => {
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcPrevBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx - 1 + deck.length) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcNextBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx + 1) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcShuffleBtn')?.addEventListener('click', () => rebuildDeck(true));
+      fcKnownBtn?.addEventListener('click', () => {
+        if (!deck.length) return;
+        const item = deck[idx];
+        if (knownSet.has(item.id)) knownSet.delete(item.id);
+        else knownSet.add(item.id);
+        saveKnown();
+        if (fcFilter === 'unknown' && knownSet.has(item.id)) {
+          deck.splice(idx, 1);
+          if (idx >= deck.length) idx = 0;
+        }
+        renderCard();
+      });
+      document.querySelectorAll('.fc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fcFilter = btn.dataset.fcFilter || 'all';
+          document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          rebuildDeck(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('open')) return;
+        const rect = fcCard.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (e.code === 'Space' && inView) {
+          e.preventDefault();
+          stopAudio(true);
+          fcCard.classList.toggle('is-flipped');
+        }
+      });
+
+      renderCard();
+    })();
+</script>
+</body>
+</html>

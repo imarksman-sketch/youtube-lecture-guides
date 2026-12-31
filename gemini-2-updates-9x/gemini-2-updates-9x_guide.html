@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lecture Guides" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="data:," />
+  <title>Gemini 2.0 &amp; Hệ Sinh Thái Mới (Toàn Bộ Cập Nhật Quan Trọng)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-blue-bg: #eff6ff;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --yt-red: #dc2626;
+      --yt-red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --slate: #334155;
+      --slate-bg: #e2e8f0;
+      --viewer-bg: #0b0e14;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .box-notes code {
+      background: rgba(4, 120, 87, 0.1);
+      border-color: rgba(4, 120, 87, 0.22);
+      color: #064e3b;
+    }
+    .tldr-box code, .ch-summary code {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 24px 24px 20px;
+      border-bottom: 3px solid #ef4444;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.8vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .topbar .meta { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-back-lib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-back-lib:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-yt-main {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-yt-main:hover { background: #dc2626; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-print {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #fde047; }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+    .nav-tools {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 150px;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: #e2e8f0; color: #0f172a; }
+    .filter-group { display: inline-flex; gap: 6px; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .filter-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #f8fafc;
+    }
+    .filter-btn[data-filter="must"].active {
+      background: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chapter-select {
+      max-width: 215px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .chapter-select:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .empty-state.visible { display: block; }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .triage-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dc2626;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .triage-card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .tldr-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .triage-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .triage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .triage-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .triage-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .col-ch-time { white-space: nowrap; width: 125px; }
+    .mono-ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12.5px; }
+    .sub-dur { font-size: 11.5px; color: var(--text-muted); }
+    .ch-summary { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+    .col-ch-prio { white-space: nowrap; width: 115px; }
+    .prio-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .prio-must { background: #dcfce7; color: #166534; }
+    .prio-skim { background: #fef3c7; color: #92400e; }
+    .prio-opt { background: #f1f5f9; color: #475569; }
+    .col-ch-act { white-space: nowrap; width: 175px; }
+    .tbl-btn {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-right: 4px;
+    }
+    .tbl-jump { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid #bfdbfe; }
+    .tbl-jump:hover { background: #dbeafe; }
+    .tbl-yt { background: var(--yt-red-bg); color: var(--yt-red); border: 1px solid #fecaca; }
+    .tbl-yt:hover { background: #fee2e2; }
+    .tbl-muted { font-size: 11.5px; color: #94a3b8; margin-right: 6px; }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 1.08fr);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .lesson-card.is-hidden { display: none; }
+    .col-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+    .box-summary { padding: 20px 22px 18px; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-slate { background: var(--slate-bg); color: var(--slate); }
+    .dur-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .yt-pill {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yt-red);
+      background: var(--yt-red-bg);
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-pill:hover { background: #fee2e2; }
+    .sec-title { margin: 0 0 2px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+    .sec-subtitle { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 6px;
+    }
+    .notes-label { color: var(--accent-emerald); margin-top: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-blue { background: var(--accent-blue); }
+    .dot-emerald { background: var(--accent-emerald); }
+    .dot-slate { background: #475569; }
+    .summary-list {
+      margin: 0 0 14px;
+      padding: 12px 14px 12px 28px;
+      background: var(--accent-blue-bg);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+    .summary-list li + li { margin-top: 6px; }
+    .transcript-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .transcript-toggle {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+    }
+    .transcript-toggle::-webkit-details-marker { display: none; }
+    .transcript-toggle:hover { background: #f1f5f9; }
+    .toggle-left { display: inline-flex; align-items: center; gap: 7px; }
+    .toggle-hint { font-size: 12px; font-weight: 600; color: var(--accent-blue); }
+    .transcript-box[open] .toggle-hint { display: none; }
+    .transcript-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 420px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-size: 13.7px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .sub-ts {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      text-decoration: none;
+    }
+    .sub-ts:hover { background: #dbeafe; text-decoration: underline; }
+    .box-notes {
+      padding: 14px 22px 16px;
+      background: var(--accent-emerald-bg);
+      border-top: 1px solid var(--accent-emerald-border);
+    }
+    .notes-list { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: #064e3b; }
+    .notes-list li + li { margin-top: 6px; }
+    .col-media {
+      background: var(--viewer-bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+    .viewer-frame { width: 100%; display: flex; flex-direction: column; gap: 10px; position: sticky; top: calc(var(--nav-h, 56px) + 14px); }
+    .viewer-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plane-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .zoom-btn {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .frame-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+    }
+    .viewer-slide { display: none; }
+    .viewer-slide.is-active { display: block; }
+    .viewer-topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .viewer-nav-group { display: inline-flex; align-items: center; gap: 4px; }
+    .viewer-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .viewer-nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .viewer-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 3px;
+    }
+    .viewer-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      scrollbar-width: thin;
+    }
+    .viewer-thumb {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      color: #cbd5e1;
+      max-width: 118px;
+    }
+    .viewer-thumb:hover { background: rgba(255, 255, 255, 0.14); }
+    .viewer-thumb.is-active {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+    }
+    .viewer-thumb img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .viewer-thumb span {
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
+    }
+    .img-caption { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; text-align: center; }
+    .references-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .references-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .references-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-muted); }
+    .references-list li + li { margin-top: 6px; }
+    .references-list a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    .footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    /* ===== English Study Mode Styles ===== */
+    .mode-pill-group {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .sub-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-right: 1px solid #e2e8f0;
+    }
+    .sub-mode-btn:last-child { border-right: none; }
+    .sub-mode-btn.active { background: #4338ca; color: #fff; }
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .speed-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .audio-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin: 12px 0 8px;
+    }
+    .ap-play {
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+    .ap-play:hover { background: #2563eb; }
+    .ap-play.is-playing { background: #ef4444; }
+    .ap-progress-wrap {
+      flex: 1 1 120px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .ap-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #facc15;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .ap-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .ap-loop {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-loop.active {
+      background: #facc15;
+      border-color: #facc15;
+      color: #0f172a;
+    }
+    .vocab-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+    }
+    .vocab-label {
+      color: #4338ca;
+      margin-bottom: 8px;
+    }
+    .dot-indigo { background: #4338ca; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .vocab-item {
+      background: #fff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .vocab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .vocab-term { font-weight: 800; color: #1e1b4b; font-size: 13.5px; }
+    .vocab-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #64748b; }
+    .vocab-pos {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .vocab-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .vocab-play-btn {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-play-btn:hover { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .vocab-vi { color: #0f172a; font-weight: 600; }
+    .vocab-nuance { color: #475569; font-size: 12.2px; margin-top: 2px; }
+    .bilingual-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .bilingual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #eef2ff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #312e81;
+    }
+    .bilingual-body {
+      padding: 6px 10px 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line-bi {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sub-line-bi:last-child { border-bottom: none; }
+    .sub-line-bi.is-speaking {
+      background: #dbeafe;
+      box-shadow: inset 3px 0 0 #1d4ed8;
+    }
+    .sub-line-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-top: 2px;
+    }
+    .sub-play-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-play-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sub-yt-mini {
+      font-size: 11px;
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 700;
+      padding-left: 4px;
+    }
+    .sub-en {
+      font-size: 13.6px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.48;
+    }
+    .sub-vi {
+      font-size: 12.8px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    mark.vocab-hl {
+      background: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    body.submode-en .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(5px);
+      opacity: 0.45;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-en,
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(6px);
+      opacity: 0.38;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-en .sub-line-bi,
+    body.submode-blind .sub-line-bi { cursor: pointer; }
+    .sub-reveal-hint {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    /* Vocab Studio (Flashcards + Master Glossary) */
+    .vocab-studio {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .vocab-studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vocab-studio-head h2 { margin: 4px 0 0; font-size: 21px; font-weight: 800; }
+    .studio-tabs { display: flex; gap: 6px; }
+    .studio-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab.active { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .studio-panel.is-hidden { display: none; }
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .fc-progress {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .fc-card {
+      position: relative;
+      min-height: 250px;
+      border-radius: 14px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.08);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #a7f3d0;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .fc-term { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #1e1b4b; margin: 8px 0 4px; }
+    .fc-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .fc-hint { font-size: 13px; color: #64748b; max-width: 540px; margin-top: 6px; font-style: italic; }
+    .fc-vi-main { font-size: 20px; font-weight: 800; color: #064e3b; margin-bottom: 6px; }
+    .fc-nuance { font-size: 13.8px; color: #334155; margin-bottom: 8px; }
+    .fc-ex {
+      font-size: 13px;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.8);
+      border-left: 3px solid #047857;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      width: 100%;
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .fc-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fc-btn:hover { background: #f1f5f9; }
+    .fc-btn-primary { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .fc-btn-primary:hover { background: #3730a3; }
+    .fc-btn-known.active { background: #047857; border-color: #047857; color: #fff; }
+    .fc-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 72px; text-align: center; }
+    .glossary-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .glossary-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+    .glossary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .glossary-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .glossary-table tr:last-child td { border-bottom: none; }
+    .glossary-table tr.is-hidden { display: none; }
+    .vocab-play-btn.is-playing, .sub-play-btn.is-playing {
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+    }
+    .vocab-sent-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-sent-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .vocab-sent-btn.is-playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .fc-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+    }
+    .fc-audio-btn {
+      margin-left: 0 !important;
+      font-size: 12.5px !important;
+      padding: 5px 13px !important;
+      border-radius: 8px !important;
+    }
+    .floating-audio-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px 8px 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(8px);
+      max-width: min(92vw, 440px);
+    }
+    .floating-audio-bar.is-visible { display: flex; }
+    .fab-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .fab-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fab-pause { background: #3b82f6; color: #fff; }
+    .fab-pause:hover { background: #2563eb; }
+    .fab-stop { background: #ef4444; color: #fff; }
+    .fab-stop:hover { background: #dc2626; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1120px; width: 100%; text-align: center; }
+    .lightbox-inner img { max-height: 78vh; max-width: 100%; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-title { color: #f8fafc; font-size: 14px; font-weight: 700; }
+    .lb-yt {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lightbox-cap { color: #cbd5e1; font-size: 13.5px; margin-top: 10px; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .lesson-card { grid-template-columns: 1fr; }
+      .col-text { border-right: none; border-bottom: 1px solid var(--border); }
+      .viewer-frame { position: static; }
+      .filter-count { margin-left: 0; }
+    }
+    @media (max-width: 768px) {
+      .search-input, .chapter-select, .speed-select, .glossary-search { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: max(18px, env(safe-area-inset-top)) 14px 16px; }
+      .topbar-actions { width: 100%; gap: 8px; }
+      .btn-back-lib, .btn-yt-main, .btn-secondary, .btn-print { padding: 8px 11px; font-size: 13px; }
+      .nav-bar { position: static; padding: 10px 12px 8px; }
+      .container { margin: 14px auto 40px; padding: 0 10px; gap: 16px; }
+      .triage-card, .vocab-studio, .references-card { padding: 16px 14px; }
+      .box-summary { padding: 14px 14px 12px; }
+      .box-notes { padding: 12px 14px; }
+      .col-media { padding: 12px; }
+      .sec-title { font-size: 17px; }
+      .yt-pill { margin-left: 0; }
+      .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .ap-play, .ap-loop, .viewer-nav-btn, .zoom-btn { min-height: 32px; padding: 4px 9px; }
+      .floating-audio-bar { left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: none; justify-content: space-between; }
+      .fab-label { max-width: 48vw; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; font-size: 11.5px; }
+      .nav-bar, .topbar-actions, .btn-back-lib, .zoom-btn, .lightbox, .toggle-hint, .empty-state, .audio-player, .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .fc-toolbar, .fc-stage, .fc-controls, .studio-tabs, .glossary-search, .sub-reveal-hint, .floating-audio-bar, .viewer-nav-group, .viewer-thumbs { display: none !important; }
+      .studio-panel.is-hidden { display: block !important; }
+      body.submode-en .sub-vi, body.submode-blind .sub-en, body.submode-blind .sub-vi { filter: none !important; opacity: 1 !important; }
+      .bilingual-body { max-height: none; overflow: visible; }
+      .viewer-frame { position: static; }
+      .topbar { padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0; padding: 0; gap: 14px; }
+      .triage-card, .lesson-card, .references-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .lesson-card { grid-template-columns: 1.15fr 1.05fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .lesson-card.is-hidden { display: grid !important; }
+      .transcript-body { max-height: none; overflow: visible; }
+    }
+</style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="kicker">9X · Hướng dẫn &amp; Tổng hợp tính năng mới</span>
+        <h1>Gemini 2.0 &amp; Hệ Sinh Thái Mới (Toàn Bộ Cập Nhật Quan Trọng)</h1>
+        <p class="meta">9x · Thời lượng: 13:38 · Đầy đủ toàn bộ video (00:00 – 13:38)</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-back-lib" href="../index.html">← Thư viện</a>
+        <a class="btn-yt-main" href="https://www.youtube.com/watch?v=P-PzNetOsaY" target="_blank" rel="noopener">▶ Mở video gốc YouTube</a>
+        <button type="button" class="btn-secondary" id="btnToggleAllSubs" onclick="toggleAllTranscripts()">📖 Mở tất cả phụ đề</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Điều hướng &amp; lọc bài giảng">
+    <div class="nav-tools">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="guideSearch" class="search-input" type="search" placeholder="Tìm tiêu đề, ý chính, từ vựng, phụ đề... (nhấn /)" autocomplete="off" />
+        <button type="button" id="btnClearSearch" class="search-clear" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      
+      
+      <select id="chapterJump" class="chapter-select" aria-label="Nhảy nhanh tới chương hoặc mục"><option value="">📑 Nhảy nhanh (14 chương)...</option><option value="#triage">★ Bản đồ lọc nhanh</option><option value="#sec-01">01. Gemini tái thiết kế toàn diện (00:00)</option><option value="#sec-02">02. Ứng dụng Gemini Desktop mới (00:42)</option><option value="#sec-03">03. Share Window &amp; Speak to Window (01:15)</option><option value="#sec-04">04. Anti-Gravity tích hợp trong Gemini App (01:37)</option><option value="#sec-05">05. Gemini Tasks: Chế độ Chat vs Task (02:27)</option><option value="#sec-06">06. Connected Folders trên Mac (03:08)</option><option value="#sec-07">07. Demo: Phân loại hóa đơn &amp; biên lai (03:31)</option><option value="#sec-08">08. Tác vụ từ xa, Lịch định kỳ &amp; Phạm vi áp dụng (04:36)</option><option value="#sec-09">09. Gemini Agent: Universal Agent (05:09)</option><option value="#sec-10">10. Minis: Đồng nghiệp AI cá nhân &amp; nhóm (05:49)</option><option value="#sec-11">11. Hệ mô hình Gemini 4 mới (07:13)</option><option value="#sec-12">12. 70+ Connectors (300+ doanh nghiệp) &amp; Custom MCP (08:52)</option><option value="#sec-13">13. Skills thay thế hoàn toàn Gems (10:02)</option><option value="#sec-14">14. Nano Banana 3 Image Editor &amp; Google Flow (11:57)</option></select>
+      <span class="filter-count" id="filterCount">14/14 thẻ</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+        <section class="triage-card" id="triage">
+          <div class="triage-head">
+            <div>
+              <span class="triage-kicker">BẢN ĐỒ LỌC NHANH · ĐỌC TRONG 1 PHÚT</span>
+              <h2>Video này có đáng xem không? Nên nhảy thẳng tới đoạn nào?</h2>
+            </div>
+          </div>
+          <div class='tldr-box'><div class='tldr-row'><strong>Đánh giá nhanh:</strong> <strong>Rất đáng xem</strong> nếu bạn muốn nắm trọn hệ sinh thái Gemini mới: từ ứng dụng desktop tích hợp <strong>Anti-Gravity</strong>, <strong>Gemini Tasks</strong> chạy nền, <strong>Universal Agent &amp; Minis</strong> cho đội nhóm, đến bộ ba mô hình <strong>Gemini 4</strong> (Hydrogen / Neon / Carbon), <strong>70–300+ Connectors / Custom MCP</strong>, <strong>Skills (SKILL.md)</strong> thay thế Gems và trình chỉnh sửa ảnh theo từng thành phần <strong>Nano Banana 3</strong>.</div><div class='tldr-row'><strong>Nên xem nếu:</strong> Người dùng ChatGPT/Claude muốn đánh giá việc chuyển sang Gemini; người làm việc tri thức (knowledge worker) trên Mac/Windows; quản lý đội nhóm Google Workspace; và người làm thiết kế/marketing cần chỉnh sửa ảnh chính xác.</div><div class='tldr-row'><strong>Có thể lướt/bỏ qua:</strong> Có thể lướt nhanh phần demo sắp xếp hóa đơn (03:31–04:36) nếu bạn đã quen mô hình agent thao tác thư mục cục bộ, và bỏ qua hai đoạn giới thiệu workshop/tư vấn của 9X ở cuối mục Minis và Skills.</div></div>
+          
+            <div class="triage-table-wrap">
+              <table class="triage-table">
+                <thead>
+                  <tr>
+                    <th>Mốc giờ</th>
+                    <th>Chương &amp; Nội dung chính</th>
+                    <th>Mức độ</th>
+                    <th>Đi tới</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+              <td class="col-ch-time"><span class="mono-ts">00:00 – 00:42</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Gemini tái thiết kế toàn diện</strong><div class="ch-summary">Tổng quan lý do nhiều người chuyển từ ChatGPT và Claude sang Gemini: mô hình mới, ứng dụng desktop nâng cấp mạnh, Tasks, Universal Agent và Minis.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-01">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=0s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:42 – 01:15</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Ứng dụng Gemini Desktop mới</strong><div class="ch-summary">Ứng dụng chính thức cho Mac và Windows với phím tắt gọi nhanh <code>Option+Space</code> / <code>Alt+Space</code>.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-02">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=42s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:15 – 01:37</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Share Window &amp; Speak to Window</strong><div class="ch-summary">Hai công cụ gốc trên Mac: chia sẻ trực tiếp cửa sổ ứng dụng đang mở và giữ phím <code>Fn</code> để ra lệnh bằng giọng nói hoặc viết lại văn bản đang chọn.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-03">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=75s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:37 – 02:27</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Anti-Gravity tích hợp trong Gemini App</strong><div class="ch-summary">Google gộp agent lập trình Anti-Gravity vào thẳng ứng dụng Gemini trên Mac, kèm chế độ giao diện <strong>Knowledge Work</strong> gọn gàng cho người không viết code.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-04">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=97s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">02:27 – 03:08</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Gemini Tasks: Chế độ Chat vs Task</strong><div class="ch-summary">Chuyển từ hỏi-đáp sang chế độ lập kế hoạch từng bước và chạy nền tối đa 15 tác vụ song song ngay cả khi gập máy.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-05">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=147s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">03:08 – 03:31</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Connected Folders trên Mac</strong><div class="ch-summary">Cấp quyền để Gemini đọc, đổi tên, sắp xếp và chỉnh sửa tệp thực tế ngay trong thư mục cục bộ trên máy Mac.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-06">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=188s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">03:31 – 04:36</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Demo: Phân loại hóa đơn &amp; biên lai</strong><div class="ch-summary">Ví dụ thực tế dọn thư mục hóa đơn lộn xộn thành các thư mục theo danh mục, file CSV tổng hợp chi tiêu, kèm bản sao lưu tự động 24 giờ.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-07">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=211s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">04:36 – 05:09</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Tác vụ từ xa, Lịch định kỳ &amp; Phạm vi áp dụng</strong><div class="ch-summary">Kích hoạt tác vụ trên máy Mac từ điện thoại, đặt lịch chạy định kỳ hàng giờ/ngày/tuần, và lưu ý giới hạn tài khoản cá nhân.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-08">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=276s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">05:09 – 05:49</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Gemini Agent: Universal Agent</strong><div class="ch-summary">Agent đám mây dùng chung bộ nhớ xuyên suốt nhiều công cụ (Desktop, Slides, Sheets, Slack) cho tài khoản doanh nghiệp Workspace.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-09">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=309s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">05:49 – 07:13</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Minis: Đồng nghiệp AI cá nhân &amp; nhóm</strong><div class="ch-summary">Tạo agent đồng nghiệp bằng ngôn ngữ tự nhiên; Team Mini có email, Drive, Calendar riêng và cùng biên tập trực tiếp trong Google Docs.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-10">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=349s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">07:13 – 08:52</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Hệ mô hình Gemini 4 mới</strong><div class="ch-summary">Phân biệt 3 mô hình <strong>Hydrogen</strong> (nhanh/mặc định), <strong>Neon</strong> (phân tích sâu, văn phong tự nhiên), <strong>Carbon</strong> (suy luận/code phức tạp) và chế độ Auto.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-11">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=433s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">08:52 – 10:02</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>70+ Connectors (300+ doanh nghiệp) &amp; Custom MCP</strong><div class="ch-summary">Kết nối hơn 70 ứng dụng (Canva, Adobe, HubSpot, Asana...), hơn 300 kết nối cho Workspace (Slack, Jira, Microsoft 365) và tự thêm <strong>Custom MCP</strong>.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-12">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=532s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">10:02 – 11:57</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Skills thay thế hoàn toàn Gems</strong><div class="ch-summary">Gọi nhiều kỹ năng ngay trong một cửa sổ chat qua <code>/</code> hoặc <code>@</code>, dùng chuẩn mở <code>SKILL.md</code> tương thích Claude &amp; ChatGPT.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-13">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=602s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">11:57 – 13:38</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Nano Banana 3 Image Editor &amp; Google Flow</strong><div class="ch-summary">Chỉnh sửa từng đối tượng, chữ, icon, mã màu hex hoặc font riêng lẻ mà không cần tạo lại cả ảnh; tách lớp nâng cao trên <code>flow.google.com</code>.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-14">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=717s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+        </section>
+    <div class="empty-state" id="emptyState">Không tìm thấy thẻ nào khớp với từ khóa hoặc bộ lọc hiện tại.</div>
+    <article class="lesson-card" id="sec-01" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">01</span>
+                <span class="badge badge-slate">TỔNG QUAN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 42s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=0s" target="_blank" rel="noopener" title="Mở video gốc tại 00:00">▶ Xem YouTube (00:00 – 00:42) ↗</a>
+              </div>
+              <h2 class="sec-title">Gemini được tái thiết kế toàn diện từ nền tảng</h2>
+              <p class="sec-subtitle">Bức tranh tổng thể về làn sóng chuyển dịch từ ChatGPT và Claude sang Gemini</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Google vừa tái thiết kế Gemini từ gốc với thế hệ mô hình mới (state-of-the-art models) và ứng dụng desktop nâng cấp toàn diện.</li>
+<li>Loạt tính năng trọng tâm gồm <strong>Tasks</strong>, <strong>Universal Agent</strong>, <strong>Minis</strong>, <strong>Speak to Window</strong> và <strong>Connected Folders</strong> đang kéo nhiều người dùng chuyển từ ChatGPT và Claude sang Gemini.</li>
+<li>Video điểm qua toàn bộ tính năng mới kèm hướng dẫn thao tác thực tế do Jan (đồng sáng lập 9X) trình bày.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 00:00 – 00:42)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=0s" target="_blank" rel="noopener" title="Mở YouTube tại 00:00">[00:00]</a><span class="sub-txt">Google vừa tái thiết kế Gemini từ nền tảng với các mô hình tiên tiến mới, bản nâng cấp lớn cho ứng dụng desktop cùng hàng loạt tính năng mạnh mẽ như Tasks, Universal Agent, Minis, Speak to Window, Connected Folders và nhiều thứ khác. Đó là lý do hàng nghìn người đang chuyển từ ChatGPT và Claude sang Gemini.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=20s" target="_blank" rel="noopener" title="Mở YouTube tại 00:20">[00:20]</a><span class="sub-txt">Vì vậy, nếu bạn từng bỏ qua Gemini một năm trước, đây là lúc nên xem lại. Trong video này, tôi sẽ chỉ cho bạn mọi tính năng mới và chính xác cách sử dụng chúng. Nếu bạn mới đến kênh, tôi là Jan, đồng sáng lập 9X — chúng tôi giúp doanh nghiệp xác định nơi AI thực sự mang lại giá trị và đào tạo đội ngũ ứng dụng (hơn 20.000 nhân sự kinh doanh đã được huấn luyện tự động hóa công việc qua các workshop trực tiếp hằng tuần).</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-01" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">00:00 – 00:42</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-01')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-01" src="frames/scene_01.webp" alt="Gemini được tái thiết kế toàn diện từ nền tảng - 00:00 – 00:42" class="frame-img viewer-slide is-active" data-sec-id="sec-01" data-global-idx="0" data-title="Gemini được tái thiết kế toàn diện từ nền tảng" data-tag="00:00 – 00:42" data-caption="Các nâng cấp trụ cột của Gemini: Tasks, Universal Agent, Minis, Speak To Window và Connected Folders." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=0s" data-ts="00:00 – 00:42" onclick="openLightbox(0)" />
+              </div>
+              <p class="img-caption" id="cap-sec-01">Các nâng cấp trụ cột của Gemini: Tasks, Universal Agent, Minis, Speak To Window và Connected Folders.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-02" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">02</span>
+                <span class="badge badge-blue">DESKTOP APP</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 33s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=42s" target="_blank" rel="noopener" title="Mở video gốc tại 00:42">▶ Xem YouTube (00:42 – 01:15) ↗</a>
+              </div>
+              <h2 class="sec-title">Ứng dụng Gemini Desktop mới cho Mac &amp; Windows</h2>
+              <p class="sec-subtitle">Thoát khỏi việc tìm tab trình duyệt nhờ thanh gọi nhanh toàn cục</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Ứng dụng desktop chính thức đã có mặt trên cả <strong>macOS</strong> và <strong>Windows</strong>, thay thế hoàn toàn thói quen mở Gemini trên trình duyệt.</li>
+<li>Nhấn <code>Option + Space</code> (Mac) hoặc <code>Alt + Space</code> (Windows) để bật thanh Gemini nổi (floating bar) đè lên mọi cửa sổ đang làm việc.</li>
+<li>Hỏi nhanh, nhận kết quả tức thì rồi quay lại ngay công việc đang dang dở mà không bị mất mạch tập trung.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 00:42 – 01:15)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=48s" target="_blank" rel="noopener" title="Mở YouTube tại 00:48">[00:48]</a><span class="sub-txt">Hãy bắt đầu với ứng dụng Gemini desktop mới được cải tiến, bởi nếu bạn từng thử nó hồi mới ra rồi quên bẵng đi thì giờ nó đã là một ứng dụng hoàn toàn khác. Thực tế phần lớn người dùng vẫn mở Gemini trên trình duyệt, nên mỗi lần cần lại phải đi tìm đúng tab đó. Giờ đã có ứng dụng thực thụ cho cả Mac và Windows với các phím tắt giúp thao tác cực nhanh: trên Mac chỉ cần nhấn Option + Space (hoặc Alt + Space trên Windows), một thanh Gemini nhỏ sẽ bật lên ngay trên cửa sổ bạn đang làm việc — hỏi xong, nhận câu trả lời và quay lại việc ngay. Ngoài ra trên Mac còn có thêm vài công cụ desktop gốc nữa.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-02" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">00:42 – 01:15</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-02')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-02" src="frames/scene_02.webp" alt="Ứng dụng Gemini Desktop mới cho Mac &amp; Windows - 00:42 – 01:15" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-02" data-global-idx="1" data-title="Ứng dụng Gemini Desktop mới cho Mac &amp; Windows" data-tag="00:42 – 01:15" data-caption="Giao diện ứng dụng Gemini mới trên Mac (hỗ trợ cả Windows) với thanh menu gọn và nút Anti-Gravity ở góc phải." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=42s" data-ts="00:42 – 01:15" onclick="openLightbox(1)" />
+              </div>
+              <p class="img-caption" id="cap-sec-02">Giao diện ứng dụng Gemini mới trên Mac (hỗ trợ cả Windows) với thanh menu gọn và nút Anti-Gravity ở góc phải.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-03" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">03</span>
+                <span class="badge badge-teal">MAC TOOLS</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 22s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=75s" target="_blank" rel="noopener" title="Mở video gốc tại 01:15">▶ Xem YouTube (01:15 – 01:37) ↗</a>
+              </div>
+              <h2 class="sec-title">Share Window &amp; Speak to Window trên macOS</h2>
+              <p class="sec-subtitle">Nhìn trực tiếp ứng dụng đang mở và ra lệnh viết lại văn bản bằng giọng nói</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Share Window:</strong> Cho phép Gemini quan sát trực tiếp ứng dụng hoặc bảng tính đang mở trước mặt bạn mà không cần sao chép/dán (copy-paste).</li>
+<li><strong>Speak to Window:</strong> Giữ phím tắt (mặc định là <code>Fn</code> trên Mac) để nói chuyện trực tiếp với Gemini hoặc yêu cầu viết lại đoạn văn bản bạn đang bôi đen.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 01:15 – 01:37)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=78s" target="_blank" rel="noopener" title="Mở YouTube tại 01:18">[01:18]</a><span class="sub-txt">Đầu tiên là Share Window, cho phép Gemini nhìn thấy chính xác ứng dụng hoặc bảng tính đang mở ngay trước mắt bạn mà không cần copy hay paste bất cứ thứ gì. Thứ hai là Speak to Window, nơi bạn giữ một phím tắt và nói trực tiếp với Gemini hoặc yêu cầu nó viết lại bất kỳ đoạn văn bản nào bạn đang chọn.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-03" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">01:15 – 01:37</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-03')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-03" src="frames/scene_03.webp" alt="Share Window &amp; Speak to Window trên macOS - 01:15 – 01:37" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-03" data-global-idx="2" data-title="Share Window &amp; Speak to Window trên macOS" data-tag="01:15 – 01:37" data-caption="Tính năng Speak to Window: giữ phím Fn để đọc lệnh hoặc nhờ Gemini viết lại đoạn văn bản đang bôi đen." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=75s" data-ts="01:15 – 01:37" onclick="openLightbox(2)" />
+              </div>
+              <p class="img-caption" id="cap-sec-03">Tính năng Speak to Window: giữ phím Fn để đọc lệnh hoặc nhờ Gemini viết lại đoạn văn bản đang bôi đen.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-04" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">04</span>
+                <span class="badge badge-indigo">ANTI-GRAVITY</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 50s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=97s" target="_blank" rel="noopener" title="Mở video gốc tại 01:37">▶ Xem YouTube (01:37 – 02:27) ↗</a>
+              </div>
+              <h2 class="sec-title">Tích hợp Anti-Gravity &amp; chế độ Knowledge Work</h2>
+              <p class="sec-subtitle">Chạy chung agent lập trình mạnh mẽ trong giao diện tối giản cho người làm văn phòng</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Google đã hợp nhất <strong>Anti-Gravity</strong> (coding agent của Google, tương đương Claude Code hoặc Codex) trực tiếp vào ứng dụng Gemini trên Mac qua nút bấm ở góc trên bên phải.</li>
+<li>Bạn có thể chuyển liền mạch giữa hỏi đáp Gemini hằng ngày và chạy tác vụ chuyên sâu của Anti-Gravity trong cùng một cửa sổ (bên cạnh bản ứng dụng tách rời).</li>
+<li>Trong phần Cài đặt (Settings), chế độ <strong>Knowledge Work</strong> ẩn toàn bộ thành phần kỹ thuật như terminal, git branch và code diff, giữ lại không gian làm việc gọn gàng trên cùng một lõi agent.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 01:37 – 02:27)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=107s" target="_blank" rel="noopener" title="Mở YouTube tại 01:47">[01:47]</a><span class="sub-txt">Nhưng nâng cấp lớn gần đây trên ứng dụng desktop — và là lý do thực sự đáng để chuyển sang dùng — là việc Google đã gộp thẳng Anti-Gravity vào ứng dụng Gemini trên Mac. Nếu bạn chưa biết, Anti-Gravity là coding agent của Google, phiên bản đối trọng với Claude Code hay Codex. Dù vẫn có ứng dụng riêng biệt, giờ đây ở góc trên bên phải của ứng dụng Gemini trên Mac đã có sẵn nút Anti-Gravity. Bạn có thể dùng Gemini cho việc nhanh hằng ngày và chuyển thẳng sang Anti-Gravity trong cùng một cửa sổ. Và nếu giống tôi, bạn không phải lập trình viên, đừng để mác lập trình làm bạn ngại.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=125s" target="_blank" rel="noopener" title="Mở YouTube tại 02:05">[02:05]</a><span class="sub-txt">Bên trong Anti-Gravity, nếu vào phần Settings, bạn có thể đổi bố cục giao diện từ Software Engineering sang chế độ Knowledge Work. Chế độ này ẩn toàn bộ chi tiết kỹ thuật rườm rà như terminal, các nhánh git (git branches) và code diff, chỉ để lại một không gian làm việc sạch sẽ nhưng vẫn chạy đúng cùng một agent bên dưới. Như vậy, Gemini giờ là một ứng dụng desktop thực thụ chỉ cách một phím tắt, và cũng là nơi bạn có được phiên bản tốt nhất của thay đổi lớn nhất trong bản cập nhật này: Gemini Tasks.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li>Tùy chọn <strong>Knowledge Work</strong> giúp nhân sự tài chính, vận hành, nghiên cứu hoặc y khoa tận dụng toàn bộ sức mạnh agent thao tác file của Anti-Gravity mà không bị rối bởi giao diện lập trình.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-04" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">01:37 – 02:27</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-04')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-04" src="frames/scene_04.webp" alt="Tích hợp Anti-Gravity &amp; chế độ Knowledge Work - 01:37 – 02:27" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-04" data-global-idx="3" data-title="Tích hợp Anti-Gravity &amp; chế độ Knowledge Work" data-tag="01:37 – 02:27" data-caption="Cài đặt Interface Layout trong Anti-Gravity: chuyển giữa Software Engineering và Knowledge Work." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=97s" data-ts="01:37 – 02:27" onclick="openLightbox(3)" />
+              </div>
+              <p class="img-caption" id="cap-sec-04">Cài đặt Interface Layout trong Anti-Gravity: chuyển giữa Software Engineering và Knowledge Work.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-05" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">05</span>
+                <span class="badge badge-amber">GEMINI TASKS</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 41s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=147s" target="_blank" rel="noopener" title="Mở video gốc tại 02:27">▶ Xem YouTube (02:27 – 03:08) ↗</a>
+              </div>
+              <h2 class="sec-title">Gemini Tasks: Khác biệt giữa chế độ Chat và Task</h2>
+              <p class="sec-subtitle">Lập kế hoạch từng bước và chạy nền song song tối đa 15 tác vụ</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Gemini Tasks</strong> (tiền thân là Gemini Spark, tương đương Claude Co-work / ChatGPT Work) nay được tích hợp ngay dưới hộp nhập lệnh bằng nút gạt <code>Chat | Task</code>.</li>
+<li><strong>Chat mode:</strong> hỏi một câu, nhận một câu trả lời tức thì như trước.</li>
+<li><strong>Task mode:</strong> Gemini tự lập kế hoạch từng bước (step-by-step plan), tự động chạy toàn bộ công việc ở chế độ nền (background) và thông báo khi xong.</li>
+<li>Bạn có thể gập laptop đi làm việc khác và chạy đồng thời tối đa <strong>15 tác vụ</strong> cùng lúc.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 02:27 – 03:08)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=153s" target="_blank" rel="noopener" title="Mở YouTube tại 02:33">[02:33]</a><span class="sub-txt">Nếu bạn từng dùng Claude Co-work hay ChatGPT Work, thì Tasks chính là phiên bản tương đương của Google. Tính năng này ban đầu tách riêng với tên Gemini Spark, nay đã được Google kéo thẳng vào ứng dụng chính dưới dạng một nút chuyển đơn giản. Ngay bên dưới ô nhập prompt, bạn sẽ thấy công tắc chuyển giữa Chat và Task. Sự khác biệt rất rõ ràng: Chat là Gemini mà bạn đã quen — bạn hỏi một câu, nhận một câu trả lời. Khi chuyển sang chế độ Task, Gemini thực sự xây dựng một kế hoạch từng bước, tự chạy toàn bộ công việc ở chế độ nền...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=182s" target="_blank" rel="noopener" title="Mở YouTube tại 03:02">[03:02]</a><span class="sub-txt">...và gửi thông báo cho bạn khi hoàn tất. Nhờ đó bạn có thể gập laptop lại và làm việc khác, đồng thời có thể cho chạy tới 15 tác vụ như vậy cùng lúc.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-05" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">02:27 – 03:08</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-05')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-05" src="frames/scene_05.webp" alt="Gemini Tasks: Khác biệt giữa chế độ Chat và Task - 02:27 – 03:08" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-05" data-global-idx="4" data-title="Gemini Tasks: Khác biệt giữa chế độ Chat và Task" data-tag="02:27 – 03:08" data-caption="Chế độ Task tự động lập kế hoạch 3 bước và thực thi trong Gmail mà không cần người dùng chờ đợi." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=147s" data-ts="02:27 – 03:08" onclick="openLightbox(4)" />
+              </div>
+              <p class="img-caption" id="cap-sec-05">Chế độ Task tự động lập kế hoạch 3 bước và thực thi trong Gmail mà không cần người dùng chờ đợi.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-06" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">06</span>
+                <span class="badge badge-blue">CONNECTED FOLDERS</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 23s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=188s" target="_blank" rel="noopener" title="Mở video gốc tại 03:08">▶ Xem YouTube (03:08 – 03:31) ↗</a>
+              </div>
+              <h2 class="sec-title">Connected Folders: Truy cập thư mục thật trên máy Mac</h2>
+              <p class="sec-subtitle">Đọc, đổi tên, sắp xếp và sửa file cục bộ không cần copy-paste</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Khi chuyển sang <strong>Task mode</strong> trên macOS, nút <code>Folders</code> sẽ xuất hiện ở cạnh dưới hộp prompt.</li>
+<li>Sau khi chọn một thư mục trên máy, Gemini có thể trực tiếp đọc, đổi tên, sắp xếp và chỉnh sửa các tệp thật trên ổ cứng thay vì bị giới hạn ở nội dung dán vào khung chat.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 03:08 – 03:31)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=190s" target="_blank" rel="noopener" title="Mở YouTube tại 03:10">[03:10]</a><span class="sub-txt">Điều khiến tính năng này hữu ích hơn hẳn là nếu bạn dùng máy Mac, bạn còn có quyền dùng Connected Folders. Ngay khi bật chế độ Task, một nút Folders sẽ hiện ra ở đáy ô nhập lệnh. Bạn bấm vào đó, chọn một thư mục trên máy tính, và từ giờ Gemini có thể đọc, đổi tên, tổ chức và chỉnh sửa các tệp thật ngay trên máy bạn — không còn chỉ giới hạn ở những gì bạn copy-paste vào đoạn chat.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-06" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">03:08 – 03:31</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-06')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-06" src="frames/scene_06.webp" alt="Connected Folders: Truy cập thư mục thật trên máy Mac - 03:08 – 03:31" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-06" data-global-idx="5" data-title="Connected Folders: Truy cập thư mục thật trên máy Mac" data-tag="03:08 – 03:31" data-caption="Khi bật chế độ Task trên Mac, nút Folders xuất hiện ngay dưới ô prompt để chọn thư mục cục bộ." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=188s" data-ts="03:08 – 03:31" onclick="openLightbox(5)" />
+              </div>
+              <p class="img-caption" id="cap-sec-06">Khi bật chế độ Task trên Mac, nút Folders xuất hiện ngay dưới ô prompt để chọn thư mục cục bộ.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-07" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">07</span>
+                <span class="badge badge-emerald">DEMO THỰC TẾ</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 05s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=211s" target="_blank" rel="noopener" title="Mở video gốc tại 03:31">▶ Xem YouTube (03:31 – 04:36) ↗</a>
+              </div>
+              <h2 class="sec-title">Demo: Tự động đổi tên &amp; phân loại hóa đơn trong Finder</h2>
+              <p class="sec-subtitle">Biến 20 phút nhập liệu thủ công thành 1 prompt duy nhất với bản sao lưu 24 giờ</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Bài toán mẫu: một thư mục đầy biên lai và hóa đơn đặt tên lộn xộn theo nguồn hoặc ngày tạo (bình thường tốn ~20 phút xử lý tay).</li>
+<li>Chỉ với 1 prompt trong <strong>Gemini Task</strong>, agent lập kế hoạch rồi chạy nền: đọc từng file, đổi tên theo định dạng chuẩn, phân vào thư mục con theo hạng mục và xuất file <code>summary.csv</code> tổng hợp chi tiêu.</li>
+<li><strong>Cơ chế an toàn:</strong> mọi chỉnh sửa tệp cục bộ đều được lưu bản sao lưu tạm thời (temporary backup) trong <strong>24 giờ</strong> để bạn khôi phục (roll back) nếu cần.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 03:31 – 04:36)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=211s" target="_blank" rel="noopener" title="Mở YouTube tại 03:31">[03:31]</a><span class="sub-txt">Để tôi cho bạn xem một ví dụ thực tế cách tôi dùng tính năng này. Giả sử tôi có một thư mục lộn xộn toàn biên lai và hóa đơn tháng trước, tất cả đều bị đặt tên ngẫu nhiên theo nơi xuất hoặc ngày tạo. Thông thường việc mở từng file, đổi tên, phân loại theo danh mục rồi tổng hợp bảng chi tiêu dễ dàng mất 20 phút. Thay vào đó, tôi chuyển sang Gemini Task, kết nối thư mục đó và đưa ra đúng một câu lệnh: đọc mọi hóa đơn và biên lai trong thư mục này, đổi tên từng file theo định dạng chỉ định...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=241s" target="_blank" rel="noopener" title="Mở YouTube tại 04:01">[04:01]</a><span class="sub-txt">...sắp xếp chúng vào các thư mục con theo từng hạng mục và tạo một file CSV tổng hợp chi tiêu. Như bạn thấy, nó lập tức vạch ra kế hoạch để tôi kiểm tra trước việc nó sắp làm, rồi âm thầm chạy nền trong lúc tôi làm việc khác. Khi xong, nhìn ngay trong Finder là thấy mọi file đã được đổi tên gọn gàng, xếp đúng danh mục cùng một báo cáo chi tiêu sẵn sàng để mở nằm ngay bên cạnh. Và một chi tiết rất tinh tế: khi chỉnh sửa bất kỳ file cục bộ nào, hệ thống giữ bản sao lưu tạm trong 24 giờ phòng trường hợp bạn muốn hoàn tác.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-07" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">03:31 – 04:36</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-07')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-07" src="frames/scene_07.webp" alt="Demo: Tự động đổi tên &amp; phân loại hóa đơn trong Finder - 03:31 – 04:36" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-07" data-global-idx="6" data-title="Demo: Tự động đổi tên &amp; phân loại hóa đơn trong Finder" data-tag="03:31 – 04:36" data-caption="Kết quả trong Finder: các hóa đơn được đổi tên chuẩn ngày-nhà cung cấp-số tiền, chia vào thư mục Meals / Software / Travel kèm summary.csv." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=211s" data-ts="03:31 – 04:36" onclick="openLightbox(6)" />
+              </div>
+              <p class="img-caption" id="cap-sec-07">Kết quả trong Finder: các hóa đơn được đổi tên chuẩn ngày-nhà cung cấp-số tiền, chia vào thư mục Meals / Software / Travel kèm summary.csv.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-08" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">08</span>
+                <span class="badge badge-red">LỊCH TRÌNH &amp; GIỚI HẠN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 33s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=276s" target="_blank" rel="noopener" title="Mở video gốc tại 04:36">▶ Xem YouTube (04:36 – 05:09) ↗</a>
+              </div>
+              <h2 class="sec-title">Chạy Task từ xa, đặt lịch định kỳ &amp; phạm vi tài khoản</h2>
+              <p class="sec-subtitle">Điều khiển máy Mac từ điện thoại và lưu ý giới hạn tài khoản Google cá nhân</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Kích hoạt từ xa (Remote Task):</strong> Khi ra ngoài, mở ứng dụng Gemini trên điện thoại → chế độ Task → chạm <code>Add computer</code> để chạy tác vụ thao tác file ngay trên máy Mac ở nhà/văn phòng.</li>
+<li><strong>Lịch tự động (Scheduled):</strong> Trong thanh bên trái có mục <code>Scheduled</code> cho phép biến bất kỳ tác vụ nào thành việc chạy định kỳ hằng giờ, hằng ngày hoặc hằng tuần.</li>
+<li><strong>Giới hạn hiện tại:</strong> Tính năng Tasks hiện chỉ khả dụng cho <strong>tài khoản Google cá nhân</strong> và một số quốc gia được hỗ trợ (chưa mở cho tài khoản công ty/Workspace).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 04:36 – 05:09)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=276s" target="_blank" rel="noopener" title="Mở YouTube tại 04:36">[04:36]</a><span class="sub-txt">Có hai điểm nhỏ khác ở Tasks cực kỳ tiện lợi. Thứ nhất, khi không ngồi tại bàn làm việc, bạn có thể mở ứng dụng Gemini trên điện thoại, chuyển sang chế độ Task, chạm vào Add computer và kích hoạt một tác vụ xử lý file trên máy Mac từ xa. Thứ hai, ở thanh bên trái có tab Scheduled giúp bạn biến bất kỳ tác vụ nào thành lịch chạy định kỳ tự động mỗi giờ, mỗi ngày hoặc mỗi tuần mà không cần đụng tay vào.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=297s" target="_blank" rel="noopener" title="Mở YouTube tại 04:57">[04:57]</a><span class="sub-txt">Một lưu ý nhanh về phạm vi hỗ trợ: hiện tại Tasks mới chỉ khả dụng trên các tài khoản Google cá nhân. Vì vậy nếu bạn dùng Gemini qua gói doanh nghiệp của công ty, bạn sẽ chưa thấy tính năng này, và nó cũng mới mở tại các quốc gia đang hiển thị trên màn hình.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li>Nếu dùng tài khoản doanh nghiệp Google Workspace, giải pháp thay thế tương ứng là <strong>Gemini Agent (Universal Agent)</strong> và <strong>Minis</strong> ở hai mục ngay sau đây.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-08" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">04:36 – 05:09</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-08')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-08" src="frames/scene_08.webp" alt="Chạy Task từ xa, đặt lịch định kỳ &amp; phạm vi tài khoản - 04:36 – 05:09" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-08" data-global-idx="7" data-title="Chạy Task từ xa, đặt lịch định kỳ &amp; phạm vi tài khoản" data-tag="04:36 – 05:09" data-caption="Lưu ý quan trọng: Gemini Tasks hiện chỉ hỗ trợ tài khoản Google cá nhân (Personal accounts only) tại một số quốc gia." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=276s" data-ts="04:36 – 05:09" onclick="openLightbox(7)" />
+              </div>
+              <p class="img-caption" id="cap-sec-08">Lưu ý quan trọng: Gemini Tasks hiện chỉ hỗ trợ tài khoản Google cá nhân (Personal accounts only) tại một số quốc gia.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-09" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">09</span>
+                <span class="badge badge-indigo">UNIVERSAL AGENT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 40s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=309s" target="_blank" rel="noopener" title="Mở video gốc tại 05:09">▶ Xem YouTube (05:09 – 05:49) ↗</a>
+              </div>
+              <h2 class="sec-title">Gemini Agent: Universal Agent đồng bộ xuyên công cụ</h2>
+              <p class="sec-subtitle">Chạy trên đám mây với bộ nhớ dùng chung cho người dùng doanh nghiệp Workspace</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Dành cho tài khoản doanh nghiệp <strong>Google Workspace</strong> và đang triển khai toàn cầu.</li>
+<li>Được gọi là <strong>Universal Agent</strong> vì đi theo bạn xuyên suốt mọi công cụ đang dùng với một <strong>bộ nhớ dùng chung (shared memory)</strong> trên đám mây.</li>
+<li>Ví dụ: bắt đầu tạo bộ slide ra mắt, bảng kế hoạch chiến dịch và tài liệu tóm tắt trên máy tính; sau đó khi rời bàn làm việc, chỉ cần <code>@Gemini</code> trong Slack trên điện thoại để bổ sung phản hồi khách hàng mới nhất vào thẳng bộ slide gốc mà không phải làm lại từ đầu.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 05:09 – 05:49)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=309s" target="_blank" rel="noopener" title="Mở YouTube tại 05:09">[05:09]</a><span class="sub-txt">Nhưng trong khi Tasks mới dành cho tài khoản cá nhân, tính năng tiếp theo lại sinh ra cho đội nhóm: Gemini Agent và Minis — vừa được Google ra mắt và đang triển khai toàn cầu cho các tài khoản doanh nghiệp Workspace. Google gọi đây là Universal Agent (tác nhân vạn năng), và cách dễ hiểu nhất là nhìn vào cách nó theo sát bạn qua mọi công cụ bạn dùng.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=325s" target="_blank" rel="noopener" title="Mở YouTube tại 05:25">[05:25]</a><span class="sub-txt">Bạn có thể khởi chạy một quy trình nhiều bước trên máy tính như tổng hợp slide ra mắt sản phẩm, bảng tính kế hoạch chiến dịch và tài liệu tóm tắt. Rồi sau đó, khi đã rời khỏi bàn làm việc, bạn chỉ việc @mention Gemini ngay trong Slack trên điện thoại và bảo nó thêm phản hồi khách hàng mới nhất vào bộ slide đó. Vì chạy trên đám mây với một bộ nhớ dùng chung duy nhất, nó tự động cập nhật thẳng vào file thực tế mà bạn không phải bắt đầu lại.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-09" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">05:09 – 05:49</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-09')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-09" src="frames/scene_09.webp" alt="Gemini Agent: Universal Agent đồng bộ xuyên công cụ - 05:09 – 05:49" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-09" data-global-idx="8" data-title="Gemini Agent: Universal Agent đồng bộ xuyên công cụ" data-tag="05:09 – 05:49" data-caption="Khởi tạo đồng thời bộ tài liệu ra mắt sản phẩm (Launch deck, Campaign plan sheet, Summary doc) rồi cập nhật tiếp qua Slack." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=309s" data-ts="05:09 – 05:49" onclick="openLightbox(8)" />
+              </div>
+              <p class="img-caption" id="cap-sec-09">Khởi tạo đồng thời bộ tài liệu ra mắt sản phẩm (Launch deck, Campaign plan sheet, Summary doc) rồi cập nhật tiếp qua Slack.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-10" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">10</span>
+                <span class="badge badge-amber">MINIS</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 24s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=349s" target="_blank" rel="noopener" title="Mở video gốc tại 05:49">▶ Xem YouTube (05:49 – 07:13) ↗</a>
+              </div>
+              <h2 class="sec-title">Minis: Đồng nghiệp AI cá nhân &amp; nhóm có tài khoản riêng</h2>
+              <p class="sec-subtitle">Thiết lập bằng ngôn ngữ tự nhiên, đồng biên tập trực tiếp trong Google Docs</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Minis</strong> là các agent đồng nghiệp thu nhỏ, được thiết lập bằng ngôn ngữ tự nhiên cho một tác vụ lặp lại (như onboarding nhân sự, báo cáo tuần); gồm <strong>Personal Minis</strong> (cá nhân) và <strong>Team Minis</strong> (dùng chung cho nhóm).</li>
+<li>Mỗi <strong>Team Mini</strong> được cấp một tài khoản Workspace đã xác minh với <strong>địa chỉ email, Google Drive và Calendar riêng</strong>.</li>
+<li>Mặc định không có quyền truy cập dữ liệu riêng tư; bạn chia sẻ thư mục Drive, chuyển tiếp email nhà cung cấp hoặc mời vào nhóm chat hệt như tiếp nhận một nhân viên mới.</li>
+<li>Trong Google Docs, bạn có thể bôi đen đoạn văn bản, <code>@mention</code> Mini trong phần bình luận và xem con trỏ của nó di chuyển trực tiếp trong tài liệu để đề xuất chỉnh sửa (mọi thay đổi đều ghi nhận dưới tên riêng trong Version History).</li>
+<li>Lưu ý: đang triển khai theo từng giai đoạn trên Workspace Business/Enterprise và tính năng tạo Team Mini mặc định tắt cho tới khi quản trị viên IT bật lên.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 05:49 – 07:13)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=349s" target="_blank" rel="noopener" title="Mở YouTube tại 05:49">[05:49]</a><span class="sub-txt">Bên trong đó, điểm sáng nổi bật nhất là Minis — những agent đồng nghiệp cỡ nhỏ mà bạn thiết lập bằng ngôn ngữ đời thường cho một công việc lặp đi lặp lại, chẳng hạn onboarding hay báo cáo hằng tuần. Bạn có Personal Minis cho việc riêng và Team Minis cho quy trình chung của đội nhóm. Điều khiến Team Mini thực sự hữu ích là nó được cấp tài khoản Workspace xác minh riêng, địa chỉ email riêng cùng Google Drive và Calendar riêng. Ban đầu nó hoàn toàn không có quyền truy cập dữ liệu cá nhân của bạn, nên bạn chia sẻ các thư mục Drive cụ thể, chuyển tiếp email...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=378s" target="_blank" rel="noopener" title="Mở YouTube tại 06:18">[06:18]</a><span class="sub-txt">...từ nhà cung cấp cho nó, hoặc mời nó vào không gian chat đúng như cách bạn hướng dẫn một nhân viên mới. Ngay bên trong Google Docs, bạn thậm chí có thể bôi đen một đoạn trên trang, @mention Mini trong bình luận rồi quan sát con trỏ của nó di chuyển trực tiếp qua tài liệu để đề xuất chỉnh sửa, với mọi thay đổi được theo dõi dưới tên riêng của nó trong lịch sử phiên bản.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=396s" target="_blank" rel="noopener" title="Mở YouTube tại 06:36">[06:36]</a><span class="sub-txt">Một điểm cần lưu ý: tính năng này vẫn đang được triển khai theo đợt trên các gói Workspace Business và Enterprise nên có thể bạn sẽ cần chờ thêm chút thời gian; đồng thời quyền tạo Team Mini mặc định đang tắt cho đến khi quản trị viên IT của công ty bật lên. Trước khi sang phần tiếp theo, 9X dành cả tuần để đào tạo AI cho doanh nghiệp và chia sẻ các tình huống thực tế cho marketing, bán hàng, tài chính trong các buổi workshop trực tiếp miễn phí hằng tuần...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=425s" target="_blank" rel="noopener" title="Mở YouTube tại 07:05">[07:05]</a><span class="sub-txt">...nếu bạn muốn tham gia học trực tiếp cùng cộng đồng sử dụng Gemini, ChatGPT hay Claude Code, đường dẫn đăng ký nằm ở phần mô tả bên dưới.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-10" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">05:49 – 07:13</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-10')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-10" src="frames/scene_10.webp" alt="Minis: Đồng nghiệp AI cá nhân &amp; nhóm có tài khoản riêng - 05:49 – 07:13" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-10" data-global-idx="9" data-title="Minis: Đồng nghiệp AI cá nhân &amp; nhóm có tài khoản riêng" data-tag="05:49 – 07:13" data-caption="Minis (@Proposal Specialist) tham gia bình luận và di chuyển con trỏ chỉnh sửa trực tiếp trong Google Docs với lịch sử phiên bản riêng." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=349s" data-ts="05:49 – 07:13" onclick="openLightbox(9)" />
+              </div>
+              <p class="img-caption" id="cap-sec-10">Minis (@Proposal Specialist) tham gia bình luận và di chuyển con trỏ chỉnh sửa trực tiếp trong Google Docs với lịch sử phiên bản riêng.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-11" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">11</span>
+                <span class="badge badge-blue">GEMINI 4 MODELS</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 39s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=433s" target="_blank" rel="noopener" title="Mở video gốc tại 07:13">▶ Xem YouTube (07:13 – 08:52) ↗</a>
+              </div>
+              <h2 class="sec-title">Bộ ba mô hình Gemini 4: Hydrogen, Neon, Carbon &amp; Auto</h2>
+              <p class="sec-subtitle">Lý do người dùng chuyển dịch nhờ hiệu năng lẫn văn phong tự nhiên</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Gemini 4 Hydrogen (Everyday help):</strong> Mô hình mặc định nhanh, miễn phí — phù hợp tóm tắt nhanh, soạn email và là lõi vận hành <strong>Gemini Tasks</strong>.</li>
+<li><strong>Gemini 4 Carbon (Code &amp; complex work):</strong> Dành cho suy luận dài hạn (long-horizon reasoning) và gỡ lỗi sâu; người dùng chuyên sâu thường chỉ dùng cho lập kế hoạch/bài toán khó vì dễ suy nghĩ quá mức (overthink) và tiêu tốn hạn mức nhanh.</li>
+<li><strong>Gemini 4 Neon (Deeper analysis):</strong> Điểm cân bằng vàng thu hút nhiều chú ý nhất — theo benchmark Google công bố, Neon vượt <strong>Claude Opus 5.5 ở 16/18 bài test</strong> và rẻ hơn <strong>25%</strong>; có thêm chế độ <strong>Auto</strong> để Gemini tự chọn mô hình.</li>
+<li><strong>Điểm ăn tiền thực tế:</strong> Neon viết bằng ngôn ngữ trực diện, tự nhiên, loại bỏ từ đệm và giọng văn 'mùi AI', đủ chất lượng để gửi thẳng email, proposal hay nội dung marketing mà không phải viết lại từ đầu.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (5 đoạn · 07:13 – 08:52)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=433s" target="_blank" rel="noopener" title="Mở YouTube tại 07:13">[07:13]</a><span class="sub-txt">Quay lại với Gemini. Như tôi đã nói lúc đầu, vài tuần gần đây rất nhiều người bắt đầu chuyển từ ChatGPT và Claude sang Gemini. Lý do lớn nhất khiến Gemini bắt kịp chính là các mô hình Gemini 4 mới và đặc biệt là Gemini 4 Neon. Có ba mô hình bạn thực sự cần biết. Đầu tiên, Gemini 4 Hydrogen được gắn nhãn Everyday help (trợ lý hằng ngày).</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=455s" target="_blank" rel="noopener" title="Mở YouTube tại 07:35">[07:35]</a><span class="sub-txt">Đây là mô hình mặc định nhanh và miễn phí, rất tốt để tóm tắt nhanh, viết nháp email, và cũng là mô hình đứng sau vận hành các Tasks của bạn. Tiếp theo là Gemini 4 Carbon gắn nhãn Code and complex work, được xây dựng cho các bài toán suy luận dài hạn hóc búa nhất và gỡ lỗi chuyên sâu. Tuy nhiên ngay cả người dùng nặng cũng chỉ để dành nó cho khâu lập kế hoạch và bài toán phức tạp vì nó có thể suy nghĩ quá mức cho các tác vụ đơn giản và tiêu tốn rất nhiều hạn mức sử dụng.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=476s" target="_blank" rel="noopener" title="Mở YouTube tại 07:56">[07:56]</a><span class="sub-txt">Và nằm ngay ở điểm ngọt là Gemini 4 Neon với nhãn Deeper analysis — mô hình đang thu hút mọi sự chú ý. Trong ứng dụng bạn cũng có thể chọn chế độ Auto nếu muốn Gemini tự chọn mô hình phù hợp giúp bạn. Để bạn hình dung sức mạnh của nó: trên các bảng benchmark do Google công bố, Neon thắng Claude Opus 5.5 ở 16 trên 18 bài kiểm tra và chi phí vận hành thấp hơn 25%. Nhưng thứ thực sự chinh phục người dùng không chỉ là điểm số benchmark, mà là cách Neon viết và giao tiếp. Trước đây với Gemini...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=505s" target="_blank" rel="noopener" title="Mở YouTube tại 08:25">[08:25]</a><span class="sub-txt">...bạn có thể nhận ra văn phong AI từ cách cả dặm vì đầy từ đệm và thuật ngữ AI sáo rỗng. Giờ đây, Neon giao tiếp bằng ngôn ngữ mạch lạc, trực diện ngay từ đầu, giúp Gemini đột nhiên trở thành lựa chọn thực thụ cho công việc tri thức hằng ngày như viết nội dung marketing, đề xuất khách hàng và email bạn có thể gửi đi ngay mà không cần viết lại từ đầu.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=527s" target="_blank" rel="noopener" title="Mở YouTube tại 08:47">[08:47]</a><span class="sub-txt">Nhắc nhanh trước khi đi tiếp: nếu thấy nội dung này hữu ích, hãy đăng ký kênh 9X để không bỏ lỡ các video hướng dẫn công cụ AI mới nhất hằng tuần.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li>Số liệu so sánh 16/18 bài test và chi phí thấp hơn 25% trích từ bảng benchmark do Google DeepMind công bố trên model card của Gemini 4 Neon tại thời điểm phát hành video.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-11" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">07:13 – 08:52</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-11')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-11" src="frames/scene_11.webp" alt="Bộ ba mô hình Gemini 4: Hydrogen, Neon, Carbon &amp; Auto - 07:13 – 08:52" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-11" data-global-idx="10" data-title="Bộ ba mô hình Gemini 4: Hydrogen, Neon, Carbon &amp; Auto" data-tag="07:13 – 08:52" data-caption="Theo thẻ mô hình do Google DeepMind công bố, Gemini 4 Neon vượt Claude Opus 5.5 ở 16/18 bài kiểm tra với chi phí vận hành thấp hơn 25%." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=433s" data-ts="07:13 – 08:52" onclick="openLightbox(10)" />
+              </div>
+              <p class="img-caption" id="cap-sec-11">Theo thẻ mô hình do Google DeepMind công bố, Gemini 4 Neon vượt Claude Opus 5.5 ở 16/18 bài kiểm tra với chi phí vận hành thấp hơn 25%.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-12" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">12</span>
+                <span class="badge badge-teal">CONNECTORS &amp; MCP</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 10s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=532s" target="_blank" rel="noopener" title="Mở video gốc tại 08:52">▶ Xem YouTube (08:52 – 10:02) ↗</a>
+              </div>
+              <h2 class="sec-title">70+ Connectors (300+ cho Workspace) &amp; Custom MCP</h2>
+              <p class="sec-subtitle">Kết nối trực tiếp dữ liệu công việc và mở rộng qua máy chủ MCP tùy chỉnh</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Trước đây điểm yếu lớn của Gemini là chỉ có vài kết nối giải trí (Spotify, OpenTable, Ticketmaster) hoặc bị bó hẹp trong Google Workspace.</li>
+<li>Nay Google bổ sung <strong>70+ ứng dụng kết nối</strong> (Canva, Adobe, Asana, HubSpot...) cho người dùng phổ thông, và <strong>300+ connectors</strong> trên gói doanh nghiệp Workspace (Slack, Jira, Salesforce, Microsoft 365...).</li>
+<li>Cách dùng: vào <code>Customize → Connectors</code> ở thanh bên trái, tìm và kết nối ứng dụng; sau đó gõ <code>@tên_công_cụ</code> trong bất kỳ prompt nào để lấy dữ liệu thời gian thực hoặc thực thi hành động.</li>
+<li>Nếu công cụ chưa có sẵn trong danh sách, bấm <code>Add custom app</code>, dán đường dẫn máy chủ <strong>Custom MCP</strong> và cấp quyền một lần rồi gọi bằng <code>@</code> như mọi connector khác.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 08:52 – 10:02)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=535s" target="_blank" rel="noopener" title="Mở YouTube tại 08:55">[08:55]</a><span class="sub-txt">Bản cập nhật lớn tiếp theo là Connectors — thứ từng là một trong những điểm yếu lớn nhất của Gemini. Nếu bạn chuyển từ ChatGPT hay Claude sang, bạn đã quá quen việc cắm thẳng AI vào phần còn lại của bộ công cụ làm việc. Nhưng ở Gemini, cho đến cách đây vài tháng, lựa chọn kết nối cực kỳ hạn chế, chủ yếu là ứng dụng tiêu dùng như Spotify, OpenTable hay Ticketmaster; còn nếu dùng cho công việc thì gần như bị kẹt trong Google Workspace.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=555s" target="_blank" rel="noopener" title="Mở YouTube tại 09:15">[09:15]</a><span class="sub-txt">Điều đó nay đã thay đổi hoàn toàn. Google đã thêm hơn 70 ứng dụng kết nối vào Gemini — không chỉ Gmail và Drive mà còn có Canva, Adobe, Asana, HubSpot và nhiều công cụ khác. Trên các gói doanh nghiệp Workspace, Gemini Agent và Minis vừa nhắc tới có thể làm việc xuyên suốt hơn 300 connectors, bao gồm Slack, Jira, Salesforce và cả Microsoft 365. Để bật một kết nối, vào Customize ở thanh bên trái, chọn Connectors, tìm ứng dụng cần dùng...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=583s" target="_blank" rel="noopener" title="Mở YouTube tại 09:43">[09:43]</a><span class="sub-txt">...và bấm kết nối. Từ đó về sau, bạn chỉ cần gõ ký tự @ kèm tên công cụ trong bất kỳ prompt nào là Gemini có thể kéo dữ liệu trực tiếp hoặc thao tác bên trong ứng dụng đó. Còn nếu công cụ bạn dùng chưa có trong danh sách, giờ bạn có thể tự thêm bằng Custom MCP: chỉ cần bấm Add custom app, dán URL máy chủ MCP của công cụ, ủy quyền một lần và gọi bằng ký tự @ như bất kỳ connector nào khác.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-12" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">08:52 – 10:02</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-12')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-12" src="frames/scene_12.webp" alt="70+ Connectors (300+ cho Workspace) &amp; Custom MCP - 08:52 – 10:02" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-12" data-global-idx="11" data-title="70+ Connectors (300+ cho Workspace) &amp; Custom MCP" data-tag="08:52 – 10:02" data-caption="Trong Customize → Connectors, người dùng có thể kết nối Microsoft 365, Slack, Jira, HubSpot và phân quyền từng công cụ đọc/ghi." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=532s" data-ts="08:52 – 10:02" onclick="openLightbox(11)" />
+              </div>
+              <p class="img-caption" id="cap-sec-12">Trong Customize → Connectors, người dùng có thể kết nối Microsoft 365, Slack, Jira, HubSpot và phân quyền từng công cụ đọc/ghi.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-13" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">13</span>
+                <span class="badge badge-indigo">SKILLS (SKILL.MD)</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 55s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=602s" target="_blank" rel="noopener" title="Mở video gốc tại 10:02">▶ Xem YouTube (10:02 – 11:57) ↗</a>
+              </div>
+              <h2 class="sec-title">Skills chính thức thay thế Gems — hỗ trợ xếp chồng &amp; chuẩn mở</h2>
+              <p class="sec-subtitle">Không còn bị nhốt trong cửa sổ chat riêng lẻ và tương thích trực tiếp với Claude / ChatGPT</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Khắc phục nhược điểm cố hữu của Gems:</strong> trước đây mỗi Gem bị nhốt trong một cửa sổ chat riêng biệt, không thể dùng chung giọng văn thương hiệu kèm định dạng báo cáo trong cùng một phiên.</li>
+<li><strong>3 nâng cấp cốt lõi của Skills:</strong> (1) Chạy ngay trong cuộc trò chuyện hiện tại qua <code>/</code>, <code>@</code> hoặc tự động kích hoạt khi khớp ngữ cảnh; (2) Có thể <strong>xếp chồng nhiều Skills</strong> trong cùng một prompt; (3) Dùng chuẩn mở <code>SKILL.md</code> giống hệt Claude và ChatGPT.</li>
+<li>Vào <code>Customize → Skills → Create</code> với 3 cách tạo: nhờ Gemini tự tạo từ hội thoại, tạo thủ công, hoặc tải thẳng file <code>SKILL.md</code> và tài liệu tham chiếu từ Claude/ChatGPT sang (có thể gắn file Google Drive/Notebook tự cập nhật).</li>
+<li>Trên gói doanh nghiệp, quản trị viên có thể xuất bản thư viện <strong>Company Skills</strong> dùng chung, gọi được cả trong Google Slides, Docs và Slack thông qua Universal Agent.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (5 đoạn · 10:02 – 11:57)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=605s" target="_blank" rel="noopener" title="Mở YouTube tại 10:05">[10:05]</a><span class="sub-txt">Ngay cạnh Connectors trong mục Customize là bản nâng cấp lớn tiếp theo: Skills — tính năng chính thức thay thế Gems. Và thành thật mà nói, nó giải quyết triệt để mọi lý do từng khiến người dùng bỏ Gems.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=613s" target="_blank" rel="noopener" title="Mở YouTube tại 10:13">[10:13]</a><span class="sub-txt">Nếu bạn từng dùng Gems tùy chỉnh trước đây, hẳn bạn biết một vấn đề lớn: mỗi Gem bị nhốt trong một cửa sổ chat riêng. Nếu bạn có một Gem cho giọng văn thương hiệu (brand voice) và một Gem khác để định dạng báo cáo khách hàng, bạn buộc phải mở hai cửa sổ chat mới tách biệt chỉ để hoàn thành một đầu việc. Skills xóa bỏ hoàn toàn rào cản đó vì chúng chạy ngay bên trong cuộc trò chuyện bình thường của bạn.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=635s" target="_blank" rel="noopener" title="Mở YouTube tại 10:35">[10:35]</a><span class="sub-txt">Bạn cứ ở yên trong đoạn chat hiện tại, gõ dấu gạch chéo / hoặc @ để gọi một skill, hoặc để Gemini tự động kích hoạt bất cứ khi nào prompt của bạn khớp. Thứ hai, bạn có thể xếp chồng nhiều skills trong một prompt duy nhất — vừa chạy skill giọng văn thương hiệu vừa chạy skill định dạng báo cáo cùng một lúc. Và thứ ba, không như Gems bị khóa chặt trong hệ sinh thái Gemini, Skills sử dụng chính xác cùng định dạng mở SKILL.md mà cả Claude lẫn ChatGPT đang dùng. Để thiết lập, hãy vào Customize → Skills và bấm Create ở...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=665s" target="_blank" rel="noopener" title="Mở YouTube tại 11:05">[11:05]</a><span class="sub-txt">...góc trên bên phải. Bạn có ba lựa chọn: một là Create with Gemini để biến hướng dẫn từ một đoạn chat thành skill tự động; hai là tạo thủ công; hoặc Upload để thả thẳng các file SKILL.md và tài liệu tham chiếu sẵn có từ Claude hoặc ChatGPT sang mà không cần dựng lại từ đầu. Bạn thậm chí có thể đính kèm file Google Drive hoặc Gemini Notebook trực tiếp để skill luôn được cập nhật tự động. Còn nếu dùng gói doanh nghiệp — điểm này cực lớn cho đội nhóm — admin có thể xuất bản các skill chuẩn của công ty vào một danh mục dùng chung.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=694s" target="_blank" rel="noopener" title="Mở YouTube tại 11:34">[11:34]</a><span class="sub-txt">Và nhờ Universal Agent đã đề cập trước đó, đội ngũ của bạn không bị bó buộc chỉ dùng các skill này bên trong ứng dụng Gemini; họ có thể kích hoạt đúng các company skill đó ngay khi đang làm việc trong Google Slides, Docs hoặc trực tiếp bên trong Slack. Nếu bạn muốn toàn bộ đội ngũ ứng dụng AI hiệu quả hơn, 9X cũng cung cấp các buổi tư vấn miễn phí 30 phút qua đường dẫn ở phần mô tả.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li>Định dạng <code>SKILL.md</code> dùng chung chuẩn mở với Claude và ChatGPT giúp bạn chuyển đổi hoặc đồng bộ hóa quy trình prompt sẵn có mà không bị phụ thuộc một nền tảng duy nhất (vendor lock-in).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-13" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">10:02 – 11:57</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-13')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-13" src="frames/scene_13.webp" alt="Skills chính thức thay thế Gems — hỗ trợ xếp chồng &amp; chuẩn mở - 10:02 – 11:57" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-13" data-global-idx="12" data-title="Skills chính thức thay thế Gems — hỗ trợ xếp chồng &amp; chuẩn mở" data-tag="10:02 – 11:57" data-caption="Skills sử dụng định dạng mở SKILL.md (ví dụ brand-voice/SKILL.md) tương thích chéo giữa Gemini, Claude và ChatGPT." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=602s" data-ts="10:02 – 11:57" onclick="openLightbox(12)" />
+              </div>
+              <p class="img-caption" id="cap-sec-13">Skills sử dụng định dạng mở SKILL.md (ví dụ brand-voice/SKILL.md) tương thích chéo giữa Gemini, Claude và ChatGPT.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-14" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">14</span>
+                <span class="badge badge-amber">NANO BANANA 3</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 41s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=717s" target="_blank" rel="noopener" title="Mở video gốc tại 11:57">▶ Xem YouTube (11:57 – 13:38) ↗</a>
+              </div>
+              <h2 class="sec-title">Nano Banana 3 Image Editor &amp; tách lớp trên Google Flow</h2>
+              <p class="sec-subtitle">Chỉnh từng chi tiết, đổi mã hex/font chính xác và xuất PNG/SVG trong suốt</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Chấm dứt cảnh phải tạo lại cả bức ảnh chỉ vì sai một chi tiết nhỏ: trong Gemini vào mục <code>Images</code> → tạo ảnh → bấm <code>Edit</code>.</li>
+<li>Công cụ <strong>Select</strong> tự động quét và tách rời từng đối tượng, khối chữ và icon; chỉ cần bấm chọn phần muốn sửa để đổi chất liệu, đổi màu theo đúng <strong>mã hex</strong>, đổi đúng <strong>tên font chữ</strong> hoặc xóa bỏ — mọi phần khác giữ nguyên tuyệt đối.</li>
+<li>Hỗ trợ đổi phong cách (Restyle), đổi kích thước (Resize) một chạm, xuất <strong>PNG nền trong suốt</strong>, <strong>SVG có thể chỉnh sửa</strong> và giữ nhất quán khuôn mặt nhân vật qua nhiều lượt sửa.</li>
+<li>Trên <strong>Google Flow</strong> (<code>flow.google.com</code>), có thể tách ảnh phẳng thành các lớp (layers) độc lập để di chuyển vị trí hoặc dùng công cụ <strong>Image Extract</strong> bóc riêng một lớp ra thành ảnh nền trong suốt.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 11:57 – 13:38)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=723s" target="_blank" rel="noopener" title="Mở YouTube tại 12:03">[12:03]</a><span class="sub-txt">Và cập nhật cuối cùng — thực sự là lĩnh vực mà Gemini đang đi trước mọi đối thủ — chính là Nano Banana 3 và trình chỉnh sửa ảnh mới của Gemini. Từ trước đến nay, mọi công cụ tạo ảnh AI đều hoạt động theo một cách rất ức chế: bạn viết prompt, cầu mong nó ra đúng, và dù chỉ sai một chi tiết nhỏ bạn vẫn phải tạo lại toàn bộ bức ảnh và đốt credit. Nano Banana 3 thay đổi hoàn toàn điều đó. Trong ứng dụng Gemini, bạn bấm Images ở thanh bên trái, tạo ảnh rồi nhấn Edit để mở trình chỉnh sửa mới với...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=752s" target="_blank" rel="noopener" title="Mở YouTube tại 12:32">[12:32]</a><span class="sub-txt">...công cụ Select, giúp quét ảnh và tách riêng từng đối tượng, khối chữ và biểu tượng. Sau đó bạn chỉ cần nhấp vào đúng một thành phần muốn sửa để đổi chất liệu, tô lại đúng mã màu hex, đổi sang một tên font chữ cụ thể hoặc bấm Erase — còn mọi thứ khác giữ nguyên hoàn toàn không bị đụng tới. Bạn cũng có tính năng Restyle, Resize một chạm, xuất PNG nền trong suốt, SVG chỉnh sửa được và độ nhất quán nhân vật tốt hơn hẳn để khuôn mặt không bị biến dạng qua các lần sửa. Trên hết, Google còn bổ sung...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=780s" target="_blank" rel="noopener" title="Mở YouTube tại 13:00">[13:00]</a><span class="sub-txt">...một công cụ chỉnh sửa ảnh còn mạnh hơn bên trong Google Flow mà bạn có thể truy cập tại flow.google.com. Tại đó, bạn có thể tách một bức ảnh phẳng thành các lớp độc lập, di chuyển từng đối tượng xung quanh và dùng công cụ Image Extract chuyên dụng để bóc riêng một lớp thành một tệp ảnh độc lập trên nền trong suốt.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=796s" target="_blank" rel="noopener" title="Mở YouTube tại 13:16">[13:16]</a><span class="sub-txt">Và thực tế nếu bạn muốn làm chủ Nano Banana 3 trong khoảng 15 phút, hãy bấm vào video gợi ý ngay trên màn hình — tôi đã làm một video đầy đủ nói về toàn bộ cải tiến so với Nano Banana 2 và cách truy cập tất cả tính năng mới trong Google Flow. Hẹn gặp bạn ở video đó.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-14" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">11:57 – 13:38</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-14')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-14" src="frames/scene_14.webp" alt="Nano Banana 3 Image Editor &amp; tách lớp trên Google Flow - 11:57 – 13:38" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-14" data-global-idx="13" data-title="Nano Banana 3 Image Editor &amp; tách lớp trên Google Flow" data-tag="11:57 – 13:38" data-caption="Trình chỉnh sửa ảnh Nano Banana 3 với công cụ Select chọn riêng từng thành phần (ví dụ chiếc mũ trên nhân vật) để đổi màu theo mã hex mà giữ nguyên phần còn lại." data-yt="https://www.youtube.com/watch?v=P-PzNetOsaY&amp;t=717s" data-ts="11:57 – 13:38" onclick="openLightbox(13)" />
+              </div>
+              <p class="img-caption" id="cap-sec-14">Trình chỉnh sửa ảnh Nano Banana 3 với công cụ Select chọn riêng từng thành phần (ví dụ chiếc mũ trên nhân vật) để đổi màu theo mã hex mà giữ nguyên phần còn lại.</p>
+              
+            </div>
+          </div>
+</article>
+    
+    
+        <section class="references-card" id="references">
+          <h2>Tài liệu &amp; liên kết đối chiếu</h2>
+          <ol class="references-list">
+            <li>Video gốc: Gemini 2.0 Is Insane (All Updates Explained) — <em>9x (YouTube)</em> <a href="https://www.youtube.com/watch?v=P-PzNetOsaY" target="_blank" rel="noopener">Xem trên YouTube ↗</a></li>
+<li>Google Flow (tách lớp &amp; trích xuất đối tượng ảnh) — <em>Google</em> <a href="https://flow.google.com" target="_blank" rel="noopener">Mở Google Flow ↗</a></li>
+          </ol>
+        </section>
+    <p class="footer-note">Tài liệu học ngoại tuyến được biên soạn từ phụ đề gốc (en-orig) và khung hình 1080p trích xuất trực tiếp từ video YouTube của kênh 9x (18/12/2026).</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-controls">
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(-1)">← Trước</button>
+        <span class="lb-title" id="lb-title"></span>
+        <a class="lb-yt" id="lb-yt" href="#" target="_blank" rel="noopener">▶ Xem trên YouTube</a>
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(1)">Sau →</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p class="lightbox-cap" id="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.lesson-card'));
+    const frameImgs = Array.from(document.querySelectorAll('.frame-img'));
+    const navBarEl = document.querySelector('.nav-bar');
+    const searchInput = document.getElementById('guideSearch');
+    const clearBtn = document.getElementById('btnClearSearch');
+    const filterCountEl = document.getElementById('filterCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const chapterJumpEl = document.getElementById('chapterJump');
+
+    function syncNavHeight() {
+      if (!navBarEl) return;
+      const pos = window.getComputedStyle(navBarEl).position;
+      const h = (pos === 'sticky' || pos === 'fixed')
+        ? Math.ceil(navBarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty('--nav-h', h + 'px');
+    }
+    syncNavHeight();
+    if (navBarEl && 'ResizeObserver' in window) {
+      new ResizeObserver(syncNavHeight).observe(navBarEl);
+    }
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavHeight);
+    }
+
+    let lbVisibleList = frameImgs.slice();
+    let lbIndex = 0;
+    let activeFilter = 'all';
+
+    function normVi(s) {
+      return (s || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase();
+    }
+
+    const cardIndex = cards.map(card => {
+      const id = card.id;
+      const summaryBox = card.querySelector('.box-summary');
+      const notesBox = card.querySelector('.box-notes');
+      const capEl = card.querySelector('.img-caption');
+      const detailsEl = card.querySelector('.transcript-box');
+      const transBody = card.querySelector('.transcript-body, .bilingual-body');
+      const vocabBox = card.querySelector('.vocab-box');
+
+      // Build searchable text outside transcript separately so we know when to auto-open
+      const outerParts = [];
+      if (summaryBox) {
+        const titleEl = summaryBox.querySelector('.sec-title');
+        const subEl = summaryBox.querySelector('.sec-subtitle');
+        const badgeEl = summaryBox.querySelector('.badge');
+        const sumList = summaryBox.querySelector('.summary-list');
+        if (titleEl) outerParts.push(titleEl.textContent);
+        if (subEl) outerParts.push(subEl.textContent);
+        if (badgeEl) outerParts.push(badgeEl.textContent);
+        if (sumList) outerParts.push(sumList.textContent);
+      }
+      if (vocabBox) outerParts.push(vocabBox.textContent);
+      if (notesBox) outerParts.push(notesBox.textContent);
+      if (capEl) outerParts.push(capEl.textContent);
+
+      const transText = normVi(transBody ? transBody.textContent : '');
+      const outerText = normVi(outerParts.join(' '));
+      return {
+        card,
+        id,
+        prio: card.dataset.priority || 'skim',
+        detailsEl,
+        outerText,
+        transText,
+        fullText: outerText + ' ' + transText,
+      };
+    });
+
+    function applyFilters() {
+      const q = normVi((searchInput ? searchInput.value : '').trim());
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+
+      let shown = 0;
+      const visibleIds = new Set();
+
+      cardIndex.forEach(item => {
+        const prioOk = activeFilter === 'all' || item.prio === activeFilter;
+        const textOk = !q || item.fullText.includes(q);
+        const visible = prioOk && textOk;
+        item.card.classList.toggle('is-hidden', !visible);
+
+        if (item.detailsEl) {
+          if (visible && q && item.transText.includes(q) && !item.outerText.includes(q)) {
+            if (!item.detailsEl.open) {
+              item.detailsEl.open = true;
+              item.detailsEl.dataset.autoOpened = '1';
+            }
+          } else if (!q && item.detailsEl.dataset.autoOpened === '1') {
+            item.detailsEl.open = false;
+            delete item.detailsEl.dataset.autoOpened;
+          }
+        }
+
+        if (visible) {
+          shown += 1;
+          visibleIds.add(item.id);
+        }
+      });
+
+      if (filterCountEl) {
+        filterCountEl.textContent = shown + '/' + cardIndex.length + ' thẻ';
+      }
+      if (emptyStateEl) {
+        emptyStateEl.classList.toggle('visible', shown === 0);
+      }
+      lbVisibleList = frameImgs.filter(img => {
+        const sid = img.dataset.secId || img.id.replace(/^img-/, '');
+        return visibleIds.has(sid);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        }
+      });
+    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+    if (chapterJumpEl) {
+      chapterJumpEl.addEventListener('change', () => {
+        const val = chapterJumpEl.value || '';
+        if (!val.startsWith('#')) return;
+        const target = document.getElementById(val.slice(1));
+        if (!target) {
+          chapterJumpEl.value = '';
+          return;
+        }
+        if (target.classList.contains('is-hidden')) {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          applyFilters();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        chapterJumpEl.value = '';
+      });
+    }
+
+    function renderLightbox() {
+      if (!lbVisibleList.length) return;
+      const img = lbVisibleList[lbIndex];
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-img').alt = img.alt;
+      const slideTag = img.dataset.tag ? (' · ' + img.dataset.tag) : '';
+      document.getElementById('lb-title').textContent = (lbIndex + 1) + '/' + lbVisibleList.length + ' · ' + (img.dataset.title || '') + slideTag;
+      const ytBtn = document.getElementById('lb-yt');
+      ytBtn.href = img.dataset.yt || '#';
+      ytBtn.textContent = '▶ YouTube (' + (img.dataset.ts || '') + ')';
+      document.getElementById('lb-cap').textContent = img.dataset.caption || '';
+    }
+
+    function openLightbox(globalIdx) {
+      const targetImg = frameImgs[globalIdx];
+      if (!targetImg) return;
+      const vIdx = lbVisibleList.indexOf(targetImg);
+      if (vIdx >= 0) {
+        lbIndex = vIdx;
+      } else {
+        lbVisibleList = frameImgs.slice();
+        lbIndex = Math.max(0, Math.min(globalIdx, lbVisibleList.length - 1));
+      }
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setCardSlide(secId, slideIdx) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const slides = Array.from(frame.querySelectorAll('.viewer-slide'));
+      if (!slides.length) return;
+      const next = (slideIdx + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const thumbs = Array.from(frame.querySelectorAll('.viewer-thumb'));
+      thumbs.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const activeImg = slides[next];
+      const tagEl = frame.querySelector('.plane-tag');
+      if (tagEl && activeImg.dataset.tag) tagEl.textContent = activeImg.dataset.tag;
+      const capEl = frame.querySelector('.img-caption');
+      if (capEl) capEl.textContent = activeImg.dataset.caption || '';
+      const cntEl = frame.querySelector('.viewer-counter');
+      if (cntEl) cntEl.textContent = (next + 1) + '/' + slides.length;
+      frame.dataset.activeSlide = String(next);
+    }
+
+    function stepCardSlide(secId, delta) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const cur = Number(frame.dataset.activeSlide) || 0;
+      setCardSlide(secId, cur + delta);
+    }
+
+    function openActiveCardLightbox(secId) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const activeImg = frame.querySelector('.viewer-slide.is-active') || frame.querySelector('.frame-img');
+      if (!activeImg) return;
+      const globalIdx = Number(activeImg.dataset.globalIdx);
+      openLightbox(Number.isFinite(globalIdx) ? globalIdx : 0);
+    }
+
+    function stepLightbox(delta) {
+      if (!lbVisibleList.length) return;
+      lbIndex = (lbIndex + delta + lbVisibleList.length) % lbVisibleList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function toggleAllTranscripts() {
+      const boxes = Array.from(document.querySelectorAll('.transcript-box'));
+      const anyClosed = boxes.some(b => !b.open);
+      boxes.forEach(b => {
+        b.open = anyClosed;
+        delete b.dataset.autoOpened;
+      });
+      const btn = document.getElementById('btnToggleAllSubs');
+      if (btn) btn.textContent = anyClosed ? '📕 Thu gọn tất cả phụ đề' : '📖 Mở tất cả phụ đề';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      const isLbOpen = lb.classList.contains('open');
+      if (isLbOpen) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && searchInput && (document.activeElement === searchInput || searchInput.value)) {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.blur();
+      }
+    });
+
+    applyFilters();
+
+    // ===== English Study Mode: Master Audio Engine, Bilingual Subtitles, Flashcards =====
+    (function initEnglishStudy() {
+      const audio = document.getElementById('masterAudio');
+      const players = Array.from(document.querySelectorAll('.audio-player'));
+      const speedSelect = document.getElementById('globalSpeed');
+      const subModeBtns = Array.from(document.querySelectorAll('.sub-mode-btn'));
+      const fab = document.getElementById('floatingAudioBar');
+      const fabLabel = document.getElementById('fabLabel');
+      const fabPauseBtn = document.getElementById('fabPauseBtn');
+      const fabStopBtn = document.getElementById('fabStopBtn');
+
+      let activePlayer = null;
+      let activeButton = null;
+      let activeButtonOrigHtml = '';
+      let activeKind = ''; // 'card' | 'sentence' | 'clip'
+      let activeLabel = '';
+      let activeRangeStart = 0;
+      let activeRangeEnd = Infinity;
+      let activeLoop = false;
+      let rafId = null;
+      let playNonce = 0;
+      let pendingSeekTarget = null;
+      const loopSet = new Set();
+
+      function fmtRel(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function setPlayerUI(pl, playing) {
+        if (!pl) return;
+        const btn = pl.querySelector('.ap-play');
+        if (btn) {
+          btn.classList.toggle('is-playing', playing);
+          btn.textContent = playing ? '⏸ Dừng' : '▶ Nghe đoạn';
+        }
+      }
+
+      function clearActiveButton() {
+        if (activeButton) {
+          activeButton.classList.remove('is-playing');
+          if (activeButtonOrigHtml) activeButton.textContent = activeButtonOrigHtml;
+          activeButton = null;
+          activeButtonOrigHtml = '';
+        }
+      }
+
+      function clearSpeakingHighlight() {
+        document.querySelectorAll('.sub-line-bi.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      }
+
+      function updateFab(visible, paused) {
+        if (!fab) return;
+        fab.classList.toggle('is-visible', !!visible);
+        if (fabLabel && activeLabel) fabLabel.textContent = activeLabel;
+        if (fabPauseBtn) fabPauseBtn.textContent = paused ? '▶ Tiếp' : '⏸ Tạm dừng';
+      }
+
+      function stopMonitor() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncCardProgress() {
+        if (!activePlayer || !audio) return;
+        const pStart = Number(activePlayer.dataset.start) || 0;
+        const pEnd = Number(activePlayer.dataset.end) || pStart;
+        const dur = Math.max(0.1, pEnd - pStart);
+        const cur = audio.currentTime;
+        const rel = Math.max(0, Math.min(dur, cur - pStart));
+        const fill = activePlayer.querySelector('.ap-progress-fill');
+        if (fill) fill.style.width = ((rel / dur) * 100).toFixed(1) + '%';
+        const timeEl = activePlayer.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = fmtRel(rel) + ' / ' + fmtRel(dur);
+
+        const card = document.getElementById(activePlayer.dataset.cardId);
+        if (card) {
+          const lines = Array.from(card.querySelectorAll('.sub-line-bi'));
+          let matched = null;
+          for (let i = 0; i < lines.length; i++) {
+            const s = Number(lines[i].dataset.start ?? lines[i].dataset.sec) || 0;
+            const e = Number(lines[i].dataset.end) || Infinity;
+            if (cur >= s - 0.05 && cur <= e + 0.05) {
+              matched = lines[i];
+              break;
+            }
+          }
+          lines.forEach(l => l.classList.toggle('is-speaking', l === matched));
+        }
+      }
+
+      function stopAudio(hideBar = true) {
+        playNonce += 1;
+        pendingSeekTarget = null;
+        stopMonitor();
+        if (audio) audio.pause();
+        if (activePlayer) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+        if (hideBar) {
+          updateFab(false, true);
+          activeKind = '';
+        } else {
+          updateFab(true, true);
+        }
+      }
+
+      function tickMonitor() {
+        if (!audio || audio.paused) {
+          rafId = null;
+          return;
+        }
+        if (audio.seeking) {
+          rafId = requestAnimationFrame(tickMonitor);
+          return;
+        }
+        const cur = audio.currentTime;
+        if (pendingSeekTarget !== null) {
+          if (Math.abs(cur - pendingSeekTarget) <= 1.5) {
+            pendingSeekTarget = null;
+          } else {
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+        }
+        if (activeKind === 'card' && activePlayer) {
+          syncCardProgress();
+        } else if (activeKind === 'sentence' && activePlayer) {
+          syncCardProgress();
+        }
+        if (cur >= activeRangeEnd - 0.02) {
+          if (activeKind === 'card' && activeLoop) {
+            pendingSeekTarget = activeRangeStart;
+            audio.currentTime = activeRangeStart;
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+          const finishedPl = activePlayer;
+          const wasCard = activeKind === 'card';
+          stopAudio(true);
+          if (wasCard && finishedPl) {
+            const fill = finishedPl.querySelector('.ap-progress-fill');
+            if (fill) fill.style.width = '100%';
+          }
+          return;
+        }
+        rafId = requestAnimationFrame(tickMonitor);
+      }
+
+      function startPlayback(opts) {
+        if (!audio) return;
+        const {
+          start,
+          end,
+          kind,
+          label,
+          player = null,
+          button = null,
+          stopText = '⏹ Dừng',
+          toggleIfSame = true,
+        } = opts;
+
+        // Clicking the exact same active button/player toggles immediate stop
+        if (toggleIfSame && !audio.paused) {
+          if ((button && button === activeButton) || (!button && player && player === activePlayer && activeKind === 'card')) {
+            stopAudio(true);
+            return;
+          }
+        }
+
+        // Clean up previous state
+        playNonce += 1;
+        const myNonce = playNonce;
+        stopMonitor();
+        if (activePlayer && activePlayer !== player) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+
+        activePlayer = player;
+        activeKind = kind;
+        activeLabel = label || '';
+        activeRangeStart = Math.max(0, Number(start) || 0);
+        activeRangeEnd = (Number(end) > activeRangeStart) ? Number(end) : (audio.duration || Infinity);
+        activeLoop = !!(kind === 'card' && player && loopSet.has(player.dataset.cardId));
+        pendingSeekTarget = activeRangeStart;
+
+        if (button) {
+          activeButton = button;
+          activeButtonOrigHtml = button.textContent || '';
+          button.classList.add('is-playing');
+          button.textContent = stopText;
+        }
+
+        if (player && kind === 'card') {
+          setPlayerUI(player, true);
+        } else if (player) {
+          setPlayerUI(player, false);
+        }
+
+        if (speedSelect) {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        }
+        updateFab(true, false);
+
+        const applySeekAndStart = () => {
+          if (myNonce !== playNonce) return;
+          if (Number(end) <= activeRangeStart && Number.isFinite(audio.duration) && audio.duration > activeRangeStart) {
+            activeRangeEnd = audio.duration;
+          }
+          if (Math.abs(audio.currentTime - activeRangeStart) > 0.12) {
+            try {
+              audio.currentTime = activeRangeStart;
+            } catch (_) {}
+          } else {
+            pendingSeekTarget = null;
+          }
+          stopMonitor();
+          rafId = requestAnimationFrame(tickMonitor);
+        };
+
+        audio.addEventListener('seeked', () => {
+          if (myNonce !== playNonce) return;
+          pendingSeekTarget = null;
+        }, { once: true });
+
+        // Call audio.play() synchronously inside user gesture so iOS Safari unlocks playback
+        if (audio.readyState >= 1) {
+          try {
+            audio.currentTime = activeRangeStart;
+          } catch (_) {}
+          audio.play().then(() => {
+            applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) stopAudio(true);
+          });
+        } else {
+          const onReady = () => {
+            audio.removeEventListener('loadedmetadata', onReady);
+            audio.removeEventListener('canplay', onReady);
+            applySeekAndStart();
+          };
+          audio.addEventListener('loadedmetadata', onReady, { once: true });
+          audio.addEventListener('canplay', onReady, { once: true });
+          audio.play().then(() => {
+            if (audio.readyState >= 1) applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) {
+              audio.removeEventListener('loadedmetadata', onReady);
+              audio.removeEventListener('canplay', onReady);
+              stopAudio(true);
+            }
+          });
+        }
+      }
+
+      if (fabPauseBtn && audio) {
+        fabPauseBtn.addEventListener('click', () => {
+          if (!audio.paused) {
+            audio.pause();
+            stopMonitor();
+            if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, false);
+            updateFab(true, true);
+          } else if (activeKind) {
+            audio.play().then(() => {
+              if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, true);
+              updateFab(true, false);
+              stopMonitor();
+              rafId = requestAnimationFrame(tickMonitor);
+            }).catch(() => {});
+          }
+        });
+      }
+      if (fabStopBtn) {
+        fabStopBtn.addEventListener('click', () => stopAudio(true));
+      }
+
+      players.forEach(pl => {
+        const cardId = pl.dataset.cardId;
+        const pStart = Number(pl.dataset.start) || 0;
+        const pEnd = Number(pl.dataset.end) || pStart;
+        const dur = Math.max(0, pEnd - pStart);
+        const timeEl = pl.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = '00:00 / ' + fmtRel(dur);
+
+        const playBtn = pl.querySelector('.ap-play');
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            const shortTitle = cardEl?.querySelector('.sec-title')?.textContent?.trim() || ('Thẻ ' + num);
+            const resumeStart = (activePlayer === pl && activeKind === 'card' && audio.currentTime >= pStart && audio.currentTime < pEnd - 0.15)
+              ? audio.currentTime
+              : pStart;
+            startPlayback({
+              start: resumeStart,
+              end: pEnd,
+              kind: 'card',
+              label: (num ? 'Thẻ ' + num + ' · ' : '') + shortTitle,
+              player: pl,
+            });
+          });
+        }
+        const loopBtn = pl.querySelector('.ap-loop');
+        if (loopBtn) {
+          loopBtn.addEventListener('click', () => {
+            if (loopSet.has(cardId)) {
+              loopSet.delete(cardId);
+              loopBtn.classList.remove('active');
+              if (activePlayer === pl) activeLoop = false;
+            } else {
+              loopSet.add(cardId);
+              loopBtn.classList.add('active');
+              if (activePlayer === pl) activeLoop = true;
+            }
+          });
+        }
+        const progWrap = pl.querySelector('.ap-progress-wrap');
+        if (progWrap) {
+          progWrap.addEventListener('click', (e) => {
+            const rect = progWrap.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const target = pStart + ratio * dur;
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            startPlayback({
+              start: target,
+              end: pEnd,
+              kind: 'card',
+              label: 'Thẻ ' + num + ' · ' + fmtRel(target),
+              player: pl,
+              toggleIfSame: false,
+            });
+          });
+        }
+      });
+
+      if (speedSelect && audio) {
+        speedSelect.addEventListener('change', () => {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        });
+      }
+
+      if (audio) {
+        audio.addEventListener('ended', () => stopAudio(true));
+      }
+
+      // Single-sentence play buttons (auto-stop at sentence end, click again to stop)
+      document.querySelectorAll('.sub-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const line = btn.closest('.sub-line-bi');
+          const start = Number(btn.dataset.start ?? btn.dataset.sec) || 0;
+          const end = Number(btn.dataset.end) || (start + 8);
+          const card = btn.closest('.lesson-card');
+          const pl = card ? card.querySelector('.audio-player') : null;
+          const tsLbl = btn.dataset.ts || fmtRel(start);
+          const enPreview = line?.querySelector('.sub-en')?.textContent?.trim() || ('Câu ' + tsLbl);
+          startPlayback({
+            start,
+            end,
+            kind: 'sentence',
+            label: '🔊 ' + enPreview.slice(0, 42),
+            player: pl,
+            button: btn,
+            stopText: '⏹ ' + tsLbl,
+          });
+        });
+      });
+
+      // Exact phrase / sentence clip buttons (on vocab cards, glossary, flashcards)
+      document.addEventListener('click', (e) => {
+        const vbtn = e.target.closest('.vocab-play-btn, .vocab-sent-btn');
+        if (!vbtn) return;
+        e.stopPropagation();
+        const isSent = vbtn.classList.contains('vocab-sent-btn');
+        const start = Number(vbtn.dataset.start ?? vbtn.dataset.sec) || 0;
+        const end = Number(vbtn.dataset.end) || (start + (isSent ? 6 : 2));
+        const label = vbtn.dataset.label || (isSent ? 'Nghe cả câu' : 'Nghe cụm từ');
+        startPlayback({
+          start,
+          end,
+          kind: 'clip',
+          label: (isSent ? '💬 ' : '🔊 ') + label,
+          player: null,
+          button: vbtn,
+          stopText: isSent ? '⏹ Dừng câu' : '⏹ Dừng',
+        });
+      });
+
+      // Subtitle mode switching (Song ngữ / Chỉ EN / Nghe chay)
+      function setSubMode(mode) {
+        document.body.classList.remove('submode-en', 'submode-blind');
+        if (mode === 'en') document.body.classList.add('submode-en');
+        if (mode === 'blind') document.body.classList.add('submode-blind');
+        subModeBtns.forEach(b => b.classList.toggle('active', b.dataset.submode === mode));
+        document.querySelectorAll('.sub-line-bi.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+      }
+      subModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => setSubMode(btn.dataset.submode || 'both'));
+      });
+
+      // Click blurred line to reveal/hide in active recall modes
+      document.querySelectorAll('.sub-line-bi').forEach(line => {
+        line.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          if (document.body.classList.contains('submode-en') || document.body.classList.contains('submode-blind')) {
+            line.classList.toggle('is-revealed');
+          }
+        });
+      });
+
+      // Vocab Studio Tabs
+      const studioTabs = Array.from(document.querySelectorAll('.studio-tab'));
+      const studioPanels = Array.from(document.querySelectorAll('.studio-panel'));
+      studioTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.panel;
+          studioTabs.forEach(t => t.classList.toggle('active', t === tab));
+          studioPanels.forEach(p => p.classList.toggle('is-hidden', p.id !== target));
+        });
+      });
+
+      // Master Glossary Search
+      const gSearch = document.getElementById('glossarySearch');
+      const gRows = Array.from(document.querySelectorAll('.glossary-table tbody tr'));
+      if (gSearch) {
+        gSearch.addEventListener('input', () => {
+          const q = normVi(gSearch.value.trim());
+          gRows.forEach(tr => {
+            const ok = !q || normVi(tr.textContent).includes(q);
+            tr.classList.toggle('is-hidden', !ok);
+          });
+        });
+      }
+
+      // Interactive Flashcards
+      const fcDataEl = document.getElementById('vocabFlashcardData');
+      const fcCard = document.getElementById('fcCard');
+      if (!fcDataEl || !fcCard) return;
+
+      let allVocab = [];
+      try { allVocab = JSON.parse(fcDataEl.textContent || '[]'); } catch (_) { allVocab = []; }
+      if (!allVocab.length) return;
+
+      const storeKey = 'yt_vocab_known_' + (fcDataEl.dataset.videoId || 'default');
+      let knownSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+        if (Array.isArray(saved)) knownSet = new Set(saved);
+      } catch (_) {}
+
+      let fcFilter = 'all';
+      let deck = allVocab.slice();
+      let idx = 0;
+
+      const fcTerm = document.getElementById('fcTerm');
+      const fcPos = document.getElementById('fcPos');
+      const fcIpa = document.getElementById('fcIpa');
+      const fcHint = document.getElementById('fcHint');
+      const fcAudioFront = document.getElementById('fcAudioFront');
+      const fcSentFront = document.getElementById('fcSentFront');
+      const fcVi = document.getElementById('fcVi');
+      const fcNuance = document.getElementById('fcNuance');
+      const fcEx = document.getElementById('fcEx');
+      const fcJump = document.getElementById('fcJump');
+      const fcCounter = document.getElementById('fcCounter');
+      const fcProgress = document.getElementById('fcProgress');
+      const fcKnownBtn = document.getElementById('fcKnownBtn');
+
+      function saveKnown() {
+        try { localStorage.setItem(storeKey, JSON.stringify(Array.from(knownSet))); } catch (_) {}
+      }
+
+      function rebuildDeck(keepShuffle) {
+        const base = fcFilter === 'unknown'
+          ? allVocab.filter(v => !knownSet.has(v.id))
+          : allVocab.slice();
+        if (keepShuffle) {
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = base[i]; base[i] = base[j]; base[j] = tmp;
+          }
+        }
+        deck = base;
+        idx = 0;
+        renderCard();
+      }
+
+      function renderCard() {
+        stopAudio(true);
+        const knownCount = allVocab.filter(v => knownSet.has(v.id)).length;
+        if (fcProgress) fcProgress.textContent = knownCount + '/' + allVocab.length + ' đã thuộc';
+        fcCard.classList.remove('is-flipped');
+
+        if (!deck.length) {
+          if (fcTerm) fcTerm.textContent = '🎉 Đã thuộc hết các thẻ!';
+          if (fcPos) fcPos.textContent = 'DONE';
+          if (fcIpa) fcIpa.textContent = '';
+          if (fcHint) fcHint.textContent = 'Chuyển sang “Tất cả” để ôn lại toàn bộ từ vựng.';
+          if (fcCounter) fcCounter.textContent = '0/0';
+          if (fcKnownBtn) fcKnownBtn.classList.remove('active');
+          return;
+        }
+        const item = deck[idx];
+        if (fcTerm) fcTerm.textContent = item.term || '';
+        if (fcPos) fcPos.textContent = item.pos || 'phrase';
+        if (fcIpa) fcIpa.textContent = item.ipa || '';
+        if (fcHint) fcHint.textContent = item.card_title ? ('Ngữ cảnh: ' + item.card_title + ' (' + (item.ts || '') + ')') : '';
+        if (fcAudioFront) {
+          const pStart = Number(item.phrase_start ?? item.sec) || 0;
+          const pEnd = Number(item.phrase_end) || (pStart + 2);
+          fcAudioFront.dataset.start = String(pStart);
+          fcAudioFront.dataset.end = String(pEnd);
+          fcAudioFront.dataset.sec = String(pStart);
+          fcAudioFront.dataset.cardId = item.card_id || '';
+          fcAudioFront.dataset.label = item.term || '';
+          fcAudioFront.textContent = '🔊 Nghe cụm từ';
+        }
+        if (fcSentFront) {
+          const sStart = Number(item.sent_start ?? item.sec) || 0;
+          const sEnd = Number(item.sent_end) || (sStart + 8);
+          fcSentFront.dataset.start = String(sStart);
+          fcSentFront.dataset.end = String(sEnd);
+          fcSentFront.dataset.sec = String(sStart);
+          fcSentFront.dataset.cardId = item.card_id || '';
+          fcSentFront.dataset.label = item.term || '';
+          fcSentFront.textContent = '💬 Nghe cả câu';
+        }
+        if (fcVi) fcVi.textContent = item.vi || '';
+        if (fcNuance) fcNuance.textContent = item.nuance || '';
+        if (fcEx) fcEx.textContent = item.example_en || '';
+        if (fcJump) {
+          fcJump.href = '#' + (item.card_id || '');
+          fcJump.textContent = '↗ Xem thẻ ' + (item.card_num || '');
+        }
+        if (fcCounter) fcCounter.textContent = (idx + 1) + '/' + deck.length;
+        if (fcKnownBtn) {
+          const isK = knownSet.has(item.id);
+          fcKnownBtn.classList.toggle('active', isK);
+          fcKnownBtn.textContent = isK ? '✓ Đã thuộc' : '○ Đánh dấu đã thuộc';
+        }
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcFlipBtn')?.addEventListener('click', () => {
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcPrevBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx - 1 + deck.length) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcNextBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx + 1) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcShuffleBtn')?.addEventListener('click', () => rebuildDeck(true));
+      fcKnownBtn?.addEventListener('click', () => {
+        if (!deck.length) return;
+        const item = deck[idx];
+        if (knownSet.has(item.id)) knownSet.delete(item.id);
+        else knownSet.add(item.id);
+        saveKnown();
+        if (fcFilter === 'unknown' && knownSet.has(item.id)) {
+          deck.splice(idx, 1);
+          if (idx >= deck.length) idx = 0;
+        }
+        renderCard();
+      });
+      document.querySelectorAll('.fc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fcFilter = btn.dataset.fcFilter || 'all';
+          document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          rebuildDeck(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('open')) return;
+        const rect = fcCard.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (e.code === 'Space' && inView) {
+          e.preventDefault();
+          stopAudio(true);
+          fcCard.classList.toggle('is-flipped');
+        }
+      });
+
+      renderCard();
+    })();
+</script>
+</body>
+</html>

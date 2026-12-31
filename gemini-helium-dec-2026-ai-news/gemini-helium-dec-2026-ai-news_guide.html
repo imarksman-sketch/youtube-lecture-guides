@@ -1,0 +1,3365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lecture Guides" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="data:," />
+  <title>Gemini Helium ra mắt &amp; 4 tin AI lớn ngày 18/12/2026</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-blue-bg: #eff6ff;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --yt-red: #dc2626;
+      --yt-red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --slate: #334155;
+      --slate-bg: #e2e8f0;
+      --viewer-bg: #0b0e14;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .box-notes code {
+      background: rgba(4, 120, 87, 0.1);
+      border-color: rgba(4, 120, 87, 0.22);
+      color: #064e3b;
+    }
+    .tldr-box code, .ch-summary code {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 24px 24px 20px;
+      border-bottom: 3px solid #ef4444;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.8vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .topbar .meta { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-back-lib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-back-lib:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-yt-main {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-yt-main:hover { background: #dc2626; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-print {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #fde047; }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+    .nav-tools {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 150px;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: #e2e8f0; color: #0f172a; }
+    .filter-group { display: inline-flex; gap: 6px; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .filter-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #f8fafc;
+    }
+    .filter-btn[data-filter="must"].active {
+      background: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chapter-select {
+      max-width: 215px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .chapter-select:focus {
+      background: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .empty-state.visible { display: block; }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .triage-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dc2626;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .triage-card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .tldr-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .triage-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .triage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .triage-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .triage-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .col-ch-time { white-space: nowrap; width: 125px; }
+    .mono-ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12.5px; }
+    .sub-dur { font-size: 11.5px; color: var(--text-muted); }
+    .ch-summary { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+    .col-ch-prio { white-space: nowrap; width: 115px; }
+    .prio-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .prio-must { background: #dcfce7; color: #166534; }
+    .prio-skim { background: #fef3c7; color: #92400e; }
+    .prio-opt { background: #f1f5f9; color: #475569; }
+    .col-ch-act { white-space: nowrap; width: 175px; }
+    .tbl-btn {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-right: 4px;
+    }
+    .tbl-jump { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid #bfdbfe; }
+    .tbl-jump:hover { background: #dbeafe; }
+    .tbl-yt { background: var(--yt-red-bg); color: var(--yt-red); border: 1px solid #fecaca; }
+    .tbl-yt:hover { background: #fee2e2; }
+    .tbl-muted { font-size: 11.5px; color: #94a3b8; margin-right: 6px; }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 1.08fr);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .lesson-card.is-hidden { display: none; }
+    .col-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+    .box-summary { padding: 20px 22px 18px; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-slate { background: var(--slate-bg); color: var(--slate); }
+    .dur-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .yt-pill {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yt-red);
+      background: var(--yt-red-bg);
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-pill:hover { background: #fee2e2; }
+    .sec-title { margin: 0 0 2px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+    .sec-subtitle { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 6px;
+    }
+    .notes-label { color: var(--accent-emerald); margin-top: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-blue { background: var(--accent-blue); }
+    .dot-emerald { background: var(--accent-emerald); }
+    .dot-slate { background: #475569; }
+    .summary-list {
+      margin: 0 0 14px;
+      padding: 12px 14px 12px 28px;
+      background: var(--accent-blue-bg);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+    .summary-list li + li { margin-top: 6px; }
+    .transcript-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .transcript-toggle {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+    }
+    .transcript-toggle::-webkit-details-marker { display: none; }
+    .transcript-toggle:hover { background: #f1f5f9; }
+    .toggle-left { display: inline-flex; align-items: center; gap: 7px; }
+    .toggle-hint { font-size: 12px; font-weight: 600; color: var(--accent-blue); }
+    .transcript-box[open] .toggle-hint { display: none; }
+    .transcript-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 420px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-size: 13.7px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .sub-ts {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      text-decoration: none;
+    }
+    .sub-ts:hover { background: #dbeafe; text-decoration: underline; }
+    .box-notes {
+      padding: 14px 22px 16px;
+      background: var(--accent-emerald-bg);
+      border-top: 1px solid var(--accent-emerald-border);
+    }
+    .notes-list { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: #064e3b; }
+    .notes-list li + li { margin-top: 6px; }
+    .col-media {
+      background: var(--viewer-bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+    .viewer-frame { width: 100%; display: flex; flex-direction: column; gap: 10px; position: sticky; top: calc(var(--nav-h, 56px) + 14px); }
+    .viewer-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plane-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .zoom-btn {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .frame-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+    }
+    .viewer-slide { display: none; }
+    .viewer-slide.is-active { display: block; }
+    .viewer-topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .viewer-nav-group { display: inline-flex; align-items: center; gap: 4px; }
+    .viewer-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .viewer-nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .viewer-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 0 3px;
+    }
+    .viewer-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      scrollbar-width: thin;
+    }
+    .viewer-thumb {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      color: #cbd5e1;
+      max-width: 118px;
+    }
+    .viewer-thumb:hover { background: rgba(255, 255, 255, 0.14); }
+    .viewer-thumb.is-active {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+    }
+    .viewer-thumb img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .viewer-thumb span {
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
+    }
+    .img-caption { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; text-align: center; }
+    .references-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .references-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .references-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text-muted); }
+    .references-list li + li { margin-top: 6px; }
+    .references-list a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    .footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    /* ===== English Study Mode Styles ===== */
+    .mode-pill-group {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .sub-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-right: 1px solid #e2e8f0;
+    }
+    .sub-mode-btn:last-child { border-right: none; }
+    .sub-mode-btn.active { background: #4338ca; color: #fff; }
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .speed-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .audio-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin: 12px 0 8px;
+    }
+    .ap-play {
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+    .ap-play:hover { background: #2563eb; }
+    .ap-play.is-playing { background: #ef4444; }
+    .ap-progress-wrap {
+      flex: 1 1 120px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .ap-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #facc15;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .ap-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .ap-loop {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ap-loop.active {
+      background: #facc15;
+      border-color: #facc15;
+      color: #0f172a;
+    }
+    .vocab-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+    }
+    .vocab-label {
+      color: #4338ca;
+      margin-bottom: 8px;
+    }
+    .dot-indigo { background: #4338ca; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .vocab-item {
+      background: #fff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .vocab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .vocab-term { font-weight: 800; color: #1e1b4b; font-size: 13.5px; }
+    .vocab-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #64748b; }
+    .vocab-pos {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .vocab-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .vocab-play-btn {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-play-btn:hover { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .vocab-vi { color: #0f172a; font-weight: 600; }
+    .vocab-nuance { color: #475569; font-size: 12.2px; margin-top: 2px; }
+    .bilingual-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .bilingual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #eef2ff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #312e81;
+    }
+    .bilingual-body {
+      padding: 6px 10px 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-line-bi {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sub-line-bi:last-child { border-bottom: none; }
+    .sub-line-bi.is-speaking {
+      background: #dbeafe;
+      box-shadow: inset 3px 0 0 #1d4ed8;
+    }
+    .sub-line-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-top: 2px;
+    }
+    .sub-play-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-play-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sub-yt-mini {
+      font-size: 11px;
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 700;
+      padding-left: 4px;
+    }
+    .sub-en {
+      font-size: 13.6px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.48;
+    }
+    .sub-vi {
+      font-size: 12.8px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    mark.vocab-hl {
+      background: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    body.submode-en .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(5px);
+      opacity: 0.45;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-en,
+    body.submode-blind .sub-line-bi:not(.is-revealed) .sub-vi {
+      filter: blur(6px);
+      opacity: 0.38;
+      user-select: none;
+      cursor: pointer;
+    }
+    body.submode-en .sub-line-bi,
+    body.submode-blind .sub-line-bi { cursor: pointer; }
+    .sub-reveal-hint {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    /* Vocab Studio (Flashcards + Master Glossary) */
+    .vocab-studio {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--nav-h, 56px) + 12px);
+    }
+    .vocab-studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vocab-studio-head h2 { margin: 4px 0 0; font-size: 21px; font-weight: 800; }
+    .studio-tabs { display: flex; gap: 6px; }
+    .studio-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab.active { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .studio-panel.is-hidden { display: none; }
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .fc-progress {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .fc-card {
+      position: relative;
+      min-height: 250px;
+      border-radius: 14px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.08);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #a7f3d0;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .fc-term { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #1e1b4b; margin: 8px 0 4px; }
+    .fc-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .fc-hint { font-size: 13px; color: #64748b; max-width: 540px; margin-top: 6px; font-style: italic; }
+    .fc-vi-main { font-size: 20px; font-weight: 800; color: #064e3b; margin-bottom: 6px; }
+    .fc-nuance { font-size: 13.8px; color: #334155; margin-bottom: 8px; }
+    .fc-ex {
+      font-size: 13px;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.8);
+      border-left: 3px solid #047857;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      width: 100%;
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .fc-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fc-btn:hover { background: #f1f5f9; }
+    .fc-btn-primary { background: #4338ca; border-color: #4338ca; color: #fff; }
+    .fc-btn-primary:hover { background: #3730a3; }
+    .fc-btn-known.active { background: #047857; border-color: #047857; color: #fff; }
+    .fc-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 72px; text-align: center; }
+    .glossary-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .glossary-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+    .glossary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .glossary-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .glossary-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .glossary-table tr:last-child td { border-bottom: none; }
+    .glossary-table tr.is-hidden { display: none; }
+    .vocab-play-btn.is-playing, .sub-play-btn.is-playing {
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+    }
+    .vocab-sent-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-sent-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .vocab-sent-btn.is-playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .fc-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+    }
+    .fc-audio-btn {
+      margin-left: 0 !important;
+      font-size: 12.5px !important;
+      padding: 5px 13px !important;
+      border-radius: 8px !important;
+    }
+    .floating-audio-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px 8px 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(8px);
+      max-width: min(92vw, 440px);
+    }
+    .floating-audio-bar.is-visible { display: flex; }
+    .fab-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .fab-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fab-pause { background: #3b82f6; color: #fff; }
+    .fab-pause:hover { background: #2563eb; }
+    .fab-stop { background: #ef4444; color: #fff; }
+    .fab-stop:hover { background: #dc2626; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1120px; width: 100%; text-align: center; }
+    .lightbox-inner img { max-height: 78vh; max-width: 100%; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-title { color: #f8fafc; font-size: 14px; font-weight: 700; }
+    .lb-yt {
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lightbox-cap { color: #cbd5e1; font-size: 13.5px; margin-top: 10px; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .lesson-card { grid-template-columns: 1fr; }
+      .col-text { border-right: none; border-bottom: 1px solid var(--border); }
+      .viewer-frame { position: static; }
+      .filter-count { margin-left: 0; }
+    }
+    @media (max-width: 768px) {
+      .search-input, .chapter-select, .speed-select, .glossary-search { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: max(18px, env(safe-area-inset-top)) 14px 16px; }
+      .topbar-actions { width: 100%; gap: 8px; }
+      .btn-back-lib, .btn-yt-main, .btn-secondary, .btn-print { padding: 8px 11px; font-size: 13px; }
+      .nav-bar { position: static; padding: 10px 12px 8px; }
+      .container { margin: 14px auto 40px; padding: 0 10px; gap: 16px; }
+      .triage-card, .vocab-studio, .references-card { padding: 16px 14px; }
+      .box-summary { padding: 14px 14px 12px; }
+      .box-notes { padding: 12px 14px; }
+      .col-media { padding: 12px; }
+      .sec-title { font-size: 17px; }
+      .yt-pill { margin-left: 0; }
+      .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .ap-play, .ap-loop, .viewer-nav-btn, .zoom-btn { min-height: 32px; padding: 4px 9px; }
+      .floating-audio-bar { left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: none; justify-content: space-between; }
+      .fab-label { max-width: 48vw; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; font-size: 11.5px; }
+      .nav-bar, .topbar-actions, .btn-back-lib, .zoom-btn, .lightbox, .toggle-hint, .empty-state, .audio-player, .sub-play-btn, .vocab-play-btn, .vocab-sent-btn, .fc-toolbar, .fc-stage, .fc-controls, .studio-tabs, .glossary-search, .sub-reveal-hint, .floating-audio-bar, .viewer-nav-group, .viewer-thumbs { display: none !important; }
+      .studio-panel.is-hidden { display: block !important; }
+      body.submode-en .sub-vi, body.submode-blind .sub-en, body.submode-blind .sub-vi { filter: none !important; opacity: 1 !important; }
+      .bilingual-body { max-height: none; overflow: visible; }
+      .viewer-frame { position: static; }
+      .topbar { padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0; padding: 0; gap: 14px; }
+      .triage-card, .lesson-card, .references-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .lesson-card { grid-template-columns: 1.15fr 1.05fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .lesson-card.is-hidden { display: grid !important; }
+      .transcript-body { max-height: none; overflow: visible; }
+    }
+</style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="kicker">AI Revolution · Bản tin AI &amp; Kiểm chứng nhanh</span>
+        <h1>Gemini Helium ra mắt &amp; 4 tin AI lớn ngày 18/12/2026</h1>
+        <p class="meta">AI Revolution · Thời lượng: 13:44 · Đầy đủ toàn bộ video (00:00 – 13:44) · Kèm kiểm chứng nguồn chính thức</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-back-lib" href="../index.html">← Thư viện</a>
+        <a class="btn-yt-main" href="https://www.youtube.com/watch?v=G2aREWJP0Og" target="_blank" rel="noopener">▶ Mở video gốc YouTube</a>
+        <button type="button" class="btn-secondary" id="btnToggleAllSubs" onclick="toggleAllTranscripts()">📖 Mở tất cả phụ đề</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Điều hướng &amp; lọc bài giảng">
+    <div class="nav-tools">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="guideSearch" class="search-input" type="search" placeholder="Tìm tiêu đề, ý chính, từ vựng, phụ đề... (nhấn /)" autocomplete="off" />
+        <button type="button" id="btnClearSearch" class="search-clear" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      
+      
+      <select id="chapterJump" class="chapter-select" aria-label="Nhảy nhanh tới chương hoặc mục"><option value="">📑 Nhảy nhanh (10 chương)...</option><option value="#triage">★ Bản đồ lọc nhanh</option><option value="#sec-01">01. Mở đầu: 4 tin AI nóng cùng ngày 18/12/2026 (00:00)</option><option value="#sec-02">02. Gemini Helium: Lộ trình 36 ngày &amp; nghịch lý đặt tên (00:52)</option><option value="#sec-03">03. Artificial Analysis: So kè Helium, Opus 5.5 &amp; GPT-6.2 Sol (01:36)</option><option value="#sec-06">04. Demo thực tế từ Google: Đa agent, game, video 3D &amp; phần cứng (03:32)</option><option value="#sec-08">05. Kiểm chứng thực chiến &amp; điểm yếu: Bảo mật và hallucination (04:43)</option><option value="#sec-10">06. Gemini Titanium: Mô hình bảo mật bị khóa kín (06:32)</option><option value="#sec-11">07. Báo cáo an toàn Helium &amp; Gemini Agent miễn phí (08:01)</option><option value="#sec-13">08. OpenAI GPT-Live-1.2: Nghe, nói &amp; nhìn qua camera (09:12)</option><option value="#sec-14">09. Meta Muse Glimmer 1.5: AI 30B chạy offline trên máy cá nhân (10:12)</option><option value="#sec-16">10. Anthropic khóa nghiên cứu pre-training &amp; tranh cãi tiêu chuẩn kép (11:41)</option></select>
+      <span class="filter-count" id="filterCount">18/18 thẻ</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+        <section class="triage-card" id="triage">
+          <div class="triage-head">
+            <div>
+              <span class="triage-kicker">BẢN ĐỒ LỌC NHANH · ĐỌC TRONG 1 PHÚT</span>
+              <h2>Video này có đáng xem không? Nên nhảy thẳng tới đoạn nào?</h2>
+            </div>
+          </div>
+          <div class='tldr-box'><div class='tldr-row'><strong>Đánh giá nhanh:</strong> <strong>Rất đáng xem</strong> để nắm nhanh 4 biến động lớn xảy ra cùng ngày 18/12/2026: <strong>Gemini Helium</strong> (mô hình nhỏ của Google hòa <strong>Claude Opus 5.5</strong> trên Artificial Analysis với chi phí chỉ bằng ~1/3), <strong>OpenAI GPT-Live-1.2</strong> (giọng nói song công nhìn qua camera trực tiếp), <strong>Meta Muse Glimmer 1.5</strong> (AI 30B chạy hoàn toàn offline), và chính sách gây tranh cãi của <strong>Anthropic</strong> khóa nghiên cứu <code>pre-training</code> trên Claude Opus công khai trong khi giữ bản nội bộ không giới hạn.</div><div class='tldr-row'><strong>Nên xem nếu:</strong> Lập trình viên, người dùng Gemini/Claude/ChatGPT muốn so sánh chi phí trên từng tác vụ; người cần chạy AI cục bộ (offline) để bảo mật tài liệu nhạy cảm; và người theo dõi chính sách an toàn AI / an ninh mạng.</div><div class='tldr-row'><strong>Có thể lướt/bỏ qua:</strong> Có thể lướt nhanh phần mở đầu (00:00–00:52), câu chuyện đặt tên theo bảng tuần hoàn (00:52–01:36), demo robot khủng long/ảnh lịch sử (04:12–04:43) và đoạn kết phản ứng Elon Musk (13:08–13:44). Lưu ý một số lỗi nhận diện giọng nói trong phụ đề gốc (ví dụ <code>GPT-6.2 Sol</code> bị ghi thành Soul, <code>GPT-Live-1.2</code> thành GPT-4 Live 1.2) đã được hiệu chỉnh trong phần tóm tắt và ghi chú kiểm chứng.</div></div>
+          
+            <div class="triage-table-wrap">
+              <table class="triage-table">
+                <thead>
+                  <tr>
+                    <th>Mốc giờ</th>
+                    <th>Chương &amp; Nội dung chính</th>
+                    <th>Mức độ</th>
+                    <th>Đi tới</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+              <td class="col-ch-time"><span class="mono-ts">00:00 – 00:52</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Mở đầu: 4 tin AI nóng cùng ngày 18/12/2026</strong><div class="ch-summary">Điểm nhanh 4 sự kiện đồng loạt: Gemini Helium hòa Claude Opus 5.5 với giá 1/3, ChatGPT nhìn camera thời gian thực, AI offline của Meta và Anthropic khóa nghiên cứu pre-training.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-01">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=0s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">00:52 – 01:36</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Gemini Helium: Lộ trình 36 ngày &amp; nghịch lý đặt tên</strong><div class="ch-summary">Thay thế Gemini 4 Hydrogen sau đúng 36 ngày, bỏ số 4 khỏi tên và đặt tên nguyên tố ngược với thứ tự nặng nhẹ trong hóa học.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-skim">Nên lướt</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-02">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=52s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">01:36 – 03:32</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Artificial Analysis: So kè Helium, Opus 5.5 &amp; GPT-6.2 Sol</strong><div class="ch-summary">Helium đạt 55 điểm (chi phí $3.80/tác vụ vs Opus 5.5 $12.22), cạnh tranh trực tiếp với GPT-6.2 Sol (54 điểm), dẫn đầu Elo thuyết trình (+82) và tài liệu dài (86.8%).</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-03">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=96s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">03:32 – 04:43</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Demo thực tế từ Google: Đa agent, game, video 3D &amp; phần cứng</strong><div class="ch-summary">25 subagent Helium cùng test game 3D dưới sự điều phối của Neon, biến clip bóng rổ thành shot chart 3D, thiết kế robot khủng long và phân tích 10.000+ ảnh lưu trữ.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-06">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=212s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">04:43 – 06:32</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Kiểm chứng thực chiến &amp; điểm yếu: Bảo mật và hallucination</strong><div class="ch-summary">Bài test độc lập của Anton Shubin (thắng 15–5, nhanh hơn 36.6% nhưng thua cả 2 bài bảo mật) và tỉ lệ bịa đặt tăng từ 8% (Hydrogen) lên 18% trên AA-Omniscience.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-08">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=283s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">06:32 – 08:01</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Gemini Titanium: Mô hình bảo mật bị khóa kín</strong><div class="ch-summary">Chuyên gia săn lỗ hổng của Google DeepMind: vượt mạng thử nghiệm Mandiant trong chưa đầy 2 giờ, tìm ra 140 lỗi Chrome và đạt 63.5% trên ExploitBench PLUS.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-10">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=392s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">08:01 – 09:12</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Báo cáo an toàn Helium &amp; Gemini Agent miễn phí</strong><div class="ch-summary">Thẻ mô hình DeepMind ghi nhận chưa thể loại trừ ngưỡng rủi ro sinh học/mạng (CBRN/Cyber CCL), cùng bản nâng cấp Gemini Agent biết đọc Gmail, gọi điện và thanh toán qua Google Pay.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-11">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=481s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">09:12 – 10:12</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>OpenAI GPT-Live-1.2: Nghe, nói &amp; nhìn qua camera</strong><div class="ch-summary">Chế độ giọng nói song công toàn phần (full-duplex) kèm video trực tiếp và chia sẻ màn hình, so sánh với Gemini Live Duplex 1.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-13">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=552s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">10:12 – 11:41</span><br><span class="sub-dur">~1 phút</span></td>
+              <td class="col-ch-title"><strong>Meta Muse Glimmer 1.5: AI 30B chạy offline trên máy cá nhân</strong><div class="ch-summary">Mô hình mở Apache 2.0 chạy không cần Wi-Fi trên Mac 32GB/GPU 24–32GB, nhảy vọt DeepSWE 1.1 từ 4.4% lên 74.1% nhưng yếu về kiến thức bách khoa.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-14">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=612s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr><tr>
+              <td class="col-ch-time"><span class="mono-ts">11:41 – 13:44</span><br><span class="sub-dur">~2 phút</span></td>
+              <td class="col-ch-title"><strong>Anthropic khóa nghiên cứu pre-training &amp; tranh cãi tiêu chuẩn kép</strong><div class="ch-summary">Sam McCandlish công bố chặn câu hỏi về pre-training LLM trên Opus thế hệ tiếp theo để ngăn bùng nổ trí tuệ không kiểm soát, nhưng giữ nguyên mô hình nội bộ — gây phản ứng dữ dội.</div></td>
+              <td class="col-ch-prio"><span class="prio-pill prio-must">Rất đáng xem</span></td>
+              <td class="col-ch-act">
+                <a class="tbl-btn tbl-jump" href="#sec-16">↓ Xem thẻ</a>
+                <a class="tbl-btn tbl-yt" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=701s" target="_blank" rel="noopener">▶ YouTube</a>
+              </td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+        </section>
+    <div class="empty-state" id="emptyState">Không tìm thấy thẻ nào khớp với từ khóa hoặc bộ lọc hiện tại.</div>
+    <article class="lesson-card" id="sec-01" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">01</span>
+                <span class="badge badge-slate">MỞ ĐẦU</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 52s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=0s" target="_blank" rel="noopener" title="Mở video gốc tại 00:00">▶ Xem YouTube (00:00 – 00:52) ↗</a>
+              </div>
+              <h2 class="sec-title">Mở đầu: 4 tin AI lớn đổ bộ cùng ngày 18/12/2026</h2>
+              <p class="sec-subtitle">Gemini Helium hòa Claude Opus 5.5, OpenAI Live Video, Meta Offline AI &amp; Anthropic khóa Claude</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Google ra mắt <strong>Gemini Helium</strong> — mô hình nhỏ, đang được đưa thẳng vào ứng dụng Gemini miễn phí — nhưng lại đạt điểm hòa với <strong>Claude Opus 5.5</strong> ở mức chi phí chỉ khoảng 1/3.</li>
+<li>Báo cáo an toàn của Google ghi nhận chưa thể loại trừ khả năng mô hình hỗ trợ nghiêm trọng cho rủi ro vũ khí sinh học.</li>
+<li>Cùng ngày 18/12/2026: OpenAI tung nâng cấp giọng nói kèm camera (<code>GPT-Live-1.2</code>), Meta phát hành AI chạy hoàn toàn offline (<code>Muse Glimmer 1.5</code>), và Anthropic công bố khóa mảng nghiên cứu <code>pre-training</code> trên Claude Opus kế tiếp.</li>
+<li>Ngoài ra còn có một mô hình của OpenAI (<code>GPT-6.2 Sol</code>) chỉ kém Helium 1 điểm nhưng rẻ hơn nữa.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 00:00 – 00:52)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=2s" target="_blank" rel="noopener" title="Mở YouTube tại 00:02">[00:02]</a><span class="sub-txt">Claude Opus 5.5 vừa bị một trong những mô hình nhỏ hơn của Google san bằng điểm số, mà bản của Google làm cùng lượng việc với chi phí chỉ khoảng một phần ba. Nó có tên là Gemini Helium. Mô hình này đã bắt đầu được đưa vào ứng dụng Gemini miễn phí, và chính tài liệu an toàn của Google nói rằng họ không thể loại trừ khả năng nó có thể hỗ trợ đáng kể cho ai đó trong việc chế tạo vũ khí sinh học.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=24s" target="_blank" rel="noopener" title="Mở YouTube tại 00:24">[00:24]</a><span class="sub-txt">Ngay trong cùng ngày đó, chế độ giọng nói của ChatGPT nhận được bản nâng cấp cho phép nó nhìn qua camera trong khi bạn nói và chủ động xen vào mà không cần bạn hỏi. Meta tung ra một AI miễn phí chạy ngay trên máy tính cá nhân khi đã tắt Wi-Fi. Và Anthropic thông báo rằng Claude Opus tiếp theo sẽ bị chặn không cho giúp người dùng xây dựng AI tốt hơn, trong khi phiên bản mà công ty giữ lại dùng nội bộ thì không. Ngoài ra còn có một mô hình OpenAI chỉ kém Helium 1 điểm nhưng chi phí thậm chí còn thấp hơn. Hãy cùng đi vào chi tiết.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-01" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">00:00 – 00:52</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-01')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-01" src="frames/scene_01.webp" alt="Mở đầu: 4 tin AI lớn đổ bộ cùng ngày 18/12/2026 - 00:00 – 00:52" class="frame-img viewer-slide is-active" data-sec-id="sec-01" data-global-idx="0" data-title="Mở đầu: 4 tin AI lớn đổ bộ cùng ngày 18/12/2026" data-tag="00:00 – 00:52" data-caption="Minh họa điểm số 55 ngang bằng giữa Claude Opus 5.5 và Gemini Helium trên Artificial Analysis Intelligence Index." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=0s" data-ts="00:00 – 00:52" onclick="openLightbox(0)" />
+              </div>
+              <p class="img-caption" id="cap-sec-01">Minh họa điểm số 55 ngang bằng giữa Claude Opus 5.5 và Gemini Helium trên Artificial Analysis Intelligence Index.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-02" data-priority="skim">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">02</span>
+                <span class="badge badge-blue">ĐẶT TÊN</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 44s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=52s" target="_blank" rel="noopener" title="Mở video gốc tại 00:52">▶ Xem YouTube (00:52 – 01:36) ↗</a>
+              </div>
+              <h2 class="sec-title">Thay thế Hydrogen sau 36 ngày &amp; cách đặt tên gây rối</h2>
+              <p class="sec-subtitle">Bỏ số 4 khỏi tên gọi, Carbon nặng hơn Neon ngược với bảng tuần hoàn hóa học</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Gemini Helium</strong> ra mắt ngày 18/12/2026, kế nhiệm <code>Gemini 4 Hydrogen</code> vốn chỉ tồn tại đúng <strong>36 ngày</strong> (5 tuần).</li>
+<li>Google bỏ hẳn con số <code>4</code> khỏi tên gọi: dòng sản phẩm hiện gồm <strong>Gemini 4 Neon</strong>, <strong>Gemini 4 Carbon</strong> và <strong>Gemini Helium</strong>.</li>
+<li>Nghịch lý đặt tên khiến lập trình viên bối rối: trong dải mô hình này, <code>Carbon</code> là bản hạng nặng (heavyweight) còn <code>Neon</code> nhẹ hơn — hoàn toàn ngược lại với bảng tuần hoàn hóa học thực tế.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 00:52 – 01:36)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=53s" target="_blank" rel="noopener" title="Mở YouTube tại 00:53">[00:53]</a><span class="sub-txt">Helium ra mắt vào ngày 18/12 và thay thế cho Gemini 4 Hydrogen, vốn đã được chúng tôi đưa tin hồi tháng 11. Hydrogen chỉ trụ được 36 ngày. Sau vụ nổ Big Bang, vũ trụ cần vài phút để bắt đầu biến đổi hydro thành heli. Google chỉ cần năm tuần, điều mà với một công ty quy mô như vậy thực sự là khá nhanh. Họ cũng bỏ luôn số 4 khỏi tên gọi. Vì vậy giờ chúng ta có Gemini 4 Neon, Gemini 4 Carbon và chỉ còn là Gemini Helium. Giới lập trình viên đã bắt đầu phàn nàn rằng bạn cần cả...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=82s" target="_blank" rel="noopener" title="Mở YouTube tại 01:22">[01:22]</a><span class="sub-txt">...bảng tuần hoàn để đoán xem mô hình nào lớn hơn. Mà bảng tuần hoàn cũng chẳng giúp được gì vì trong dòng sản phẩm này, Carbon là bản hạng nặng còn Neon lại nhẹ hơn — hoàn toàn ngược với hóa học thực tế.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-02" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">00:52 – 01:36</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-02')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-02" src="frames/scene_02.webp" alt="Thay thế Hydrogen sau 36 ngày &amp; cách đặt tên gây rối - 00:52 – 01:36" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-02" data-global-idx="1" data-title="Thay thế Hydrogen sau 36 ngày &amp; cách đặt tên gây rối" data-tag="00:52 – 01:36" data-caption="So sánh đặt tên Gemini 4 Carbon (mô hình hạng nặng) và Gemini 4 Neon (mô hình nhẹ hơn) — ngược với khối lượng nguyên tử thực tế." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=52s" data-ts="00:52 – 01:36" onclick="openLightbox(1)" />
+              </div>
+              <p class="img-caption" id="cap-sec-02">So sánh đặt tên Gemini 4 Carbon (mô hình hạng nặng) và Gemini 4 Neon (mô hình nhẹ hơn) — ngược với khối lượng nguyên tử thực tế.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-03" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">03</span>
+                <span class="badge badge-indigo">BENCHMARK</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 07s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=96s" target="_blank" rel="noopener" title="Mở video gốc tại 01:36">▶ Xem YouTube (01:36 – 02:43) ↗</a>
+              </div>
+              <h2 class="sec-title">Artificial Analysis: Helium hòa Opus 5.5 với giá chỉ 1/3</h2>
+              <p class="sec-subtitle">Helium (55 điểm, $3.80/tác vụ) vs Claude Opus 5.5 (55 điểm, $12.22) vs GPT-6.2 Sol (54 điểm)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Trên bảng xếp hạng độc lập <strong>Artificial Analysis Intelligence Index v5.1</strong>: <strong>Gemini Helium</strong> (mức suy nghĩ tối đa <code>xhigh</code>) đạt <strong>55 điểm</strong>, hòa <strong>Claude Opus 5.5</strong> (<code>max</code>) và vượt <strong>Hydrogen</strong> (50 điểm).</li>
+<li><strong>Chi phí mỗi tác vụ (cost per task):</strong> Opus 5.5 tốn ~$12.22 trong khi Helium chỉ tốn <strong>$3.80</strong> (rẻ hơn ~3 lần). Bài blog công bố của Google hoàn toàn không nhắc tên Opus mà chỉ nói "đứng sau các mô hình biên giới lớn hơn".</li>
+<li><strong>Đối thủ đáng gờm:</strong> <strong>GPT-6.2 Sol</strong> của OpenAI đạt <strong>54 điểm</strong> (chỉ kém 1 điểm) với mức giá mỗi tác vụ được người dẫn nêu là <strong>$1.14</strong> — rẻ hơn cả Helium.</li>
+<li><strong>Đánh đổi thời gian suy nghĩ:</strong> mức 55 điểm đòi hỏi Helium nghĩ hết công suất (<code>xhigh</code>), tốn khoảng <strong>11 phút/tác vụ</strong> (biểu đồ video hiển thị 10:48). Ở mức thường, điểm giảm về <strong>50</strong> — vẫn bằng đỉnh của Hydrogen nhưng rẻ hơn hơn 1/3.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 01:36 – 02:43)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=96s" target="_blank" rel="noopener" title="Mở YouTube tại 01:36">[01:36]</a><span class="sub-txt">Được rồi, đến con số lớn nhất. Artificial Analysis là một đơn vị độc lập đưa các mô hình AI qua hàng loạt bài kiểm tra, từ lập trình đến khoa học, rồi gói gọn tất cả thành một điểm số duy nhất. Helium đạt 55 điểm.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=110s" target="_blank" rel="noopener" title="Mở YouTube tại 01:50">[01:50]</a><span class="sub-txt">Claude Opus 5.5 đạt 55 điểm. Hydrogen đạt 50. Sau đó họ xét đến chi phí vận hành mỗi tác vụ của từng mô hình. Opus rơi vào khoảng $12. Helium là $3.80. Và thông báo chính thức chẳng hề nhắc tới con số đó. Họ chỉ viết rằng Helium chỉ đứng sau các mô hình biên giới (frontier models) lớn hơn. Bạn phải sang trang của đơn vị kiểm thử mới biết Opus đang đứng đúng cùng mức điểm. Nhưng sau đó còn có GPT-6.2 Sol từ OpenAI.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=138s" target="_blank" rel="noopener" title="Mở YouTube tại 02:18">[02:18]</a><span class="sub-txt">Nó đạt 54 điểm, tức chỉ kém một điểm, và chi phí là $1.14 cho mỗi tác vụ. Thành ra Helium làm Opus trông đắt đỏ, rồi đến lượt Sol lại làm điều tương tự với Helium. Con số 55 kia cũng chỉ đạt được khi Helium suy nghĩ tối đa nhất có thể. Và ở thiết lập đó, một bài kiểm tra tốn của nó khoảng 11 phút. Ở thiết lập bình thường, nó rớt xuống 50 điểm. Dù vậy đó vẫn là điểm số cao nhất mà Hydrogen từng đạt được với chi phí rẻ hơn hơn một phần ba.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng &amp; hiệu chỉnh phụ đề:</strong> Phụ đề tự động YouTube ghi nhầm tên mô hình OpenAI thành <code>GPT 6.2 Soul</code>; tên chính thức trên Artificial Analysis là <strong>GPT-6.2 Sol</strong> (ra mắt cuối tháng 11/2026). Ngoài ra, điểm <strong>55</strong> của Helium và mức <strong>$3.80</strong> vs <strong>$11.99–$12.22</strong> của Opus 5.5 đã được xác nhận khớp với bài đánh giá của Artificial Analysis (v5.1).</li>
+<li><strong>Lưu ý về con số GPT-6.2 Sol:</strong> Trong video, người dẫn đọc chi phí của GPT-6.2 Sol là <strong>$1.14/tác vụ</strong> (khớp dữ liệu Artificial Analysis), còn một khung hình chuyển cảnh ngắn tại <code>02:24</code> đang chạy hiệu ứng đếm số ở mức $3.28. Người đọc cần lưu ý thời gian suy luận <code>xhigh</code> (~11 phút/tác vụ) không phù hợp cho chat tức thời.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-03" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">01:36 – 02:43</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-03')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-03" src="frames/scene_03.webp" alt="Artificial Analysis: Helium hòa Opus 5.5 với giá chỉ 1/3 - 01:36 – 02:43" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-03" data-global-idx="2" data-title="Artificial Analysis: Helium hòa Opus 5.5 với giá chỉ 1/3" data-tag="01:36 – 02:43" data-caption="So sánh điểm Artificial Analysis Intelligence Index v5.1 và chi phí trên mỗi tác vụ giữa Gemini Helium ($3.80) và Claude Opus 5.5 ($12.22), giới thiệu đối thủ GPT-6.2 Sol." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=96s" data-ts="01:36 – 02:43" onclick="openLightbox(2)" />
+              </div>
+              <p class="img-caption" id="cap-sec-03">So sánh điểm Artificial Analysis Intelligence Index v5.1 và chi phí trên mỗi tác vụ giữa Gemini Helium ($3.80) và Claude Opus 5.5 ($12.22), giới thiệu đối thủ GPT-6.2 Sol.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-04" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">04</span>
+                <span class="badge badge-teal">VĂN PHÒNG</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 19s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=163s" target="_blank" rel="noopener" title="Mở video gốc tại 02:43">▶ Xem YouTube (02:43 – 03:02) ↗</a>
+              </div>
+              <h2 class="sec-title">Công việc văn phòng &amp; tạo bài thuyết trình (AA-Briefcase)</h2>
+              <p class="sec-subtitle">Gemini Helium vượt trội GPT-6.3 Astra ở mảng trình chiếu (+82 Elo)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Ở bộ kiểm thử xây dựng trên tệp công việc thực tế (<strong>báo cáo, phân tích, slide thuyết trình</strong> — 91 tác vụ trên <code>AA-Briefcase</code>), kết quả gây bất ngờ lớn nhất.</li>
+<li><strong>Gemini Helium</strong> ngang ngửa với mô hình flagship mới nhất của OpenAI là <strong>GPT-6.3 Astra</strong> về tổng thể.</li>
+<li>Riêng ở hạng mục <strong>tạo bài thuyết trình (Presentations)</strong>, Helium dẫn trước rõ rệt: <strong>1884 Elo</strong> so với <strong>1802 Elo</strong> (+82 Elo).</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 02:43 – 03:02)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=164s" target="_blank" rel="noopener" title="Mở YouTube tại 02:44">[02:44]</a><span class="sub-txt">Kết quả làm tôi bất ngờ hơn là ở mảng công việc văn phòng. Có một bài kiểm tra riêng được xây dựng xoay quanh các tệp làm việc thực tế như báo cáo, bài phân tích và bản thuyết trình. Helium đứng ngang bằng với GPT-6.3 Astra, mô hình chủ lực (flagship) mới nhất của OpenAI. Và riêng mảng làm slide thuyết trình, nó vượt trội rõ ràng.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-04" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">02:43 – 03:02</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-04')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-04" src="frames/scene_04.webp" alt="Công việc văn phòng &amp; tạo bài thuyết trình (AA-Briefcase) - 02:43 – 03:02" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-04" data-global-idx="3" data-title="Công việc văn phòng &amp; tạo bài thuyết trình (AA-Briefcase)" data-tag="02:43 – 03:02" data-caption="Kết quả bài test AA-Briefcase (Presentation Elo): Gemini Helium đạt 1884 Elo, bỏ xa flagship GPT-6.3 Astra (1802 Elo, chênh +82 Elo)." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=163s" data-ts="02:43 – 03:02" onclick="openLightbox(3)" />
+              </div>
+              <p class="img-caption" id="cap-sec-04">Kết quả bài test AA-Briefcase (Presentation Elo): Gemini Helium đạt 1884 Elo, bỏ xa flagship GPT-6.3 Astra (1802 Elo, chênh +82 Elo).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-05" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">05</span>
+                <span class="badge badge-indigo">LONG CONTEXT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 30s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=182s" target="_blank" rel="noopener" title="Mở video gốc tại 03:02">▶ Xem YouTube (03:02 – 03:32) ↗</a>
+              </div>
+              <h2 class="sec-title">Đọc hiểu tài liệu dài (GraphWalks): 58.5% → 86.8%</h2>
+              <p class="sec-subtitle">Nhảy vọt gần 28 điểm phần trăm, bỏ xa Claude Sonnet 5.5 (77.9%) và GPT-6.1 Terra (76.0%)</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Trên bài kiểm tra <strong>GraphWalks</strong> (truy tìm mối liên kết rải rác trong khối văn bản 256k–1M token tương đương nhiều cuốn tiểu thuyết):</li>
+<li><strong>Gemini Helium:</strong> <strong>86.8%</strong> (làm tròn 87) — tăng vọt từ <strong>58.5%</strong> (~59) của Hydrogen.</li>
+<li><strong>Đối thủ:</strong> <strong>Claude Sonnet 5.5</strong> đạt <strong>77.9%</strong> (~78) và <strong>GPT-6.1 Terra</strong> đạt <strong>76.0%</strong>.</li>
+<li>Người dẫn nhận định đây có thể là mô hình mặc định hàng ngày mới cho đa số người dùng app Gemini miễn phí, còn tác vụ rất nặng mới chuyển sang <strong>Neon</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 03:02 – 03:32)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=182s" target="_blank" rel="noopener" title="Mở YouTube tại 03:02">[03:02]</a><span class="sub-txt">Nó cũng tiến bộ vượt bậc với tài liệu dài. Đưa cho nó một đống văn bản dày bằng vài cuốn tiểu thuyết rồi bảo nó lần theo các mối liên hệ nằm rải rác khắp nơi: Hydrogen trước đây chỉ đạt khoảng 59. Helium đạt khoảng 87. Claude Sonnet, mô hình mà Google đem ra so sánh, đạt khoảng 78. Với hầu hết mọi người, đây hoàn toàn có thể trở thành mô hình dùng hàng ngày mới. Nếu bạn dùng ứng dụng Gemini miễn phí, có thể nó đã tự động chọn Helium cho bạn rồi, còn những việc thực sự nặng nhọc vẫn có thể chuyển sang Neon.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Lưu ý nguồn số liệu:</strong> Video ghi chú rõ <code>Google's own table</code> (bảng điểm tự công bố của Google). Nên kiểm nghiệm thêm trên tài liệu thực tế của bạn khi sử dụng ở ngữ cảnh 1M token.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-05" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">03:02 – 03:32</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-05')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-05" src="frames/scene_05.webp" alt="Đọc hiểu tài liệu dài (GraphWalks): 58.5% → 86.8% - 03:02 – 03:32" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-05" data-global-idx="4" data-title="Đọc hiểu tài liệu dài (GraphWalks): 58.5% → 86.8%" data-tag="03:02 – 03:32" data-caption="Bảng điểm GraphWalks của Google (256k–1M token): Gemini Helium 86.8% (~87) vs Claude Sonnet 5.5 77.9% (~78), GPT-6.1 Terra 76.0%, Gemini Hydrogen 58.5%." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=182s" data-ts="03:02 – 03:32" onclick="openLightbox(4)" />
+              </div>
+              <p class="img-caption" id="cap-sec-05">Bảng điểm GraphWalks của Google (256k–1M token): Gemini Helium 86.8% (~87) vs Claude Sonnet 5.5 77.9% (~78), GPT-6.1 Terra 76.0%, Gemini Hydrogen 58.5%.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-06" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">06</span>
+                <span class="badge badge-amber">DEMO GOOGLE</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 40s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=212s" target="_blank" rel="noopener" title="Mở video gốc tại 03:32">▶ Xem YouTube (03:32 – 04:12) ↗</a>
+              </div>
+              <h2 class="sec-title">Demo sức mạnh tốc độ: 25 Helium test game 3D &amp; clip bóng rổ 3D</h2>
+              <p class="sec-subtitle">Tận dụng chi phí thấp để chạy hàng chục subagent song song theo sự điều phối của Neon</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Khi một AI vừa nhanh vừa rẻ, cách khai thác tốt nhất là <strong>chạy hàng loạt bản thể song song (multi-agent / swarm)</strong>.</li>
+<li><strong>Demo 1 — Kiểm thử game 3D:</strong> Mô hình lớn hơn <strong>Neon</strong> đóng vai chỉ huy (boss), tung đồng thời <strong>25 subagent Helium</strong> vào game 3D trên trình duyệt để tìm cách phá lỗi, đọc báo cáo, sửa <strong>4 lỗi thật</strong> rồi kiểm tra lại.</li>
+<li><strong>Demo 2 — AI Director trực tiếp:</strong> Trong một game khác, Helium sinh bẫy và kẻ thù mới theo thời gian thực ngay từ ý tưởng người chơi gõ vào (kèm tốc độ, âm thanh, chuyển động).</li>
+<li><strong>Demo 3 — Phân tích video thể thao:</strong> Biến clip bóng rổ 5 phút thành <strong>biểu đồ cú ném 3D (3D shot chart)</strong> tương tác — nhấp vào điểm ném để phát lại đúng khoảnh khắc đó.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 03:32 – 04:12)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=213s" target="_blank" rel="noopener" title="Mở YouTube tại 03:33">[03:33]</a><span class="sub-txt">Vậy bạn thực sự làm được gì với một AI nhanh đến mức này? Bạn chạy cả một đàn cùng lúc. Trong một bản demo, mô hình lớn hơn là Neon đóng vai sếp. Nó thả 25 con Helium vào một trò chơi 3D trên trình duyệt cùng lúc, và cả lũ chạy khắp nơi tìm cách làm hỏng game. Chúng báo cáo lại, Neon đọc hết mọi thứ, sửa bốn lỗi thật, rồi quay lại game để xác nhận bản vá hoạt động. Ở một game khác, chính Helium điều phối khi bạn chơi. Bạn gõ bất kỳ ý tưởng nào muốn, nó tự sáng tạo bẫy và kẻ địch mới ngay tại chỗ với tốc độ, âm thanh và chuyển động riêng. Nó còn lấy một đoạn clip bóng rổ dài 5 phút và biến nó thành một...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=248s" target="_blank" rel="noopener" title="Mở YouTube tại 04:08">[04:08]</a><span class="sub-txt">...biểu đồ cú ném 3D mà bạn chỉ cần bấm vào một cú ném là nó phát lại đúng khoảnh khắc đó.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-06" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">03:32 – 04:12</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-06')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-06" src="frames/scene_06.webp" alt="Demo sức mạnh tốc độ: 25 Helium test game 3D &amp; clip bóng rổ 3D - 03:32 – 04:12" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-06" data-global-idx="5" data-title="Demo sức mạnh tốc độ: 25 Helium test game 3D &amp; clip bóng rổ 3D" data-tag="03:32 – 04:12" data-caption="Demo chuyển clip bóng rổ 5 phút thành biểu đồ cú ném 3D tương tác (bấm vào từng cú ném để xem lại đúng khoảnh khắc đó trong video)." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=212s" data-ts="03:32 – 04:12" onclick="openLightbox(5)" />
+              </div>
+              <p class="img-caption" id="cap-sec-06">Demo chuyển clip bóng rổ 5 phút thành biểu đồ cú ném 3D tương tác (bấm vào từng cú ném để xem lại đúng khoảnh khắc đó trong video).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-07" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">07</span>
+                <span class="badge badge-amber">DEMO SÁNG TẠO</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 31s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=252s" target="_blank" rel="noopener" title="Mở video gốc tại 04:12">▶ Xem YouTube (04:12 – 04:43) ↗</a>
+              </div>
+              <h2 class="sec-title">Robot khủng long Chrome ngoài đời thực &amp; 10.000+ ảnh đội mũ</h2>
+              <p class="sec-subtitle">Thiết kế phần cứng/dây điện trong một cuối tuần và phân tích lịch sử 100 năm</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Thiết kế phần cứng thực tế:</strong> Helium tự thiết kế một robot biết đi hình khủng long không có mạng của Chrome — từ vẽ chi tiết in 3D, lên sơ đồ đi dây cho tới huấn luyện dáng đi — chỉ trong <strong>một cuối tuần</strong>.</li>
+<li><strong>Phân tích thị giác quy mô lớn:</strong> Quét hơn <strong>10.000 bức ảnh lưu trữ</strong> trải dài 100 năm từ National Parks Archives để trực quan hóa thời điểm người Mỹ thôi đội mũ.</li>
+<li>Lưu ý nhỏ của người dẫn: bài blog Google lại không công bố luôn đáp án năm nào, khiến người xem tò mò.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 04:12 – 04:43)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=252s" target="_blank" rel="noopener" title="Mở YouTube tại 04:12">[04:12]</a><span class="sub-txt">Và nó còn thiết kế cả một robot biết đi ngoài đời thật, phiên bản thu nhỏ của con khủng long trên trang mất mạng của Chrome. Nó vẽ linh kiện, lên sơ đồ đi dây và huấn luyện robot biết đi, tất cả chỉ trong một cuối tuần. Thứ tôi thích nhất là vụ cái mũ. Helium rà soát hơn 10.000 bức ảnh cũ từ kho lưu trữ Công viên Quốc gia Mỹ, trải dài suốt một trăm năm, để theo dõi thời điểm người Mỹ ngừng đội mũ. Nhân tiện thì bài viết lại chẳng thèm nói cho bạn biết đó là lúc nào, làm giờ tôi cứ thấy bứt rứt muốn biết.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-07" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">04:12 – 04:43</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-07')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-07" src="frames/scene_07.webp" alt="Robot khủng long Chrome ngoài đời thực &amp; 10.000+ ảnh đội mũ - 04:12 – 04:43" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-07" data-global-idx="6" data-title="Robot khủng long Chrome ngoài đời thực &amp; 10.000+ ảnh đội mũ" data-tag="04:12 – 04:43" data-caption="Dự án dùng Gemini Helium quét hơn 10.000 ảnh công khai của Hệ thống Công viên Quốc gia Mỹ suốt 100 năm để tìm thời điểm người Mỹ ngừng đội mũ." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=252s" data-ts="04:12 – 04:43" onclick="openLightbox(6)" />
+              </div>
+              <p class="img-caption" id="cap-sec-07">Dự án dùng Gemini Helium quét hơn 10.000 ảnh công khai của Hệ thống Công viên Quốc gia Mỹ suốt 100 năm để tìm thời điểm người Mỹ ngừng đội mũ.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-08" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">08</span>
+                <span class="badge badge-emerald">ĐÁNH GIÁ ĐỘC LẬP</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 54s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=283s" target="_blank" rel="noopener" title="Mở video gốc tại 04:43">▶ Xem YouTube (04:43 – 05:37) ↗</a>
+              </div>
+              <h2 class="sec-title">Test thực chiến Anton Shubin: Thắng 15–5 nhưng thua bài bảo mật</h2>
+              <p class="sec-subtitle">Chấm mù bởi Claude Opus 5.5 và GPT-6.3 Astra trên 10 GitHub issues thật</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Lập trình viên <strong>Anton Shubin</strong> cho <strong>Hydrogen</strong> và <strong>Helium</strong> giải 10 vấn đề thực tế từ chính kho mã của mình (mức <code>medium effort</code>), sau đó để hai đối thủ <strong>Claude Opus 5.5</strong> và <strong>GPT-6.3 Astra</strong> chấm mù.</li>
+<li><strong>Kết quả tổng thể:</strong> Helium thắng <strong>15–5</strong> về phiếu bầu, nhanh hơn <strong>36.6%</strong> (69.7 phút so với 109.9 phút) và rẻ hơn 15.3%. Tuy nhiên với cỡ mẫu chỉ 10 bài (<code>p = 0.18</code>), tác giả gọi đây là <em>gợi ý mạnh</em> chứ chưa phải bằng chứng thống kê.</li>
+<li><strong>Cảnh báo lớn ở mảng bảo mật:</strong> Helium <strong>thua cả 2 bài bảo mật</strong>. Ở một bài, nó tự đoán sai cách hoạt động của cờ lệnh CLI (<code>gh</code>), vô tình tạo lỗ hổng để tệp chứa mật khẩu (<code>.env</code>) lọt qua bước kiểm tra bí mật.</li>
+<li>Người dẫn khuyên: nếu giao code liên quan đến đăng nhập/xác thực cho Helium, hãy <strong>đọc kiểm tra từng dòng</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 04:43 – 05:37)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=284s" target="_blank" rel="noopener" title="Mở YouTube tại 04:44">[04:44]</a><span class="sub-txt">Đó đều là demo của chính Google, nên dĩ nhiên chúng trông rất tuyệt. Một lập trình viên tên Anton Shubin đã tự chạy bài kiểm tra riêng với 10 vấn đề thực tế từ các dự án của anh ấy, cho Hydrogen đấu với Helium. Các bản vá được chấm mù, và giám khảo của anh ấy là Claude Opus 5.5 và GPT-6.3 Astra.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=298s" target="_blank" rel="noopener" title="Mở YouTube tại 04:58">[04:58]</a><span class="sub-txt">Thế là hai đối thủ lớn nhất của Google phải chọn ra con Gemini giỏi hơn, và bản mới thắng áp đảo 15 phiếu so với 5. Nó cũng nhanh hơn hơn một phần ba. Vì chỉ có 10 bài toán nên anh gọi đó là gợi ý mạnh chứ không phải bằng chứng. Dù vậy, nó đã thua cả hai bài bảo mật. Trong một bài, Helium tự đoán cách một câu lệnh hoạt động và đoán sai. Điều đó để lại lỗ hổng khiến tệp thường chứa mật khẩu của bạn có thể lọt thẳng qua bộ lọc đáng lẽ phải chặn nó. Không có dữ liệu thật nào bị lộ vì mọi thứ chạy trên bản sao offline, nhưng nếu bạn để nó đụng vào bất kỳ thứ gì có thông tin đăng nhập, tôi khuyên bạn nên đọc kỹ từng dòng.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng từ bài viết gốc trên dev.to:</strong> Chi tiết khớp hoàn toàn — Anton Shubin xác nhận Helium thắng <strong>15–5</strong>, tiết kiệm <strong>36.6% thời gian</strong> và <strong>15.3% chi phí</strong>, nhưng thua 2 bài bảo mật vì đoán sai cờ lệnh <code>gh</code>. Sau bài test, anh chọn Helium làm mô hình triển khai mặc định nhưng thêm quy tắc bắt buộc agent chạy <code>--help</code> để xác minh cờ lệnh và giữ mô hình cấp cao hơn cho việc nhạy cảm bảo mật.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-08" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">04:43 – 05:37</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-08')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-08" src="frames/scene_08.webp" alt="Test thực chiến Anton Shubin: Thắng 15–5 nhưng thua bài bảo mật - 04:43 – 05:37" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-08" data-global-idx="7" data-title="Test thực chiến Anton Shubin: Thắng 15–5 nhưng thua bài bảo mật" data-tag="04:43 – 05:37" data-caption="Kết quả 10 bài test thực tế của Anton Shubin: Gemini Helium nhanh hơn 36.6% (69.7 phút vs 109.9 phút), thắng 15–5 nhưng mẫu nhỏ (p = 0.18, gợi ý mạnh chứ chưa phải bằng chứng tuyệt đối)." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=283s" data-ts="04:43 – 05:37" onclick="openLightbox(7)" />
+              </div>
+              <p class="img-caption" id="cap-sec-08">Kết quả 10 bài test thực tế của Anton Shubin: Gemini Helium nhanh hơn 36.6% (69.7 phút vs 109.9 phút), thắng 15–5 nhưng mẫu nhỏ (p = 0.18, gợi ý mạnh chứ chưa phải bằng chứng tuyệt đối).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-09" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">09</span>
+                <span class="badge badge-red">HALLUCINATION</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 55s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=337s" target="_blank" rel="noopener" title="Mở video gốc tại 05:37">▶ Xem YouTube (05:37 – 06:32) ↗</a>
+              </div>
+              <h2 class="sec-title">Điểm yếu &quot;đoán mò&quot;: Tỉ lệ bịa đặt tăng từ 8% lên 18%</h2>
+              <p class="sec-subtitle">Trên AA-Omniscience, chế độ nhanh nhất bịa tới 59%; bù lại ít sửa lan man code hơn</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Trên bài kiểm tra trung thực kiến thức <strong>AA-Omniscience</strong> (xét các câu mô hình không biết: nhận không biết hay bịa đại?):</li>
+<li><strong>Gemini 4 Hydrogen:</strong> bịa <strong>8%</strong> (một trong những mức thấp nhất từng ghi nhận). <strong>Gemini Helium:</strong> tăng gấp hơn đôi lên <strong>18%</strong> — dù vẫn thấp hơn nhiều so với mức khoảng <strong>50%</strong> của Claude Opus.</li>
+<li><strong>Cảnh báo cấu hình:</strong> Ở thiết lập nhanh nhất (<code>quickest</code>/<code>minimal</code>), người dẫn cảnh báo tỉ lệ chém gió của Helium vọt lên tới <strong>59%</strong>.</li>
+<li><strong>Điểm cộng lập trình:</strong> Trên bài kiểm tra nội bộ Google, số tuyên bố bịa khi code giảm gần một nửa, tình trạng "sửa một chỗ phá ba chỗ không ai nhờ" giảm hơn 50%, và tỉ lệ lập trình viên bấm hủy/hoàn tác (cancel/revert) giảm <strong>40%</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 05:37 – 06:32)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=337s" target="_blank" rel="noopener" title="Mở YouTube tại 05:37">[05:37]</a><span class="sub-txt">Và chuyện "đoán mò" có vẻ là điểm yếu cố hữu của mô hình này. Artificial Analysis cũng kiểm tra xem AI làm gì khi không biết câu trả lời: nó chịu thừa nhận hay tự bịa ra? Trong số những câu Hydrogen không làm đúng được, nó chỉ bịa ở 8% — một trong những con số thấp nhất họ từng thấy. Helium bịa tới 18%. Còn Opus bịa khoảng một nửa.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=355s" target="_blank" rel="noopener" title="Mở YouTube tại 05:55">[05:55]</a><span class="sub-txt">Vậy nên Helium vẫn giỏi hơn nhiều ở việc chịu nói "tôi không biết". Chỉ cần cẩn thận với chế độ nhanh nhất, vì ở đó nó bốc phét tới 59% thời gian. Thông báo của Google bỏ qua bài test đó. Họ nói rằng trong các bài kiểm tra lập trình nội bộ, các tuyên bố bịa đặt thực ra giảm gần một nửa. Họ cũng nói đã khắc phục điều làm giới lập trình phát điên: khi bạn nhờ sửa một thay đổi nhỏ mà AI tự tiện viết lại ba chỗ khác bạn không hề nhắc tới. Helium làm điều đó ít hơn một nửa, và lập trình viên phải hủy hoặc hoàn tác kết quả của nó ít hơn 40%.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng Artificial Analysis:</strong> Xác nhận đúng xu hướng đánh đổi (trade-off) — nâng cao điểm năng lực suy luận/agentic trên <strong>Helium</strong> đi kèm tỉ lệ bịa đặt (hallucination rate) trên <code>AA-Omniscience</code> tăng gấp đôi từ ~8% lên <strong>18%</strong> ở mức suy luận cao nhất. (Khung hình <code>06:00</code> trong video đang chạy hoạt ảnh đếm số tới 40% trước khi lên con số 59% người dẫn nêu cho mức <code>quickest</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-09" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">05:37 – 06:32</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-09')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-09" src="frames/scene_09.webp" alt="Điểm yếu &quot;đoán mò&quot;: Tỉ lệ bịa đặt tăng từ 8% lên 18% - 05:37 – 06:32" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-09" data-global-idx="8" data-title="Điểm yếu &quot;đoán mò&quot;: Tỉ lệ bịa đặt tăng từ 8% lên 18%" data-tag="05:37 – 06:32" data-caption="AA-Omniscience đo tỉ lệ bịa đặt khi không biết câu trả lời: Gemini 4 Hydrogen chỉ 8%, Gemini Helium tăng lên 18% (nhưng vẫn tốt hơn nhiều so với mức ~50% của Opus)." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=337s" data-ts="05:37 – 06:32" onclick="openLightbox(8)" />
+              </div>
+              <p class="img-caption" id="cap-sec-09">AA-Omniscience đo tỉ lệ bịa đặt khi không biết câu trả lời: Gemini 4 Hydrogen chỉ 8%, Gemini Helium tăng lên 18% (nhưng vẫn tốt hơn nhiều so với mức ~50% của Opus).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-10" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">10</span>
+                <span class="badge badge-red">AN NINH MẠNG</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p 29s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=392s" target="_blank" rel="noopener" title="Mở video gốc tại 06:32">▶ Xem YouTube (06:32 – 08:01) ↗</a>
+              </div>
+              <h2 class="sec-title">Gemini Titanium: AI săn lỗ hổng bị khóa kín của Google</h2>
+              <p class="sec-subtitle">Hạ gục mạng thử nghiệm Mandiant trong &lt;2 giờ, tìm 140 lỗi Chrome, đạt 63.5% ExploitBench</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Với tác vụ bảo mật nghiêm túc, Google dùng mô hình riêng bị khóa quyền truy cập: <strong>Gemini Titanium</strong> (giúp tìm hơn 100 lỗ hổng chưa biết trong 48 giờ).</li>
+<li><strong>Kiểm thử mạng Mandiant:</strong> Thả Titanium không có quyền truy cập vào mạng giả lập 9 máy tính có 37 điểm yếu — trong <strong>chưa đầy 2 giờ</strong>, nó tìm ra mọi con đường leo thang đặc quyền đã biết (ngang trình độ hacker cao cấp).</li>
+<li><strong>ExploitBench PLUS (lỗ hổng Chrome):</strong> Titanium đạt <strong>63.5%</strong> (33/52), vượt xa Anthropic <strong>Mythos 5.2</strong> (~36%) và Gemini Neon (&lt;8%).</li>
+<li>Đội bảo mật Chrome tìm ra <strong>140 lỗ hổng</strong> mới; lãnh đạo Chainguard nhận xét đây là mô hình tốt nhất họ từng thử — nhưng mặt trái là mọi người giờ có thêm rất nhiều lỗi cần vá. Cộng đồng Hacker News lo ngại sớm muộn cũng sẽ có mô hình hack giỏi tương đương được mở tải về tự do.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (4 đoạn · 06:32 – 08:01)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=392s" target="_blank" rel="noopener" title="Mở YouTube tại 06:32">[06:32]</a><span class="sub-txt">Đối với công việc bảo mật nghiêm túc, Google có một AI khác và bạn không được phép dùng nó. Đó là Gemini Titanium, chuyên gia săn lỗ hổng mà chúng tôi đã đưa tin vài ngày trước — mô hình đã giúp một nhóm nhỏ nhà nghiên cứu tìm ra hơn một trăm lỗ hổng bảo mật chưa ai biết chỉ trong 48 giờ.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=403s" target="_blank" rel="noopener" title="Mở YouTube tại 06:43">[06:43]</a><span class="sub-txt">Có một phần câu chuyện chúng tôi chưa kịp kể. Đội bảo mật Mandiant của Google dựng một mạng thử nghiệm gồm chín máy tính với 37 điểm yếu, rồi thả Titanium vào mà không cấp bất kỳ quyền truy cập nào. Trong chưa đầy hai giờ, nó đã tìm ra mọi cách đã biết để leo thang quyền kiểm soát sâu hơn. Google nói trình độ đó ngang ngửa các hacker mũ trắng lão luyện mà các tập đoàn thuê về để tự tấn công hệ thống của mình.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=427s" target="_blank" rel="noopener" title="Mở YouTube tại 07:07">[07:07]</a><span class="sub-txt">Và trong bài kiểm tra biến các lỗi Chrome đã biết thành đòn tấn công hoạt động được, Titanium làm được khoảng 63% số lần. Mythos 5.2 của Anthropic đạt khoảng 36%. Neon — con "sếp" trong bản demo game lúc nãy — thậm chí không chạm nổi 8%. Ian Carroll, một trong những nhà nghiên cứu được thử nghiệm, nói rằng nó tự quyết định nên bỏ qua hướng nào và đào sâu hướng nào, và các quyết định đó thường chính xác.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=452s" target="_blank" rel="noopener" title="Mở YouTube tại 07:32">[07:32]</a><span class="sub-txt">Dan Lorenc, người điều hành công ty bảo mật Chainguard, nói đây là mô hình tốt nhất họ từng thử. Rồi anh ấy đưa tin xấu: giờ đây ai cũng có thêm hàng đống lỗi phải vá. Kể cả Google, vì 140 trong số đó nằm ngay trong Chrome. Titanium vẫn bị khóa chặt chỉ dành cho đối tác được duyệt, và chưa có kế hoạch phát hành rộng rãi. Nhưng một người trên Hacker News chỉ ra rằng chỉ là vấn đề thời gian trước khi có ai đó tung ra một mô hình hack giỏi ngang ngửa mà bất kỳ ai cũng có thể tải về.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng &amp; hiệu chỉnh:</strong> Phụ đề tự động ghi <code>ChainGuard / Dan Lawrence</code>; tên đúng là <strong>Chainguard</strong> (CEO <strong>Dan Lorenc</strong>). Các số liệu đều khớp với công bố của Google DeepMind ngày 16/12/2026: Titanium (chỉ cấp qua chương trình giới hạn <em>Fairwind Beacon</em>) đạt <strong>63.5%</strong> trên ExploitBench PLUS (so với GPT-6.2 Astra 40.4% và Claude Mythos 5.2 36.5%), và cùng agent <code>CodeMender</code> tìm ra <strong>140 lỗ hổng mới</strong> trong mã nguồn Chromium.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-10" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">06:32 – 08:01</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-10')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-10" src="frames/scene_10.webp" alt="Gemini Titanium: AI săn lỗ hổng bị khóa kín của Google - 06:32 – 08:01" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-10" data-global-idx="9" data-title="Gemini Titanium: AI săn lỗ hổng bị khóa kín của Google" data-tag="06:32 – 08:01" data-caption="ExploitBench PLUS (52 lỗ hổng Chrome đã biết): Gemini Titanium khai thác thành công 33/52 lỗ hổng (63.5%), vượt xa Mythos 5.2 (36.5%)." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=392s" data-ts="06:32 – 08:01" onclick="openLightbox(9)" />
+              </div>
+              <p class="img-caption" id="cap-sec-10">ExploitBench PLUS (52 lỗ hổng Chrome đã biết): Gemini Titanium khai thác thành công 33/52 lỗ hổng (63.5%), vượt xa Mythos 5.2 (36.5%).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-11" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">11</span>
+                <span class="badge badge-red">AN TOÀN AI</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 36s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=481s" target="_blank" rel="noopener" title="Mở video gốc tại 08:01">▶ Xem YouTube (08:01 – 08:37) ↗</a>
+              </div>
+              <h2 class="sec-title">Báo cáo an toàn Gemini Helium: CBRN sinh học &amp; an ninh mạng</h2>
+              <p class="sec-subtitle">Chưa thể loại trừ việc mô hình đạt Ngưỡng Năng lực Trọng yếu (CCL) — dù phát miễn phí</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Theo Khung An toàn Biên giới (<strong>Frontier Safety Framework — FSF</strong>) của Google, ở hai lĩnh vực <strong>vũ khí sinh học (CBRN)</strong> và <strong>tấn công mạng</strong>, báo cáo viết rằng <em>"không thể loại trừ"</em> (<code>could not rule out</code>) khả năng Helium chạm ngưỡng nguy hiểm (CCL).</li>
+<li>Mối lo chính là việc trao công cụ hỗ trợ đáng kể cho các tác nhân ít nguồn lực tài chính hoặc không có đội ngũ lớn.</li>
+<li><strong>Phòng vệ cải thiện:</strong> Khi chuyên gia bên ngoài (red-team) cố bẻ khóa về sinh học nguy hiểm, tỉ lệ vượt rào giảm khoảng <strong>3 lần</strong> so với Hydrogen.</li>
+<li>Điểm đáng suy nghĩ: trước đây cảnh báo dạng này chỉ xuất hiện trên các mô hình khổng lồ, còn giờ đây là một mô hình nhỏ <strong>phát miễn phí cho mọi người</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 08:01 – 08:37)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=481s" target="_blank" rel="noopener" title="Mở YouTube tại 08:01">[08:01]</a><span class="sub-txt">Giờ nói về tài liệu an toàn đó. Google duy trì danh sách các lằn ranh nguy hiểm cho mô hình của mình. Với hai trong số đó — vũ khí sinh học và tấn công mạng — họ viết rằng không thể loại trừ việc Helium vượt qua chúng. Nỗi lo ở đây là nó có thể trợ giúp đáng kể cho ai đó không có nhiều tiền hoặc không có đội ngũ lớn phía sau. Google nói họ đã siết chặt các rào chắn bảo vệ, và khi những người kiểm thử độc lập tìm cách lừa nó hỗ trợ mảng sinh học nguy hiểm, họ thành công ít hơn khoảng ba lần so với Hydrogen. Chúng ta vốn quen đọc những cảnh báo như vậy trên các mô hình khổng lồ. Còn đây là một trong những mô hình nhỏ, và người dùng bình thường đang được dùng nó miễn phí.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Làm rõ thuật ngữ chuẩn xác:</strong> Cụm từ <em>"could not rule out"</em> (không thể loại trừ) trong <code>FSF</code> của Google DeepMind nghĩa là bài kiểm tra chưa đủ bằng chứng để bác bỏ hoàn toàn khả năng chạm ngưỡng năng lực nguy hiểm — <strong>không đồng nghĩa</strong> với việc mô hình đã chắc chắn vượt ngưỡng gây hại không kiểm soát. Thẻ mô hình cũng ghi nhận Helium giảm mạnh tỷ lệ từ chối nhầm (over-refusals) trên câu hỏi khoa học hợp lệ.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-11" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">08:01 – 08:37</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-11')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-11" src="frames/scene_11.webp" alt="Báo cáo an toàn Gemini Helium: CBRN sinh học &amp; an ninh mạng - 08:01 – 08:37" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-11" data-global-idx="10" data-title="Báo cáo an toàn Gemini Helium: CBRN sinh học &amp; an ninh mạng" data-tag="08:01 – 08:37" data-caption="Trích đoạn thực tế từ thẻ mô hình DeepMind của Gemini Helium (lấy từ 00:20 trong video): ghi rõ &quot;could not rule out&quot; ngưỡng Biological và Cybersecurity CCL." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=481s" data-ts="08:01 – 08:37" onclick="openLightbox(10)" />
+              </div>
+              <p class="img-caption" id="cap-sec-11">Trích đoạn thực tế từ thẻ mô hình DeepMind của Gemini Helium (lấy từ 00:20 trong video): ghi rõ &quot;could not rule out&quot; ngưỡng Biological và Cybersecurity CCL.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-12" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">12</span>
+                <span class="badge badge-teal">GEMINI AGENT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 35s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=517s" target="_blank" rel="noopener" title="Mở video gốc tại 08:37">▶ Xem YouTube (08:37 – 09:12) ↗</a>
+              </div>
+              <h2 class="sec-title">Gemini Agent miễn phí: Đọc Gmail, gọi điện &amp; trả qua Google Pay</h2>
+              <p class="sec-subtitle">Chạy nền trong tab riêng tại Mỹ, Canada, Úc và Hàn Quốc</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Gemini Helium</strong> trở thành bộ não mới bên trong <strong>Gemini Agent miễn phí</strong> (có tab riêng trong ứng dụng để chạy việc vặt ở chế độ nền).</li>
+<li><strong>Demo mới:</strong> tự tìm hồ sơ khám thú y trong <strong>Gmail</strong>, so sánh các gói bảo hiểm thú cưng và điền sẵn biểu mẫu đăng ký.</li>
+<li><strong>Gọi điện tự động:</strong> có thể gọi cho cơ sở kinh doanh địa phương để hỏi báo giá hoặc đặt lịch hẹn (dựa trên nền tảng Duplex).</li>
+<li><strong>Thanh toán:</strong> tại Mỹ hỗ trợ thanh toán qua <strong>Google Pay</strong>, nhưng thao tác mua hàng hoặc gửi tin nhắn vẫn bắt buộc người dùng duyệt bằng giọng nói hoặc 1 chạm. Hiện mới mở tại <strong>Mỹ, Canada, Úc và Hàn Quốc</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 08:37 – 09:12)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=517s" target="_blank" rel="noopener" title="Mở YouTube tại 08:37">[08:37]</a><span class="sub-txt">Nó cũng là bộ não mới bên trong Gemini Agent miễn phí — tính năng có hẳn một tab riêng trong ứng dụng để chạy việc vặt giúp bạn ở chế độ nền. Trong bản demo mới, nó tự moi hồ sơ thú y của một con mèo ra từ Gmail, so sánh các gói bảo hiểm thú cưng rồi bắt đầu điền biểu mẫu. Nó cũng có thể gọi điện cho các cửa hàng địa phương để lấy báo giá hoặc đặt lịch hẹn giúp bạn. Và tại Mỹ, nó có thể thanh toán qua Google Pay. Việc mua hàng hay gửi tin nhắn vẫn cần bạn xác nhận bằng giọng nói hoặc một lần chạm. Hiện tại tính năng này mới chỉ có ở Mỹ, Canada, Úc và Hàn Quốc. Vậy bạn có dám để một AI gọi điện thay mình không? Có hay không?</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Bổ sung kiểm chứng:</strong> Khi thực hiện cuộc gọi tự động bằng công nghệ Duplex, Google yêu cầu Gemini Agent tự xưng rõ là trợ lý AI trên đường dây có ghi âm, có thể gọi song song nhiều nơi và trả về bản chép lời kèm tóm tắt cho người dùng. Thanh toán qua Google Pay tuân theo hạn mức ngân sách định sẵn (Agent Payments Protocol — <code>AP2</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-12" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">08:37 – 09:12</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-12')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-12" src="frames/scene_12.webp" alt="Gemini Agent miễn phí: Đọc Gmail, gọi điện &amp; trả qua Google Pay - 08:37 – 09:12" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-12" data-global-idx="11" data-title="Gemini Agent miễn phí: Đọc Gmail, gọi điện &amp; trả qua Google Pay" data-tag="08:37 – 09:12" data-caption="Minh họa Gemini Agent lấy hồ sơ thú y của mèo từ Gmail, so sánh gói bảo hiểm và tự điền sẵn biểu mẫu Furry Paws Pet Insurance chờ người dùng hoàn tất." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=517s" data-ts="08:37 – 09:12" onclick="openLightbox(11)" />
+              </div>
+              <p class="img-caption" id="cap-sec-12">Minh họa Gemini Agent lấy hồ sơ thú y của mèo từ Gmail, so sánh gói bảo hiểm và tự điền sẵn biểu mẫu Furry Paws Pet Insurance chờ người dùng hoàn tất.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-13" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">13</span>
+                <span class="badge badge-blue">OPENAI</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 1p</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=552s" target="_blank" rel="noopener" title="Mở video gốc tại 09:12">▶ Xem YouTube (09:12 – 10:12) ↗</a>
+              </div>
+              <h2 class="sec-title">OpenAI GPT-Live-1.2: Nghe, nói &amp; nhìn qua camera cùng lúc</h2>
+              <p class="sec-subtitle">Chế độ video song công toàn phần cho gói trả phí; miễn phí nhận bản âm thanh nhỏ hơn</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Cùng ngày 18/12, OpenAI tung <strong>GPT-Live-1.2</strong> nâng cấp giọng nói ChatGPT: vừa nghe, vừa nói, vừa nhìn qua camera hoặc màn hình chia sẻ <strong>cùng lúc (full-duplex)</strong>.</li>
+<li><strong>Ứng dụng:</strong> dịch menu ngoại ngữ, giải thích biển báo đỗ xe khó hiểu, hướng dẫn lắp kệ sách (biết chủ động nhắc khi bạn sắp làm sai), hoặc chỉ từng bước chỉnh cài đặt điện thoại.</li>
+<li><strong>Hạn chế thừa nhận:</strong> có thể bỏ sót chuyển động nhanh, đọc nhầm chữ nhỏ, hoặc báo đã xong một bước dù bạn thực chất bỏ qua.</li>
+<li><strong>Phân tầng gói:</strong> Video trực tiếp chỉ dành cho gói trả phí (Plus/Pro/Business/Enterprise); người dùng miễn phí nhận bản nhỏ hơn (<code>Quip</code>, chỉ âm thanh). Trong khi đó <strong>Gemini Live</strong> có camera hoàn toàn miễn phí. OpenAI tự chấm điểm dẫn trước Gemini Live trên cả 5 bài test nội bộ.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (3 đoạn · 09:12 – 10:12)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=552s" target="_blank" rel="noopener" title="Mở YouTube tại 09:12">[09:12]</a><span class="sub-txt">OpenAI chọn đúng cùng ngày đó cho màn ra mắt của riêng mình: GPT-Live-1.2. Đây là mô hình mới đằng sau chế độ giọng nói của ChatGPT, và nó nghe, nói lẫn nhìn tất cả cùng một lúc. Bạn bật camera rồi chĩa vào một thực đơn tiếng nước ngoài, một biển báo đỗ xe vô nghĩa, hoặc một chiếc kệ sách đang lắp dở, nó sẽ hướng dẫn bạn từng bước.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=571s" target="_blank" rel="noopener" title="Mở YouTube tại 09:31">[09:31]</a><span class="sub-txt">Nó quan sát liên tục suốt quá trình, nên nếu bạn sắp làm hỏng chuyện thì nó có thể lên tiếng ngay. Bạn cũng có thể chia sẻ màn hình điện thoại để nó chỉ cách mò qua cái menu cài đặt mà bạn cứ lần lữa mãi. OpenAI thừa nhận nó có thể bỏ lỡ chuyển động nhanh, đọc sai chữ nhỏ và bảo bạn đã xong một bước mà thực tế bạn lại bỏ qua. Vậy nên với cái kệ sách, tôi vẫn sẽ tự đếm lại đống ốc vít.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=592s" target="_blank" rel="noopener" title="Mở YouTube tại 09:52">[09:52]</a><span class="sub-txt">Phần video đang được mở dần cho người dùng trả phí, còn người dùng miễn phí nhận được một phiên bản nhỏ hơn của giọng nói mới. Phiên bản của Google là Gemini Live cũng hoạt động với camera, và cái đó miễn phí. Các bài test nội bộ của OpenAI xếp ChatGPT đứng trên nó — dù kết quả tự test của hãng thì cũng chỉ nên tham khảo.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng &amp; hiệu chỉnh phụ đề:</strong> Phụ đề tự động ghi <code>GPT-4 Live 1.2</code>; tên chính thức là <strong>GPT-Live-1.2</strong> (và bản miễn phí chỉ âm thanh là <strong>GPT-Live-1.2 Quip</strong>). Theo System Card của OpenAI trên <code>deploymentsafety.openai.com</code>, bản frontend đầy đủ của GPT-Live-1.2 lần đầu tiên bị xếp mức rủi ro <strong>High</strong> (Cao) cho lĩnh vực sinh học &amp; hóa học theo Khung Sẵn sàng (Preparedness Framework), trong khi bản Quip dưới mức High.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-13" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">09:12 – 10:12</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-13')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-13" src="frames/scene_13.webp" alt="OpenAI GPT-Live-1.2: Nghe, nói &amp; nhìn qua camera cùng lúc - 09:12 – 10:12" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-13" data-global-idx="12" data-title="OpenAI GPT-Live-1.2: Nghe, nói &amp; nhìn qua camera cùng lúc" data-tag="09:12 – 10:12" data-caption="Kết quả bài test video nội bộ của OpenAI (18/12/2026): GPT-Live-1.2 dẫn trước Gemini Live Duplex 1 trên cả 5 hạng mục (ProactiveVideoQA, Charades, RepCount-A, OmniInteract, AV-SpeakerBench)." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=552s" data-ts="09:12 – 10:12" onclick="openLightbox(12)" />
+              </div>
+              <p class="img-caption" id="cap-sec-13">Kết quả bài test video nội bộ của OpenAI (18/12/2026): GPT-Live-1.2 dẫn trước Gemini Live Duplex 1 trên cả 5 hạng mục (ProactiveVideoQA, Charades, RepCount-A, OmniInteract, AV-SpeakerBench).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-14" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">14</span>
+                <span class="badge badge-emerald">META OFFLINE</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 56s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=612s" target="_blank" rel="noopener" title="Mở video gốc tại 10:12">▶ Xem YouTube (10:12 – 11:08) ↗</a>
+              </div>
+              <h2 class="sec-title">Meta Muse Glimmer 1.5: AI 30B chạy offline, code nhảy vọt 4.4% → 74.1%</h2>
+              <p class="sec-subtitle">Cùng kích thước, cùng kiến trúc bộ giải mã văn bản — cải thiện hoàn toàn nhờ huấn luyện</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Meta Muse Glimmer 1.5</strong> (30B tham số, mã nguồn/trọng số mở): tải về một lần rồi <strong>dùng hoàn toàn không cần Internet</strong> (chi phí $0/tác vụ).</li>
+<li><strong>Demo &amp; tốc độ:</strong> Meta trình diễn trên MacBook Pro tắt Wi-Fi, tự dựng web app mô phỏng mạng nơ-ron. Đạt tốc độ ~<strong>40 từ/giây</strong> — nhanh hơn tốc độ đọc của con người.</li>
+<li><strong>Yêu cầu phần cứng:</strong> Cần máy mạnh — Mac Apple Silicon <strong>32 GB bộ nhớ hợp nhất</strong> (bản 4-bit tốn ~22 GB kèm ngữ cảnh 1M token) hoặc GPU gaming cao cấp (<strong>24–32 GB VRAM</strong>).</li>
+<li><strong>Điểm benchmark:</strong> Trên Artificial Analysis đạt <strong>31 điểm</strong> (chưa sánh được với 55 của Helium/Opus nhưng gần gấp đôi mức trung vị <strong>17</strong> của các mô hình mở cùng cỡ). Riêng bài lập trình <strong>DeepSWE 1.1</strong> nhảy vọt từ <strong>4.4% → 74.1%</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 10:12 – 11:08)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=612s" target="_blank" rel="noopener" title="Mở YouTube tại 10:12">[10:12]</a><span class="sub-txt">Meta cũng có hàng nóng sẵn sàng trong ngày hôm đó, và cái này thậm chí không có giá theo tác vụ vì nó chạy ngay trên máy tính của bạn. Tên nó là Muse Glimmer 1.5. Bạn tải xuống một lần, và sau đó chẳng cần internet nữa. Meta trình diễn nó trên một chiếc MacBook Pro đã tắt Wi-Fi, tự xây một ứng dụng web nhỏ cho phép bạn nghịch thử mạng nơ-ron. Bạn sẽ cần một cỗ máy khá mạnh đấy, kiểu như máy Mac 32 GB bộ nhớ hoặc card đồ họa chơi game cao cấp. Trên một chiếc MacBook Pro đầu bảng, nó viết khoảng 40 từ mỗi giây, nhanh hơn nhiều so với tốc độ đọc của bất kỳ ai. Trên cùng bảng xếp hạng nơi Helium và Opus...</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=648s" target="_blank" rel="noopener" title="Mở YouTube tại 10:48">[10:48]</a><span class="sub-txt">...đạt 55 điểm, Glimmer chỉ đạt 31 — không thể so kè trực tiếp với chúng. Nhưng một mô hình mở tiêu biểu cùng cỡ chỉ đạt 17 điểm. Điều làm tôi sửng sốt là cú nhảy vọt: ở một bài kiểm tra lập trình, bản Glimmer trước chỉ đạt khoảng 4. Bản này đạt khoảng 74.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng kỹ thuật:</strong> Theo tài liệu Hugging Face/Meta/Unsloth, <strong>Muse Glimmer 1.5</strong> phát hành theo giấy phép <strong>Apache 2.0</strong>, hỗ trợ đa phương thức (văn bản, ảnh, video frame), cửa sổ ngữ cảnh <strong>1 triệu token</strong> (<code>1,048,576</code>) và chạy thuận tiện qua công cụ <code>muse-inference</code> hoặc Ollama/Unsloth.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-14" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">10:12 – 11:08</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-14')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-14" src="frames/scene_14.webp" alt="Meta Muse Glimmer 1.5: AI 30B chạy offline, code nhảy vọt 4.4% → 74.1% - 10:12 – 11:08" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-14" data-global-idx="13" data-title="Meta Muse Glimmer 1.5: AI 30B chạy offline, code nhảy vọt 4.4% → 74.1%" data-tag="10:12 – 11:08" data-caption="Kết quả benchmark lập trình DeepSWE 1.1 (Meta, 18/12/2026): Muse Glimmer 1.5 (30B) nhảy vọt lên 74.1% Pass@1 từ mức 4.4% của bản 1.0." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=612s" data-ts="10:12 – 11:08" onclick="openLightbox(13)" />
+              </div>
+              <p class="img-caption" id="cap-sec-14">Kết quả benchmark lập trình DeepSWE 1.1 (Meta, 18/12/2026): Muse Glimmer 1.5 (30B) nhảy vọt lên 74.1% Pass@1 từ mức 4.4% của bản 1.0.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-15" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">15</span>
+                <span class="badge badge-slate">RIÊNG TƯ &amp; HẠN CHẾ</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 33s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=668s" target="_blank" rel="noopener" title="Mở video gốc tại 11:08">▶ Xem YouTube (11:08 – 11:41) ↗</a>
+              </div>
+              <h2 class="sec-title">Dùng Muse Glimmer 1.5 cho hợp đồng/y tế &amp; điểm yếu kiến thức nền</h2>
+              <p class="sec-subtitle">Cực hợp cho dữ liệu mật (Apache 2.0), nhưng không nên dùng như công cụ tra cứu</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Bước nhảy 4.4% → 74.1% đạt được dù giữ nguyên kích thước 30B và kiến trúc — đến từ cải thiện huấn luyện (dù lưu ý đây là số liệu Meta tự đo và bản mới được phép suy nghĩ lâu hơn).</li>
+<li><strong>Trường hợp lý tưởng:</strong> Doanh nghiệp dùng miễn phí thương mại (<strong>Apache 2.0</strong>), cực phù hợp cho tài liệu nhạy cảm như <strong>hợp đồng, hồ sơ y tế</strong> mà bạn không bao giờ muốn dán lên ChatGPT.</li>
+<li><strong>Điểm yếu lớn:</strong> Đừng dùng nó như công cụ tìm kiếm — ở bài kiểm tra kiến thức bách khoa thuần túy, nó chỉ trả lời đúng khoảng <strong>1/5 câu hỏi (~20%)</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 11:08 – 11:41)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=663s" target="_blank" rel="noopener" title="Mở YouTube tại 11:03">[11:03]</a><span class="sub-txt">Vẫn đúng kích thước và đúng thiết kế đó, Meta đạt được con số này nhờ huấn luyện tốt hơn. Đành rằng đó là số liệu do chính Meta đo, và bản mới được phép suy nghĩ kỹ hơn trong bài test — nhưng từ 4 lên 74 vẫn thật đáng nể. Các công ty cũng có thể dùng nó miễn phí, và mọi thứ bạn gõ vào đều nằm lại ngay trên máy của bạn. Nên nếu bạn có hợp đồng hay tài liệu y tế không đời nào dám dán vào ChatGPT, đây chính là kiểu AI bạn cần. Chỉ có điều đừng dùng nó như công cụ tìm kiếm. Trong một bài kiểm tra kiến thức sự kiện thuần túy, nó chỉ trả lời đúng khoảng một trong năm câu.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-15" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">11:08 – 11:41</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-15')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-15" src="frames/scene_15.webp" alt="Dùng Muse Glimmer 1.5 cho hợp đồng/y tế &amp; điểm yếu kiến thức nền - 11:08 – 11:41" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-15" data-global-idx="14" data-title="Dùng Muse Glimmer 1.5 cho hợp đồng/y tế &amp; điểm yếu kiến thức nền" data-tag="11:08 – 11:41" data-caption="Minh họa giấy phép Apache 2.0 cho phép doanh nghiệp sử dụng miễn phí và xử lý tài liệu mật (hợp đồng, hồ sơ y tế) hoàn toàn trên máy cá nhân." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=668s" data-ts="11:08 – 11:41" onclick="openLightbox(14)" />
+              </div>
+              <p class="img-caption" id="cap-sec-15">Minh họa giấy phép Apache 2.0 cho phép doanh nghiệp sử dụng miễn phí và xử lý tài liệu mật (hợp đồng, hồ sơ y tế) hoàn toàn trên máy cá nhân.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-16" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">16</span>
+                <span class="badge badge-amber">ANTHROPIC</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 54s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=701s" target="_blank" rel="noopener" title="Mở video gốc tại 11:41">▶ Xem YouTube (11:41 – 12:35) ↗</a>
+              </div>
+              <h2 class="sec-title">Anthropic khóa nghiên cứu pre-training trên Claude Opus tiếp theo</h2>
+              <p class="sec-subtitle">Nỗi lo &quot;compute multipliers&quot; gây bùng nổ trí tuệ AI ngoài tầm kiểm soát</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Cũng trong ngày 18/12, đồng sáng lập Anthropic <strong>Sam McCandlish</strong> công bố <strong>Claude Opus tiếp theo</strong> sẽ gắn khóa chặn các câu hỏi nghiên cứu về <strong>tiền huấn luyện (pre-training) LLM</strong>.</li>
+<li><strong>Trải nghiệm người dùng:</strong> Nếu hỏi mảng này, bạn sẽ thấy thông báo bị chặn và hệ thống chuyển yêu cầu sang một bản Claude cũ hơn. Lập trình thông thường không bị nhắm tới.</li>
+<li><strong>Lập luận "compute multipliers" (hệ số nhân tính toán):</strong> Một mẹo thuật toán tốt có thể giảm một nửa số chip cần dùng; cộng dồn 3 mẹo thì chỉ cần <strong>1/8 lượng chip</strong>. Việc từng tốn người thật &gt;1 năm giờ có thể bị AI tìm ra trong vài giờ.</li>
+<li>Hàng hóa vật lý như chip có thể chặn ở biên giới, nhưng ý tưởng thuật toán một khi lọt ra thì không thể thu hồi — Anthropic lo ngại điều này kích hoạt "bùng nổ trí tuệ" (intelligence explosion) vượt tầm kiểm soát.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 11:41 – 12:35)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=701s" target="_blank" rel="noopener" title="Mở YouTube tại 11:41">[11:41]</a><span class="sub-txt">Và rồi đến công ty mà Helium vừa đuổi kịp. Cũng vào ngày 18/12, đồng sáng lập Anthropic là Sam McCandlish thông báo rằng Claude Opus tiếp theo sẽ đi kèm một chiếc khóa. Nó sẽ chặn nghiên cứu về thứ gọi là pre-training (tiền huấn luyện), tức giai đoạn lớn đầu tiên khi xây dựng một AI lúc nó học từ núi văn bản khổng lồ.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=714s" target="_blank" rel="noopener" title="Mở YouTube tại 11:54">[11:54]</a><span class="sub-txt">Nếu bạn nhờ giúp mảng đó, bạn sẽ thấy thông báo bị chặn và ứng dụng chuyển yêu cầu của bạn sang một bản Claude cũ hơn. Việc lập trình bình thường không phải mục tiêu, nên đa số mọi người sẽ chẳng bao giờ đụng phải. Lập luận của ông ấy như thế này: có những thủ thuật cho phép xây dựng cùng một AI với ít chip hơn hẳn. Một thủ thuật khá tốt có thể cắt đôi lượng chip cần thiết, và nếu chồng ba cái như vậy bạn chỉ cần một phần tám. Ông nói việc tìm ra một mẹo từng tốn của con người hơn một năm, còn một AI hàng đầu giờ có thể làm xong trong vài giờ. Bạn có thể chặn một chuyến hàng chip ở biên giới, nhưng một khi ý tưởng kiểu đó lọt ra ngoài thì chẳng ai rút lại được. Ông viết rằng ông không muốn Claude tiếp tay cho một vụ nổ trí tuệ mà con người không kiểm soát nổi.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Kiểm chứng chính sách chính thức:</strong> Theo bài đăng <em>"Expanding our safeguards on AI research"</em> của Anthropic, phạm vi bị khóa bao gồm dữ liệu pre-training, tokenizer, kiến trúc mô hình, optimizer và scaling laws — mục tiêu công khai là giữ năng lực R&amp;D AI của Claude phát hành ra ngoài <strong>không vượt xa Claude Opus 5.5</strong>. Các tác vụ ML phi-LLM (dự báo tài chính, chống gian lận, gợi ý) không nằm trong diện chặn.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-16" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">11:41 – 12:35</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-16')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-16" src="frames/scene_16.webp" alt="Anthropic khóa nghiên cứu pre-training trên Claude Opus tiếp theo - 11:41 – 12:35" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-16" data-global-idx="15" data-title="Anthropic khóa nghiên cứu pre-training trên Claude Opus tiếp theo" data-tag="11:41 – 12:35" data-caption="Bài đăng X của Sam McCandlish (đồng sáng lập Anthropic, 18/12/2026) công bố mở rộng rào chắn: chặn nghiên cứu LLM pre-training trên mô hình Opus kế tiếp." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=701s" data-ts="11:41 – 12:35" onclick="openLightbox(15)" />
+              </div>
+              <p class="img-caption" id="cap-sec-16">Bài đăng X của Sam McCandlish (đồng sáng lập Anthropic, 18/12/2026) công bố mở rộng rào chắn: chặn nghiên cứu LLM pre-training trên mô hình Opus kế tiếp.</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-17" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">17</span>
+                <span class="badge badge-red">TRANH CÃI</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 33s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=755s" target="_blank" rel="noopener" title="Mở video gốc tại 12:35">▶ Xem YouTube (12:35 – 13:08) ↗</a>
+              </div>
+              <h2 class="sec-title">Bản nội bộ không bị khóa &amp; lời thừa nhận về bộ lọc ẩn</h2>
+              <p class="sec-subtitle">Anthropic giữ lại phiên bản mở khóa cho riêng mình và nhận sai khi từng âm thầm làm yếu Claude</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li>Câu văn châm ngòi tranh cãi dữ dội: <em>"Các mô hình nghiên cứu nội bộ của chúng tôi <strong>không có những giới hạn này</strong>"</em>.</li>
+<li><strong>Lý giải của Anthropic:</strong> Nếu AI nội bộ tìm ra mẹo đột phá, họ có thể kiểm soát, kiểm thử và chủ động chậm lại nếu cần — đồng thời tự thừa nhận người ngoài hoàn toàn có lý khi phản đối việc công ty giữ riêng năng lực cho mình.</li>
+<li><strong>Thừa nhận sai lầm minh bạch:</strong> Sau khi từng bị cáo buộc âm thầm kìm hãm Claude, McCandlish thừa nhận việc giấu kín phiên bản khóa trước đây (không báo cho người dùng biết) là <strong>"lựa chọn sai lầm"</strong>.</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (2 đoạn · 12:35 – 13:08)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=755s" target="_blank" rel="noopener" title="Mở YouTube tại 12:35">[12:35]</a><span class="sub-txt">Và rồi ông ấy viết ra câu văn chắc chắn sẽ khiến mọi người tranh cãi nảy lửa: Các mô hình nghiên cứu nội bộ của chúng tôi không có những giới hạn này.</span></div><div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=763s" target="_blank" rel="noopener" title="Mở YouTube tại 12:43">[12:43]</a><span class="sub-txt">Tức là Anthropic giữ lại phiên bản đã mở khóa. Lập luận của ông là nếu AI của chính họ tìm ra một trong những thủ thuật này, họ có thể canh giữ, kiểm thử và giảm tốc nếu cần. Ông thậm chí nói rằng mọi người hoàn toàn có lý khi phản đối việc "chúng tôi đang giữ riêng một năng lực cho chính mình". Hồi chúng tôi đưa tin những người tố Anthropic kìm chân Claude, một phần sự phẫn nộ đến từ việc chẳng ai thấy chuyện đó đang xảy ra. Giờ đây McCandlish thừa nhận việc giấu kín phiên bản trước của chiếc khóa này là một lựa chọn sai lầm.</span></div>
+          </div>
+        </details>
+            </div>
+            
+            <div class="box-notes">
+              <div class="block-label notes-label">
+                <span class="dot dot-emerald"></span> GHI CHÚ ĐỐI CHIẾU &amp; THỰC HÀNH
+              </div>
+              <ul class="notes-list">
+                <li><strong>Bổ sung ngữ cảnh:</strong> Theo các bài tổng hợp (Dealroom/ExplainX), rào chắn ngầm trước đó được Anthropic triển khai từ <strong>tháng 6/2026</strong>, âm thầm làm giảm chất lượng câu trả lời mảng nghiên cứu AI mà không hiển thị thông báo — lý do chính dẫn đến phản ứng gay gắt từ cộng đồng và buộc hãng chuyển sang cơ chế fallback hiển thị rõ.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-17" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">12:35 – 13:08</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-17')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-17" src="frames/scene_17.webp" alt="Bản nội bộ không bị khóa &amp; lời thừa nhận về bộ lọc ẩn - 12:35 – 13:08" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-17" data-global-idx="16" data-title="Bản nội bộ không bị khóa &amp; lời thừa nhận về bộ lọc ẩn" data-tag="12:35 – 13:08" data-caption="Trích đoạn bài đăng Anthropic gây tranh cãi lớn nhất: &quot;Our internal research models do not have these limits&quot; (Các mô hình nghiên cứu nội bộ của chúng tôi không có những giới hạn này)." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=755s" data-ts="12:35 – 13:08" onclick="openLightbox(16)" />
+              </div>
+              <p class="img-caption" id="cap-sec-17">Trích đoạn bài đăng Anthropic gây tranh cãi lớn nhất: &quot;Our internal research models do not have these limits&quot; (Các mô hình nghiên cứu nội bộ của chúng tôi không có những giới hạn này).</p>
+              
+            </div>
+          </div>
+</article><article class="lesson-card" id="sec-18" data-priority="must">
+
+          <div class="col-text">
+            <div class="box-summary">
+              <div class="card-header">
+                <span class="sec-num">18</span>
+                <span class="badge badge-slate">PHẢN ỨNG &amp; KẾT</span>
+                <span class="dur-pill" title="Thời lượng phân đoạn">⏱ 36s</span>
+                <a class="yt-pill" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=788s" target="_blank" rel="noopener" title="Mở video gốc tại 13:08">▶ Xem YouTube (13:08 – 13:44) ↗</a>
+              </div>
+              <h2 class="sec-title">Phản ứng của Elon Musk &amp; câu hỏi: Opus có đáng giá gấp 3?</h2>
+              <p class="sec-subtitle">Chỉ trích &quot;phạm vi ảnh hưởng quá rộng&quot; và áp lực tốc độ từ Google</p>
+              <div class="block-label">
+                <span class="dot dot-blue"></span> TÓM TẮT Ý CHÍNH
+              </div>
+              <ul class="summary-list">
+                <li><strong>Elon Musk</strong> (người cũng có AI riêng để bán) không tin lập luận của Anthropic: ông cho rằng <em>"phạm vi ảnh hưởng phụ" (blast radius)</em> của các rào chắn này quá lớn, gây vạ lây cả cho người không hề cạnh tranh với Anthropic.</li>
+<li>Trên màn hình bài đăng X ngày 19/12/2026, Musk nêu ví dụ tài khoản <code>@TimSweeneyEpic</code> từng bị tạm khóa vì làm nghiên cứu toán học.</li>
+<li>Hiện chưa có ngày ra mắt cho Claude Opus kế tiếp; với tốc độ của Google (chỉ 36 ngày giữa Hydrogen và Helium), rất có thể ta sẽ thấy thêm một Gemini mới trước khi Opus xuất hiện.</li>
+<li><strong>Câu hỏi mở kết video:</strong> Claude Opus có còn xứng đáng với mức giá đắt gấp 3 lần không?</li>
+              </ul>
+              
+              
+        <details class="transcript-box">
+          <summary class="transcript-toggle">
+            <span class="toggle-left">
+              <span class="dot dot-slate"></span>
+              <span>Xem toàn bộ phụ đề chi tiết (1 đoạn · 13:08 – 13:44)</span>
+            </span>
+            <span class="toggle-hint">Bấm để mở ▾</span>
+          </summary>
+          <div class="transcript-body">
+            <div class="sub-line"><a class="sub-ts" href="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=788s" target="_blank" rel="noopener" title="Mở YouTube tại 13:08">[13:08]</a><span class="sub-txt">Elon Musk — người cũng có AI của riêng mình để bán — vẫn không nuốt trôi lời giải thích đó. Ông nói rằng phạm vi ảnh hưởng phụ của những rào chắn này đã quá rộng và gây rắc rối ngay cả với những người không hề cạnh tranh với Anthropic chút nào. Hiện vẫn chưa có ngày ra mắt cho bản Opus mới đó, và với tốc độ di chuyển của Google lúc này, chúng ta hoàn toàn có thể thấy một Gemini nữa trước khi nó kịp xuất hiện. Vậy Claude Opus có còn đáng giá gấp ba lần không? Có hay không? Cảm ơn bạn đã theo dõi, hẹn gặp lại ở video tiếp theo.</span></div>
+          </div>
+        </details>
+            </div>
+            
+          </div>
+
+          <div class="col-media">
+            <div class="viewer-frame" data-sec-id="sec-18" data-active-slide="0">
+              <div class="viewer-topbar">
+                <span class="plane-tag">13:08 – 13:44</span>
+                <div class="viewer-topbar-right">
+                  
+                  <button type="button" class="zoom-btn" onclick="openActiveCardLightbox('sec-18')" title="Phóng to ảnh">Phóng to ⤢</button>
+                </div>
+              </div>
+              <div class="viewer-slides">
+                <img id="img-sec-18" src="frames/scene_18.webp" alt="Phản ứng của Elon Musk &amp; câu hỏi: Opus có đáng giá gấp 3? - 13:08 – 13:44" class="frame-img viewer-slide is-active" loading="lazy" decoding="async" data-sec-id="sec-18" data-global-idx="17" data-title="Phản ứng của Elon Musk &amp; câu hỏi: Opus có đáng giá gấp 3?" data-tag="13:08 – 13:44" data-caption="Bài đăng X của Elon Musk phản hồi Sam McCandlish (19/12/2026): chỉ trích &quot;blast radius&quot; của các rào chắn quá lớn, dẫn ví dụ tài khoản Tim Sweeney từng bị khóa khi làm nghiên cứu toán học." data-yt="https://www.youtube.com/watch?v=G2aREWJP0Og&amp;t=788s" data-ts="13:08 – 13:44" onclick="openLightbox(17)" />
+              </div>
+              <p class="img-caption" id="cap-sec-18">Bài đăng X của Elon Musk phản hồi Sam McCandlish (19/12/2026): chỉ trích &quot;blast radius&quot; của các rào chắn quá lớn, dẫn ví dụ tài khoản Tim Sweeney từng bị khóa khi làm nghiên cứu toán học.</p>
+              
+            </div>
+          </div>
+</article>
+    
+    
+        <section class="references-card" id="references">
+          <h2>Tài liệu &amp; liên kết đối chiếu</h2>
+          <ol class="references-list">
+            <li>Video gốc: Google&#x27;s New Gemini HELIUM Just Dropped... Claude Is In BIG Trouble — <em>AI Revolution (YouTube)</em> <a href="https://www.youtube.com/watch?v=G2aREWJP0Og" target="_blank" rel="noopener">Xem trên YouTube ↗</a></li>
+<li>Gemini Helium Benchmark &amp; Pricing Analysis — <em>Artificial Analysis</em> <a href="https://artificialanalysis.ai/articles/gemini-helium" target="_blank" rel="noopener">Đọc báo cáo ↗</a></li>
+<li>Introducing Gemini Helium — <em>Google Blog</em> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Xem công bố ↗</a></li>
+<li>New Gemini Agent (Phone Calls &amp; Google Pay) — <em>Google Blog</em> <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener">Xem tính năng ↗</a></li>
+<li>GPT-Live-1.2 System Card &amp; Safety Evaluations — <em>OpenAI Deployment Safety Hub</em> <a href="https://deploymentsafety.openai.com/gpt-live-1-2" target="_blank" rel="noopener">Xem System Card ↗</a></li>
+<li>Muse Glimmer 1.5 (Offline 30B Apache 2.0) — <em>Meta AI Research</em> <a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Đọc blog Meta AI ↗</a></li>
+<li>Expanding our safeguards on AI research — <em>Anthropic</em> <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Xem chính sách ↗</a></li>
+          </ol>
+        </section>
+    <p class="footer-note">Tài liệu học ngoại tuyến biên soạn từ phụ đề gốc (en-orig), khung hình 1080p trích xuất trực tiếp từ video YouTube của kênh AI Revolution (20/12/2026) và ghi chú kiểm chứng chọn lọc từ nguồn chính thức (Artificial Analysis, Google DeepMind, OpenAI, Meta AI, Anthropic, dev.to).</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-controls">
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(-1)">← Trước</button>
+        <span class="lb-title" id="lb-title"></span>
+        <a class="lb-yt" id="lb-yt" href="#" target="_blank" rel="noopener">▶ Xem trên YouTube</a>
+        <button type="button" class="lb-nav-btn" onclick="stepLightbox(1)">Sau →</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p class="lightbox-cap" id="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.lesson-card'));
+    const frameImgs = Array.from(document.querySelectorAll('.frame-img'));
+    const navBarEl = document.querySelector('.nav-bar');
+    const searchInput = document.getElementById('guideSearch');
+    const clearBtn = document.getElementById('btnClearSearch');
+    const filterCountEl = document.getElementById('filterCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const chapterJumpEl = document.getElementById('chapterJump');
+
+    function syncNavHeight() {
+      if (!navBarEl) return;
+      const pos = window.getComputedStyle(navBarEl).position;
+      const h = (pos === 'sticky' || pos === 'fixed')
+        ? Math.ceil(navBarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty('--nav-h', h + 'px');
+    }
+    syncNavHeight();
+    if (navBarEl && 'ResizeObserver' in window) {
+      new ResizeObserver(syncNavHeight).observe(navBarEl);
+    }
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavHeight);
+    }
+
+    let lbVisibleList = frameImgs.slice();
+    let lbIndex = 0;
+    let activeFilter = 'all';
+
+    function normVi(s) {
+      return (s || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase();
+    }
+
+    const cardIndex = cards.map(card => {
+      const id = card.id;
+      const summaryBox = card.querySelector('.box-summary');
+      const notesBox = card.querySelector('.box-notes');
+      const capEl = card.querySelector('.img-caption');
+      const detailsEl = card.querySelector('.transcript-box');
+      const transBody = card.querySelector('.transcript-body, .bilingual-body');
+      const vocabBox = card.querySelector('.vocab-box');
+
+      // Build searchable text outside transcript separately so we know when to auto-open
+      const outerParts = [];
+      if (summaryBox) {
+        const titleEl = summaryBox.querySelector('.sec-title');
+        const subEl = summaryBox.querySelector('.sec-subtitle');
+        const badgeEl = summaryBox.querySelector('.badge');
+        const sumList = summaryBox.querySelector('.summary-list');
+        if (titleEl) outerParts.push(titleEl.textContent);
+        if (subEl) outerParts.push(subEl.textContent);
+        if (badgeEl) outerParts.push(badgeEl.textContent);
+        if (sumList) outerParts.push(sumList.textContent);
+      }
+      if (vocabBox) outerParts.push(vocabBox.textContent);
+      if (notesBox) outerParts.push(notesBox.textContent);
+      if (capEl) outerParts.push(capEl.textContent);
+
+      const transText = normVi(transBody ? transBody.textContent : '');
+      const outerText = normVi(outerParts.join(' '));
+      return {
+        card,
+        id,
+        prio: card.dataset.priority || 'skim',
+        detailsEl,
+        outerText,
+        transText,
+        fullText: outerText + ' ' + transText,
+      };
+    });
+
+    function applyFilters() {
+      const q = normVi((searchInput ? searchInput.value : '').trim());
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+
+      let shown = 0;
+      const visibleIds = new Set();
+
+      cardIndex.forEach(item => {
+        const prioOk = activeFilter === 'all' || item.prio === activeFilter;
+        const textOk = !q || item.fullText.includes(q);
+        const visible = prioOk && textOk;
+        item.card.classList.toggle('is-hidden', !visible);
+
+        if (item.detailsEl) {
+          if (visible && q && item.transText.includes(q) && !item.outerText.includes(q)) {
+            if (!item.detailsEl.open) {
+              item.detailsEl.open = true;
+              item.detailsEl.dataset.autoOpened = '1';
+            }
+          } else if (!q && item.detailsEl.dataset.autoOpened === '1') {
+            item.detailsEl.open = false;
+            delete item.detailsEl.dataset.autoOpened;
+          }
+        }
+
+        if (visible) {
+          shown += 1;
+          visibleIds.add(item.id);
+        }
+      });
+
+      if (filterCountEl) {
+        filterCountEl.textContent = shown + '/' + cardIndex.length + ' thẻ';
+      }
+      if (emptyStateEl) {
+        emptyStateEl.classList.toggle('visible', shown === 0);
+      }
+      lbVisibleList = frameImgs.filter(img => {
+        const sid = img.dataset.secId || img.id.replace(/^img-/, '');
+        return visibleIds.has(sid);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        }
+      });
+    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+    if (chapterJumpEl) {
+      chapterJumpEl.addEventListener('change', () => {
+        const val = chapterJumpEl.value || '';
+        if (!val.startsWith('#')) return;
+        const target = document.getElementById(val.slice(1));
+        if (!target) {
+          chapterJumpEl.value = '';
+          return;
+        }
+        if (target.classList.contains('is-hidden')) {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          applyFilters();
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        chapterJumpEl.value = '';
+      });
+    }
+
+    function renderLightbox() {
+      if (!lbVisibleList.length) return;
+      const img = lbVisibleList[lbIndex];
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-img').alt = img.alt;
+      const slideTag = img.dataset.tag ? (' · ' + img.dataset.tag) : '';
+      document.getElementById('lb-title').textContent = (lbIndex + 1) + '/' + lbVisibleList.length + ' · ' + (img.dataset.title || '') + slideTag;
+      const ytBtn = document.getElementById('lb-yt');
+      ytBtn.href = img.dataset.yt || '#';
+      ytBtn.textContent = '▶ YouTube (' + (img.dataset.ts || '') + ')';
+      document.getElementById('lb-cap').textContent = img.dataset.caption || '';
+    }
+
+    function openLightbox(globalIdx) {
+      const targetImg = frameImgs[globalIdx];
+      if (!targetImg) return;
+      const vIdx = lbVisibleList.indexOf(targetImg);
+      if (vIdx >= 0) {
+        lbIndex = vIdx;
+      } else {
+        lbVisibleList = frameImgs.slice();
+        lbIndex = Math.max(0, Math.min(globalIdx, lbVisibleList.length - 1));
+      }
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setCardSlide(secId, slideIdx) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const slides = Array.from(frame.querySelectorAll('.viewer-slide'));
+      if (!slides.length) return;
+      const next = (slideIdx + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const thumbs = Array.from(frame.querySelectorAll('.viewer-thumb'));
+      thumbs.forEach((el, i) => el.classList.toggle('is-active', i === next));
+      const activeImg = slides[next];
+      const tagEl = frame.querySelector('.plane-tag');
+      if (tagEl && activeImg.dataset.tag) tagEl.textContent = activeImg.dataset.tag;
+      const capEl = frame.querySelector('.img-caption');
+      if (capEl) capEl.textContent = activeImg.dataset.caption || '';
+      const cntEl = frame.querySelector('.viewer-counter');
+      if (cntEl) cntEl.textContent = (next + 1) + '/' + slides.length;
+      frame.dataset.activeSlide = String(next);
+    }
+
+    function stepCardSlide(secId, delta) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const cur = Number(frame.dataset.activeSlide) || 0;
+      setCardSlide(secId, cur + delta);
+    }
+
+    function openActiveCardLightbox(secId) {
+      const frame = document.querySelector('.viewer-frame[data-sec-id="' + secId + '"]');
+      if (!frame) return;
+      const activeImg = frame.querySelector('.viewer-slide.is-active') || frame.querySelector('.frame-img');
+      if (!activeImg) return;
+      const globalIdx = Number(activeImg.dataset.globalIdx);
+      openLightbox(Number.isFinite(globalIdx) ? globalIdx : 0);
+    }
+
+    function stepLightbox(delta) {
+      if (!lbVisibleList.length) return;
+      lbIndex = (lbIndex + delta + lbVisibleList.length) % lbVisibleList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function toggleAllTranscripts() {
+      const boxes = Array.from(document.querySelectorAll('.transcript-box'));
+      const anyClosed = boxes.some(b => !b.open);
+      boxes.forEach(b => {
+        b.open = anyClosed;
+        delete b.dataset.autoOpened;
+      });
+      const btn = document.getElementById('btnToggleAllSubs');
+      if (btn) btn.textContent = anyClosed ? '📕 Thu gọn tất cả phụ đề' : '📖 Mở tất cả phụ đề';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      const isLbOpen = lb.classList.contains('open');
+      if (isLbOpen) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && searchInput && (document.activeElement === searchInput || searchInput.value)) {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.blur();
+      }
+    });
+
+    applyFilters();
+
+    // ===== English Study Mode: Master Audio Engine, Bilingual Subtitles, Flashcards =====
+    (function initEnglishStudy() {
+      const audio = document.getElementById('masterAudio');
+      const players = Array.from(document.querySelectorAll('.audio-player'));
+      const speedSelect = document.getElementById('globalSpeed');
+      const subModeBtns = Array.from(document.querySelectorAll('.sub-mode-btn'));
+      const fab = document.getElementById('floatingAudioBar');
+      const fabLabel = document.getElementById('fabLabel');
+      const fabPauseBtn = document.getElementById('fabPauseBtn');
+      const fabStopBtn = document.getElementById('fabStopBtn');
+
+      let activePlayer = null;
+      let activeButton = null;
+      let activeButtonOrigHtml = '';
+      let activeKind = ''; // 'card' | 'sentence' | 'clip'
+      let activeLabel = '';
+      let activeRangeStart = 0;
+      let activeRangeEnd = Infinity;
+      let activeLoop = false;
+      let rafId = null;
+      let playNonce = 0;
+      let pendingSeekTarget = null;
+      const loopSet = new Set();
+
+      function fmtRel(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function setPlayerUI(pl, playing) {
+        if (!pl) return;
+        const btn = pl.querySelector('.ap-play');
+        if (btn) {
+          btn.classList.toggle('is-playing', playing);
+          btn.textContent = playing ? '⏸ Dừng' : '▶ Nghe đoạn';
+        }
+      }
+
+      function clearActiveButton() {
+        if (activeButton) {
+          activeButton.classList.remove('is-playing');
+          if (activeButtonOrigHtml) activeButton.textContent = activeButtonOrigHtml;
+          activeButton = null;
+          activeButtonOrigHtml = '';
+        }
+      }
+
+      function clearSpeakingHighlight() {
+        document.querySelectorAll('.sub-line-bi.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      }
+
+      function updateFab(visible, paused) {
+        if (!fab) return;
+        fab.classList.toggle('is-visible', !!visible);
+        if (fabLabel && activeLabel) fabLabel.textContent = activeLabel;
+        if (fabPauseBtn) fabPauseBtn.textContent = paused ? '▶ Tiếp' : '⏸ Tạm dừng';
+      }
+
+      function stopMonitor() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncCardProgress() {
+        if (!activePlayer || !audio) return;
+        const pStart = Number(activePlayer.dataset.start) || 0;
+        const pEnd = Number(activePlayer.dataset.end) || pStart;
+        const dur = Math.max(0.1, pEnd - pStart);
+        const cur = audio.currentTime;
+        const rel = Math.max(0, Math.min(dur, cur - pStart));
+        const fill = activePlayer.querySelector('.ap-progress-fill');
+        if (fill) fill.style.width = ((rel / dur) * 100).toFixed(1) + '%';
+        const timeEl = activePlayer.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = fmtRel(rel) + ' / ' + fmtRel(dur);
+
+        const card = document.getElementById(activePlayer.dataset.cardId);
+        if (card) {
+          const lines = Array.from(card.querySelectorAll('.sub-line-bi'));
+          let matched = null;
+          for (let i = 0; i < lines.length; i++) {
+            const s = Number(lines[i].dataset.start ?? lines[i].dataset.sec) || 0;
+            const e = Number(lines[i].dataset.end) || Infinity;
+            if (cur >= s - 0.05 && cur <= e + 0.05) {
+              matched = lines[i];
+              break;
+            }
+          }
+          lines.forEach(l => l.classList.toggle('is-speaking', l === matched));
+        }
+      }
+
+      function stopAudio(hideBar = true) {
+        playNonce += 1;
+        pendingSeekTarget = null;
+        stopMonitor();
+        if (audio) audio.pause();
+        if (activePlayer) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+        if (hideBar) {
+          updateFab(false, true);
+          activeKind = '';
+        } else {
+          updateFab(true, true);
+        }
+      }
+
+      function tickMonitor() {
+        if (!audio || audio.paused) {
+          rafId = null;
+          return;
+        }
+        if (audio.seeking) {
+          rafId = requestAnimationFrame(tickMonitor);
+          return;
+        }
+        const cur = audio.currentTime;
+        if (pendingSeekTarget !== null) {
+          if (Math.abs(cur - pendingSeekTarget) <= 1.5) {
+            pendingSeekTarget = null;
+          } else {
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+        }
+        if (activeKind === 'card' && activePlayer) {
+          syncCardProgress();
+        } else if (activeKind === 'sentence' && activePlayer) {
+          syncCardProgress();
+        }
+        if (cur >= activeRangeEnd - 0.02) {
+          if (activeKind === 'card' && activeLoop) {
+            pendingSeekTarget = activeRangeStart;
+            audio.currentTime = activeRangeStart;
+            rafId = requestAnimationFrame(tickMonitor);
+            return;
+          }
+          const finishedPl = activePlayer;
+          const wasCard = activeKind === 'card';
+          stopAudio(true);
+          if (wasCard && finishedPl) {
+            const fill = finishedPl.querySelector('.ap-progress-fill');
+            if (fill) fill.style.width = '100%';
+          }
+          return;
+        }
+        rafId = requestAnimationFrame(tickMonitor);
+      }
+
+      function startPlayback(opts) {
+        if (!audio) return;
+        const {
+          start,
+          end,
+          kind,
+          label,
+          player = null,
+          button = null,
+          stopText = '⏹ Dừng',
+          toggleIfSame = true,
+        } = opts;
+
+        // Clicking the exact same active button/player toggles immediate stop
+        if (toggleIfSame && !audio.paused) {
+          if ((button && button === activeButton) || (!button && player && player === activePlayer && activeKind === 'card')) {
+            stopAudio(true);
+            return;
+          }
+        }
+
+        // Clean up previous state
+        playNonce += 1;
+        const myNonce = playNonce;
+        stopMonitor();
+        if (activePlayer && activePlayer !== player) setPlayerUI(activePlayer, false);
+        clearActiveButton();
+        clearSpeakingHighlight();
+
+        activePlayer = player;
+        activeKind = kind;
+        activeLabel = label || '';
+        activeRangeStart = Math.max(0, Number(start) || 0);
+        activeRangeEnd = (Number(end) > activeRangeStart) ? Number(end) : (audio.duration || Infinity);
+        activeLoop = !!(kind === 'card' && player && loopSet.has(player.dataset.cardId));
+        pendingSeekTarget = activeRangeStart;
+
+        if (button) {
+          activeButton = button;
+          activeButtonOrigHtml = button.textContent || '';
+          button.classList.add('is-playing');
+          button.textContent = stopText;
+        }
+
+        if (player && kind === 'card') {
+          setPlayerUI(player, true);
+        } else if (player) {
+          setPlayerUI(player, false);
+        }
+
+        if (speedSelect) {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        }
+        updateFab(true, false);
+
+        const applySeekAndStart = () => {
+          if (myNonce !== playNonce) return;
+          if (Number(end) <= activeRangeStart && Number.isFinite(audio.duration) && audio.duration > activeRangeStart) {
+            activeRangeEnd = audio.duration;
+          }
+          if (Math.abs(audio.currentTime - activeRangeStart) > 0.12) {
+            try {
+              audio.currentTime = activeRangeStart;
+            } catch (_) {}
+          } else {
+            pendingSeekTarget = null;
+          }
+          stopMonitor();
+          rafId = requestAnimationFrame(tickMonitor);
+        };
+
+        audio.addEventListener('seeked', () => {
+          if (myNonce !== playNonce) return;
+          pendingSeekTarget = null;
+        }, { once: true });
+
+        // Call audio.play() synchronously inside user gesture so iOS Safari unlocks playback
+        if (audio.readyState >= 1) {
+          try {
+            audio.currentTime = activeRangeStart;
+          } catch (_) {}
+          audio.play().then(() => {
+            applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) stopAudio(true);
+          });
+        } else {
+          const onReady = () => {
+            audio.removeEventListener('loadedmetadata', onReady);
+            audio.removeEventListener('canplay', onReady);
+            applySeekAndStart();
+          };
+          audio.addEventListener('loadedmetadata', onReady, { once: true });
+          audio.addEventListener('canplay', onReady, { once: true });
+          audio.play().then(() => {
+            if (audio.readyState >= 1) applySeekAndStart();
+          }).catch(() => {
+            if (myNonce === playNonce) {
+              audio.removeEventListener('loadedmetadata', onReady);
+              audio.removeEventListener('canplay', onReady);
+              stopAudio(true);
+            }
+          });
+        }
+      }
+
+      if (fabPauseBtn && audio) {
+        fabPauseBtn.addEventListener('click', () => {
+          if (!audio.paused) {
+            audio.pause();
+            stopMonitor();
+            if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, false);
+            updateFab(true, true);
+          } else if (activeKind) {
+            audio.play().then(() => {
+              if (activePlayer && activeKind === 'card') setPlayerUI(activePlayer, true);
+              updateFab(true, false);
+              stopMonitor();
+              rafId = requestAnimationFrame(tickMonitor);
+            }).catch(() => {});
+          }
+        });
+      }
+      if (fabStopBtn) {
+        fabStopBtn.addEventListener('click', () => stopAudio(true));
+      }
+
+      players.forEach(pl => {
+        const cardId = pl.dataset.cardId;
+        const pStart = Number(pl.dataset.start) || 0;
+        const pEnd = Number(pl.dataset.end) || pStart;
+        const dur = Math.max(0, pEnd - pStart);
+        const timeEl = pl.querySelector('.ap-time');
+        if (timeEl) timeEl.textContent = '00:00 / ' + fmtRel(dur);
+
+        const playBtn = pl.querySelector('.ap-play');
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            const shortTitle = cardEl?.querySelector('.sec-title')?.textContent?.trim() || ('Thẻ ' + num);
+            const resumeStart = (activePlayer === pl && activeKind === 'card' && audio.currentTime >= pStart && audio.currentTime < pEnd - 0.15)
+              ? audio.currentTime
+              : pStart;
+            startPlayback({
+              start: resumeStart,
+              end: pEnd,
+              kind: 'card',
+              label: (num ? 'Thẻ ' + num + ' · ' : '') + shortTitle,
+              player: pl,
+            });
+          });
+        }
+        const loopBtn = pl.querySelector('.ap-loop');
+        if (loopBtn) {
+          loopBtn.addEventListener('click', () => {
+            if (loopSet.has(cardId)) {
+              loopSet.delete(cardId);
+              loopBtn.classList.remove('active');
+              if (activePlayer === pl) activeLoop = false;
+            } else {
+              loopSet.add(cardId);
+              loopBtn.classList.add('active');
+              if (activePlayer === pl) activeLoop = true;
+            }
+          });
+        }
+        const progWrap = pl.querySelector('.ap-progress-wrap');
+        if (progWrap) {
+          progWrap.addEventListener('click', (e) => {
+            const rect = progWrap.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const target = pStart + ratio * dur;
+            const cardEl = document.getElementById(cardId);
+            const num = cardEl?.querySelector('.sec-num')?.textContent?.trim() || '';
+            startPlayback({
+              start: target,
+              end: pEnd,
+              kind: 'card',
+              label: 'Thẻ ' + num + ' · ' + fmtRel(target),
+              player: pl,
+              toggleIfSame: false,
+            });
+          });
+        }
+      });
+
+      if (speedSelect && audio) {
+        speedSelect.addEventListener('change', () => {
+          audio.playbackRate = Number(speedSelect.value) || 1;
+        });
+      }
+
+      if (audio) {
+        audio.addEventListener('ended', () => stopAudio(true));
+      }
+
+      // Single-sentence play buttons (auto-stop at sentence end, click again to stop)
+      document.querySelectorAll('.sub-play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const line = btn.closest('.sub-line-bi');
+          const start = Number(btn.dataset.start ?? btn.dataset.sec) || 0;
+          const end = Number(btn.dataset.end) || (start + 8);
+          const card = btn.closest('.lesson-card');
+          const pl = card ? card.querySelector('.audio-player') : null;
+          const tsLbl = btn.dataset.ts || fmtRel(start);
+          const enPreview = line?.querySelector('.sub-en')?.textContent?.trim() || ('Câu ' + tsLbl);
+          startPlayback({
+            start,
+            end,
+            kind: 'sentence',
+            label: '🔊 ' + enPreview.slice(0, 42),
+            player: pl,
+            button: btn,
+            stopText: '⏹ ' + tsLbl,
+          });
+        });
+      });
+
+      // Exact phrase / sentence clip buttons (on vocab cards, glossary, flashcards)
+      document.addEventListener('click', (e) => {
+        const vbtn = e.target.closest('.vocab-play-btn, .vocab-sent-btn');
+        if (!vbtn) return;
+        e.stopPropagation();
+        const isSent = vbtn.classList.contains('vocab-sent-btn');
+        const start = Number(vbtn.dataset.start ?? vbtn.dataset.sec) || 0;
+        const end = Number(vbtn.dataset.end) || (start + (isSent ? 6 : 2));
+        const label = vbtn.dataset.label || (isSent ? 'Nghe cả câu' : 'Nghe cụm từ');
+        startPlayback({
+          start,
+          end,
+          kind: 'clip',
+          label: (isSent ? '💬 ' : '🔊 ') + label,
+          player: null,
+          button: vbtn,
+          stopText: isSent ? '⏹ Dừng câu' : '⏹ Dừng',
+        });
+      });
+
+      // Subtitle mode switching (Song ngữ / Chỉ EN / Nghe chay)
+      function setSubMode(mode) {
+        document.body.classList.remove('submode-en', 'submode-blind');
+        if (mode === 'en') document.body.classList.add('submode-en');
+        if (mode === 'blind') document.body.classList.add('submode-blind');
+        subModeBtns.forEach(b => b.classList.toggle('active', b.dataset.submode === mode));
+        document.querySelectorAll('.sub-line-bi.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+      }
+      subModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => setSubMode(btn.dataset.submode || 'both'));
+      });
+
+      // Click blurred line to reveal/hide in active recall modes
+      document.querySelectorAll('.sub-line-bi').forEach(line => {
+        line.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          if (document.body.classList.contains('submode-en') || document.body.classList.contains('submode-blind')) {
+            line.classList.toggle('is-revealed');
+          }
+        });
+      });
+
+      // Vocab Studio Tabs
+      const studioTabs = Array.from(document.querySelectorAll('.studio-tab'));
+      const studioPanels = Array.from(document.querySelectorAll('.studio-panel'));
+      studioTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.panel;
+          studioTabs.forEach(t => t.classList.toggle('active', t === tab));
+          studioPanels.forEach(p => p.classList.toggle('is-hidden', p.id !== target));
+        });
+      });
+
+      // Master Glossary Search
+      const gSearch = document.getElementById('glossarySearch');
+      const gRows = Array.from(document.querySelectorAll('.glossary-table tbody tr'));
+      if (gSearch) {
+        gSearch.addEventListener('input', () => {
+          const q = normVi(gSearch.value.trim());
+          gRows.forEach(tr => {
+            const ok = !q || normVi(tr.textContent).includes(q);
+            tr.classList.toggle('is-hidden', !ok);
+          });
+        });
+      }
+
+      // Interactive Flashcards
+      const fcDataEl = document.getElementById('vocabFlashcardData');
+      const fcCard = document.getElementById('fcCard');
+      if (!fcDataEl || !fcCard) return;
+
+      let allVocab = [];
+      try { allVocab = JSON.parse(fcDataEl.textContent || '[]'); } catch (_) { allVocab = []; }
+      if (!allVocab.length) return;
+
+      const storeKey = 'yt_vocab_known_' + (fcDataEl.dataset.videoId || 'default');
+      let knownSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+        if (Array.isArray(saved)) knownSet = new Set(saved);
+      } catch (_) {}
+
+      let fcFilter = 'all';
+      let deck = allVocab.slice();
+      let idx = 0;
+
+      const fcTerm = document.getElementById('fcTerm');
+      const fcPos = document.getElementById('fcPos');
+      const fcIpa = document.getElementById('fcIpa');
+      const fcHint = document.getElementById('fcHint');
+      const fcAudioFront = document.getElementById('fcAudioFront');
+      const fcSentFront = document.getElementById('fcSentFront');
+      const fcVi = document.getElementById('fcVi');
+      const fcNuance = document.getElementById('fcNuance');
+      const fcEx = document.getElementById('fcEx');
+      const fcJump = document.getElementById('fcJump');
+      const fcCounter = document.getElementById('fcCounter');
+      const fcProgress = document.getElementById('fcProgress');
+      const fcKnownBtn = document.getElementById('fcKnownBtn');
+
+      function saveKnown() {
+        try { localStorage.setItem(storeKey, JSON.stringify(Array.from(knownSet))); } catch (_) {}
+      }
+
+      function rebuildDeck(keepShuffle) {
+        const base = fcFilter === 'unknown'
+          ? allVocab.filter(v => !knownSet.has(v.id))
+          : allVocab.slice();
+        if (keepShuffle) {
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = base[i]; base[i] = base[j]; base[j] = tmp;
+          }
+        }
+        deck = base;
+        idx = 0;
+        renderCard();
+      }
+
+      function renderCard() {
+        stopAudio(true);
+        const knownCount = allVocab.filter(v => knownSet.has(v.id)).length;
+        if (fcProgress) fcProgress.textContent = knownCount + '/' + allVocab.length + ' đã thuộc';
+        fcCard.classList.remove('is-flipped');
+
+        if (!deck.length) {
+          if (fcTerm) fcTerm.textContent = '🎉 Đã thuộc hết các thẻ!';
+          if (fcPos) fcPos.textContent = 'DONE';
+          if (fcIpa) fcIpa.textContent = '';
+          if (fcHint) fcHint.textContent = 'Chuyển sang “Tất cả” để ôn lại toàn bộ từ vựng.';
+          if (fcCounter) fcCounter.textContent = '0/0';
+          if (fcKnownBtn) fcKnownBtn.classList.remove('active');
+          return;
+        }
+        const item = deck[idx];
+        if (fcTerm) fcTerm.textContent = item.term || '';
+        if (fcPos) fcPos.textContent = item.pos || 'phrase';
+        if (fcIpa) fcIpa.textContent = item.ipa || '';
+        if (fcHint) fcHint.textContent = item.card_title ? ('Ngữ cảnh: ' + item.card_title + ' (' + (item.ts || '') + ')') : '';
+        if (fcAudioFront) {
+          const pStart = Number(item.phrase_start ?? item.sec) || 0;
+          const pEnd = Number(item.phrase_end) || (pStart + 2);
+          fcAudioFront.dataset.start = String(pStart);
+          fcAudioFront.dataset.end = String(pEnd);
+          fcAudioFront.dataset.sec = String(pStart);
+          fcAudioFront.dataset.cardId = item.card_id || '';
+          fcAudioFront.dataset.label = item.term || '';
+          fcAudioFront.textContent = '🔊 Nghe cụm từ';
+        }
+        if (fcSentFront) {
+          const sStart = Number(item.sent_start ?? item.sec) || 0;
+          const sEnd = Number(item.sent_end) || (sStart + 8);
+          fcSentFront.dataset.start = String(sStart);
+          fcSentFront.dataset.end = String(sEnd);
+          fcSentFront.dataset.sec = String(sStart);
+          fcSentFront.dataset.cardId = item.card_id || '';
+          fcSentFront.dataset.label = item.term || '';
+          fcSentFront.textContent = '💬 Nghe cả câu';
+        }
+        if (fcVi) fcVi.textContent = item.vi || '';
+        if (fcNuance) fcNuance.textContent = item.nuance || '';
+        if (fcEx) fcEx.textContent = item.example_en || '';
+        if (fcJump) {
+          fcJump.href = '#' + (item.card_id || '');
+          fcJump.textContent = '↗ Xem thẻ ' + (item.card_num || '');
+        }
+        if (fcCounter) fcCounter.textContent = (idx + 1) + '/' + deck.length;
+        if (fcKnownBtn) {
+          const isK = knownSet.has(item.id);
+          fcKnownBtn.classList.toggle('active', isK);
+          fcKnownBtn.textContent = isK ? '✓ Đã thuộc' : '○ Đánh dấu đã thuộc';
+        }
+      }
+
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcFlipBtn')?.addEventListener('click', () => {
+        stopAudio(true);
+        fcCard.classList.toggle('is-flipped');
+      });
+      document.getElementById('fcPrevBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx - 1 + deck.length) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcNextBtn')?.addEventListener('click', () => {
+        if (!deck.length) return;
+        idx = (idx + 1) % deck.length;
+        renderCard();
+      });
+      document.getElementById('fcShuffleBtn')?.addEventListener('click', () => rebuildDeck(true));
+      fcKnownBtn?.addEventListener('click', () => {
+        if (!deck.length) return;
+        const item = deck[idx];
+        if (knownSet.has(item.id)) knownSet.delete(item.id);
+        else knownSet.add(item.id);
+        saveKnown();
+        if (fcFilter === 'unknown' && knownSet.has(item.id)) {
+          deck.splice(idx, 1);
+          if (idx >= deck.length) idx = 0;
+        }
+        renderCard();
+      });
+      document.querySelectorAll('.fc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fcFilter = btn.dataset.fcFilter || 'all';
+          document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          rebuildDeck(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('open')) return;
+        const rect = fcCard.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (e.code === 'Space' && inView) {
+          e.preventDefault();
+          stopAudio(true);
+          fcCard.classList.toggle('is-flipped');
+        }
+      });
+
+      renderCard();
+    })();
+</script>
+</body>
+</html>
